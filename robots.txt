@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /Soren_Ford_Resume.pdf
+
+Sitemap: https://sorenford.com/sitemap.xml
