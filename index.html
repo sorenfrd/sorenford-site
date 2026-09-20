@@ -59,6 +59,7 @@ h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-hei
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
 .page{position:relative;z-index:1}
+section[id]{scroll-margin-top:84px}
 .wrap{padding-inline:var(--gutter);max-width:1500px;margin-inline:auto}
 
 /* every button is a pill, every panel is 18px */
@@ -70,7 +71,13 @@ h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-hei
 .btn-line:hover,.btn-line[aria-pressed="true"]{background:var(--text);color:var(--night);border-color:var(--text)}
 .btn-sm{font-size:.95rem;padding:.7em 1.35em}
 
-.nav{position:fixed;left:0;right:0;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(rgba(6,10,24,.85),rgba(6,10,24,0))}
+.nav{position:fixed;left:0;right:0;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)}
+/* the scrim rides behind the nav's own content so page content passing under it stays legible */
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(6,10,24,.94),rgba(6,10,24,.78) 62%,rgba(6,10,24,0));
+  backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);
+  -webkit-mask-image:linear-gradient(#000 58%,rgba(0,0,0,.5) 82%,transparent);
+  mask-image:linear-gradient(#000 58%,rgba(0,0,0,.5) 82%,transparent)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
 .brand{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.03em;text-decoration:none}
 .nav-links{display:flex;gap:clamp(16px,2.6vw,40px)}
@@ -115,7 +122,7 @@ h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-hei
   --s1:clamp(3rem,6.4vw,5.6rem);--s2:clamp(1.9rem,3.7vw,3.2rem);--s3:clamp(1.3rem,2.2vw,1.9rem);
   --s4:clamp(1rem,1.25vw,1.15rem);--s5:.82rem;--sw:800;--st:-.04em;--sl:.95;
   display:grid;grid-template-columns:minmax(0,1fr);align-content:start;
-  gap:clamp(26px,3.6vw,46px);align-items:start;padding-block:clamp(96px,9vw,126px);
+  gap:clamp(18px,2.4vw,32px);align-items:start;padding-block:clamp(84px,7vw,104px);
 }
 #design[data-dir="editorial"]{
   --dir-display:"Instrument Serif",Georgia,"Times New Roman",serif;--dir-accent:var(--violet);
@@ -138,8 +145,8 @@ h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-hei
 #design .lately{border-left-color:var(--dir-accent)}
 
 /* the specimen sheet */
-.spec{position:relative;width:100%;max-width:min(920px,66%);padding-top:clamp(20px,2.4vw,30px);border-top:1px solid var(--panel-line)}
-.spec-row{display:flex;align-items:baseline;gap:18px;padding:clamp(3px,.45vw,7px) 0}
+.spec{position:relative;width:100%;max-width:min(920px,66%);padding-top:clamp(14px,1.6vw,22px);border-top:1px solid var(--panel-line)}
+.spec-row{display:flex;align-items:baseline;gap:18px;padding:clamp(2px,.3vw,5px) 0}
 .spec-type{font-family:var(--dir-display);font-weight:var(--sw);letter-spacing:var(--st);line-height:var(--sl);
   color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spec-row:nth-of-type(1) .spec-type{font-size:var(--s1)}
