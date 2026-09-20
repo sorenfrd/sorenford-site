@@ -160,6 +160,17 @@ Colour tokens are registered with `@property` so they interpolate. There is a
 `transition` on `html` covering them at 0.7s. Without `@property` a custom property is
 just a string and will not animate, so do not remove those declarations.
 
+The switch is surfaced in four places, because in testing it was the most impressive thing on
+the page and the easiest to miss: the Design section (`#dirs`, now with a one-line label and a
+single underline sweep the first time it scrolls into view), the hero (`.looks`, bottom right
+on desktop, under the call to action on a phone), the nav on screens 1180px and wider
+(`.nav-looks`, swatches only), and the mobile menu (`.menu-looks`). Every one of them is a
+`button[data-dir]`, and one delegated click handler calls `setLook()`, which keeps all of their
+`aria-pressed` states in step. To add another control, add a `button[data-dir]` and nothing else.
+The swatch colours on `.look` are the three `--glow` values written out literally, since each
+chip has to show its own world's colour regardless of the active one. If a `--glow` changes,
+change the matching `--sw`.
+
 There is exactly one copy of this system. The Design section used to keep a duplicate
 set of `--dir-*` tokens and it was a maintenance trap. Do not reintroduce one.
 
@@ -224,6 +235,22 @@ viewport ends up behind the copy as soon as the page scrolls.
   At 1 the particles let go into a dim parallax field that drifts with scroll (`uDrift`),
   then gather into the next shape as the next stage arrives. `uLoose` is always 0 on
   desktop, so that shader path is a no-op there.
+- **Eased scroll, never raw.** A phone scrolls on the compositor, often at 120Hz, while
+  the render loop sees whole-pixel `scrollY` values at 60Hz or less. Locking the shape to
+  those samples made it twitch against the text, worst at slow speeds where every step is a
+  single pixel. The loop follows `sSm`, an eased copy of `scrollY`, for the anchor, the
+  drift and the aurora. The lights float a touch behind the page and never step. Do not
+  "fix" the small lag by reading `scrollY` directly.
+- **Hand-off only while loose.** `cur` is the shape on screen and `act` is the one the
+  scroll position wants. `cur` only changes once `loose` is above 0.93, so a fast flick
+  dissolves one shape before the next gathers instead of popping between them.
+- **Half-resolution aurora.** Under 821px the curtains render into a half-size framebuffer
+  (`uPass` 1) and a full-size pass adds stars and grain on top (`uPass` 2). Desktop still
+  draws in one pass (`uPass` 0). The curtains are soft, so it looks the same for a quarter
+  of the cost.
+- **Nothing per frame that touches layout.** `scrollHeight` and the `data-shape` ids are
+  cached in `resize()`. Backdrop blurs on panels are off on phones, because a blur over a
+  canvas that repaints every frame is re-blurred every frame.
 - **Scroll speed is the input.** `vel` spins the shape, leans it, and smears particles
   along the direction of travel (`uVel`). 2D shapes spring back so type stays readable.
 - **Touch is not a cursor.** `pointermove` ignores `pointerType === "touch"`. A tap
