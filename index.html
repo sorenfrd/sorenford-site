@@ -603,7 +603,9 @@ h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-hei
   function place(sec){
     var side = sec.getAttribute("data-side"), pos = sec.getAttribute("data-pos");
     if (small) return { x:0, y:.56, s:.32 };
-    if (pos === "top") return side === "center" ? { x:0, y:.47, s:.36 } : { x:0, y:.33, s:.52 };
+    if (pos === "top") return side === "center" ? { x:0, y:.47, s:.36 }
+      /* hero: lights live in the upper right so they never run into the headline bottom left */
+      : { x:aspect*.30, y:.46, s:.46 };
     if (pos === "right") return { x:aspect*.52, y:.2, s:.5 };
     return { x:(side === "left" ? 1 : -1)*aspect*.47, y:0, s:.55 };
   }
