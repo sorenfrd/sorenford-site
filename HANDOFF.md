@@ -169,7 +169,7 @@ Colour tokens are registered with `@property` so they interpolate. There is a
 just a string and will not animate, so do not remove those declarations.
 
 The switch is surfaced in three places, because it is the most impressive thing on the page
-and the easiest to miss: the Design section (`#dirs`, with a one-line label and a single
+and the easiest to miss: the Design section (`#dirs`, with a single
 underline sweep the first time it scrolls into view), the hero call to action row (`.looks`),
 and the mobile menu (`.menu-looks`). All of them are drawn like `#dirs`: each name in its own
 face, an underline on the active one. Every control is a `button[data-dir]`, and one delegated
@@ -185,6 +185,20 @@ There is exactly one copy of this system. The Design section used to keep a dupl
 set of `--dir-*` tokens and it was a maintenance trap. Do not reintroduce one.
 
 ---
+
+### Which side each section sits on
+
+Hero left, Design right, Build left, Projects centre, Operate left, Product right, AI centre,
+Working together left, Contact left. The hero and Design used to both sit left with lights
+upper right, which made the first two screens the same composition. If you add or reorder a
+section, keep neighbours on different sides. A section cannot be split across both sides,
+because the lights are fixed in the window while copy scrolls, so they must own one side each.
+
+Design holds its copy and its specimen in the right column. Rows two and three of the ladder
+are set at 84% and 86% of their tokens so the longest line fits half of a 1280px window in all
+three faces, and under 1100px the ladder is allowed to wrap. The type note (`#dir-note`) is
+the specimen's caption, not a paragraph in the copy. The "Try one" label was removed because
+the hero already introduces the switch one screen earlier.
 
 ### The nav
 
@@ -242,9 +256,10 @@ Shapes 0 and 2 are rebuilt once webfonts load, because they sample real glyphs.
 
 `place(sec)` returns `{x, y, s}` in clip space for each section. The frame loop finds
 which two sections the viewport centre sits between, lerps between their placements,
-and crossfades the particle targets. Two sections have hand-tuned overrides:
+and crossfades the particle targets. One section has a hand-tuned override:
 
-- `#design` sits upper-right so it clears the specimen ladder in the lower left.
+- `#design` used to have one, back when it sat on the left with its specimen in the lower
+  left. It now sits on the right like any other right-hand section and uses the default.
 - `#projects` sits high above the centred headline, which has no free side.
 
 ### Small screens (under 821px)
