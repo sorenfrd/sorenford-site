@@ -133,8 +133,8 @@ the five-step type ladder in the Design section only.
 
 | | Aurora (default) | Editorial | Engineered |
 |---|---|---|---|
-| Ground | Midnight navy | Ink-plum | Warm dark brown |
-| Light | Green, cyan, violet | Rose and coral | Amber |
+| Ground | Midnight navy to indigo | Aubergine lifting to indigo | Warm black cooling to petrol |
+| Light | Green, cyan, violet | Apricot, rose, periwinkle | Amber, vermilion, teal |
 | Display face | Bricolage Grotesque | Instrument Serif | DM Mono |
 | Body face | Instrument Sans | Instrument Sans | DM Mono |
 | Heading scale | 1 | 1.1 | 0.62 |
@@ -145,6 +145,14 @@ the five-step type ladder in the Design section only.
 Engineered's heading scale looks aggressive at 0.62. It is correct. DM Mono is a much
 wider face, so matching optical size means a much smaller point size. If you raise it,
 check the contact headline and the hero at 1280px wide before you ship.
+
+Each world is a full scheme: a ground with its own gradient, three lights spread across the
+wheel, and its own balance of curtain to horizon glow (the last two numbers in each `PALETTE`
+row). An earlier version gave Editorial and Engineered one hue at three strengths, and they
+read as a colour filter over Aurora. If you add or retune a world, give it a warm and a cool
+light and check it beside Aurora. `--glow` stays the single UI accent in every world.
+In `PALETTE` the lights are ordered so neighbours mix cleanly in the particles, which blend
+first to second and second to third only.
 
 ### How switching works
 
@@ -160,16 +168,18 @@ Colour tokens are registered with `@property` so they interpolate. There is a
 `transition` on `html` covering them at 0.7s. Without `@property` a custom property is
 just a string and will not animate, so do not remove those declarations.
 
-The switch is surfaced in four places, because in testing it was the most impressive thing on
-the page and the easiest to miss: the Design section (`#dirs`, now with a one-line label and a
-single underline sweep the first time it scrolls into view), the hero (`.looks`, bottom right
-on desktop, under the call to action on a phone), the nav on screens 1180px and wider
-(`.nav-looks`, swatches only), and the mobile menu (`.menu-looks`). Every one of them is a
-`button[data-dir]`, and one delegated click handler calls `setLook()`, which keeps all of their
-`aria-pressed` states in step. To add another control, add a `button[data-dir]` and nothing else.
-The swatch colours on `.look` are the three `--glow` values written out literally, since each
-chip has to show its own world's colour regardless of the active one. If a `--glow` changes,
-change the matching `--sw`.
+The switch is surfaced in three places, because it is the most impressive thing on the page
+and the easiest to miss: the Design section (`#dirs`, with a one-line label and a single
+underline sweep the first time it scrolls into view), the hero call to action row (`.looks`),
+and the mobile menu (`.menu-looks`). All of them are drawn like `#dirs`: each name in its own
+face, an underline on the active one. Every control is a `button[data-dir]`, and one delegated
+click handler calls `setLook()`, which keeps every `aria-pressed` in step. To add another
+control, add a `button[data-dir]` and nothing else.
+
+Two placements were tried and rejected. Swatch circles in the nav read as clutter. A chip group
+in the bottom right of the hero gave the hero three alignments (left copy, centred lights,
+right switch). The hero keeps one left edge. The "Move through the lights" hint is parked with
+`display:none` because the row cannot hold three things.
 
 There is exactly one copy of this system. The Design section used to keep a duplicate
 set of `--dir-*` tokens and it was a maintenance trap. Do not reintroduce one.
@@ -235,6 +245,14 @@ viewport ends up behind the copy as soon as the page scrolls.
   At 1 the particles let go into a dim parallax field that drifts with scroll (`uDrift`),
   then gather into the next shape as the next stage arrives. `uLoose` is always 0 on
   desktop, so that shader path is a no-op there.
+- **Quiet while reading.** When a shape lets go, only a fifth of the particles stay lit and
+  the curtains drop to about 60% (`uGain`). A full-strength field behind body copy read as
+  static. The sky lifts again as the next stage arrives.
+- **Design section order.** On a phone `.skill-body` is `display:contents` and the section is
+  ordered headline, switch, specimen, note, then the reading copy, so the control sits next
+  to the thing it changes. `measureStages()` looks for the `h1` or `h2`, not `.skill-body`,
+  because a `display:contents` element has no box.
+- **Fewer boxes.** Toy panels lose their border and fill on a phone and sit under a hairline.
 - **Eased scroll, never raw.** A phone scrolls on the compositor, often at 120Hz, while
   the render loop sees whole-pixel `scrollY` values at 60Hz or less. Locking the shape to
   those samples made it twitch against the text, worst at slow speeds where every step is a
