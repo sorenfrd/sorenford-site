@@ -186,6 +186,22 @@ set of `--dir-*` tokens and it was a maintenance trap. Do not reintroduce one.
 
 ---
 
+### The nav
+
+The nav is one flat layer or nothing. At the top of the page it has no background, so the
+lights run to the edge of the window. Once the page moves, `.nav.stuck::before` fades in a
+single pane: one tint, one blur, one hairline. It used to be a three-stop gradient under a
+three-stop mask under a blur, and those stacked fades showed up as visible bands, plus a seam
+along the top edge where the blur sampled past the window. Do not bring back a gradient or a
+mask. The pane starts 200px above the window so the blur edge and rubber-band overscroll can
+never show a seam.
+
+State comes from two IntersectionObservers, not a scroll listener: `#nav-sentinel` at the top
+of `.page` toggles `.stuck`, and the sections set `aria-current` on their nav link, which draws
+the same underline the look switch uses. `.nav.sheet` hides the pane while the mobile menu is
+open. On phones "Say hello" and "Menu" are the same size on purpose: 40px tall, same padding,
+same type size.
+
 ## 6. The WebGL layer
 
 A single fixed full-viewport `<canvas id="sky">` behind everything, `z-index: 0`.
