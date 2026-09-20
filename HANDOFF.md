@@ -1,0 +1,386 @@
+# sorenford.com — handoff
+
+Everything a person or a model needs to work on this site without breaking it.
+Read the whole file before making changes. Several of the rules below exist because
+they were violated once already and the result had to be reverted.
+
+---
+
+## 1. What this is
+
+A single-page portfolio for Soren Ford. Web operations, project management and design,
+based in Salt Lake City. The site doubles as a work sample: the visuals are hand-written
+WebGL with zero third-party libraries, and the page says so, so introducing a library
+would make the copy a lie.
+
+- Live at `https://sorenford.com` (apex is canonical, `www` 308s to it)
+- Hosted on Vercel, project `sorenford-site`, deployed from a GitHub repo on push
+- Domain registered and DNS managed at Cloudflare, records set to DNS-only
+- No build step on Vercel. It serves static files exactly as committed.
+
+---
+
+## 2. Files
+
+```
+/
+├── index.html              generated, deployed
+├── src/
+│   ├── soren-ford.html     SOURCE OF TRUTH, edit this
+│   └── build.py            generates ../index.html
+├── vercel.json
+├── robots.txt
+├── sitemap.xml
+├── llms.txt
+├── Soren_Ford_Resume.pdf
+├── og.png
+└── favicon.ico, icon-192.png, icon-512.png, apple-touch-icon.png
+```
+
+`src/` is committed on purpose. The source has to live with the code or the next person
+has no way to make a change safely. It is excluded from search in both `robots.txt` and
+`vercel.json`, and Vercel serves the root as static files without running anything, so
+`build.py` sitting there is inert.
+
+| File | Purpose |
+|---|---|
+| `index.html` | The entire site. HTML, CSS, JS and both GLSL shaders inline. Generated. |
+| `src/soren-ford.html` | The source. Every edit starts here. |
+| `src/build.py` | Wraps the source into `index.html`. |
+| `vercel.json` | Response headers. Noindex on the resume PDF, on `/src/`, and on the `.vercel.app` host. |
+| `robots.txt` | Allows everything except the resume PDF and `/src/`. Points at the sitemap. |
+| `sitemap.xml` | One URL, the apex, with a `lastmod`. Bump the date when content changes. |
+| `llms.txt` | Plain-text summary for AI crawlers. |
+| `Soren_Ford_Resume.pdf` | Linked from the contact block. Blocked from indexing. |
+| `og.png` | Social share image. |
+| `favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icons. |
+
+Only external request the page makes is one Google Fonts stylesheet.
+
+---
+
+## 3. How the page is built
+
+```
+src/soren-ford.html   →   src/build.py   →   index.html
+(source of truth)         (wrapper)          (deployed)
+```
+
+To rebuild, from the repo root:
+
+```bash
+python3 src/build.py          # writes index.html
+```
+
+`build.py` resolves its own paths, so it works from any working directory. Pass an
+output path as the first argument if you want it written somewhere else.
+
+`src/soren-ford.html` is the body: `<title>`, a one-line script, the font link, the
+`<style>` block, then the markup and the main `<script>`. It has no doctype, no
+`<head>`, no `<body>`. That is deliberate, because it is also published directly as
+a Claude artifact for preview, and the artifact host supplies the page skeleton.
+
+`build.py` wraps it into a real document and injects everything that only matters in
+production: the long `<title>`, meta description, canonical, Open Graph and Twitter
+tags, `rel=me` links, the JSON-LD block, favicon links, font preconnects, and the two
+Vercel Analytics script tags before `</body>`.
+
+**Edit `src/soren-ford.html`, then run `src/build.py`. Never edit `index.html` by hand.**
+It is generated output and your changes will be overwritten on the next build. If you
+find yourself editing `index.html`, stop and check whether `src/` is present first.
+
+Anything that belongs in the `<head>` (meta tags, structured data, analytics, icons)
+lives in `build.py`, not in the source file. That includes `dateModified`.
+
+---
+
+## 4. Deploying
+
+Soren does this through the GitHub web UI, not the command line.
+
+1. Upload the changed files to the repo root, replacing existing ones.
+2. Commit to the default branch.
+3. Vercel builds and deploys automatically, usually under a minute.
+
+If content changed, also bump `<lastmod>` in `sitemap.xml` and `dateModified` in the
+JSON-LD inside `build.py`. `dateModified` must be full ISO 8601 with a timezone offset
+(`2026-09-20T10:00:00-06:00`). A bare date fails Google's Profile Page validation.
+
+---
+
+## 5. The design system
+
+The whole visual language is CSS custom properties on `:root`, overridden by
+`html[data-theme]`. There are three complete worlds and the page can switch between
+them at runtime. Aurora is the default and is expressed on `:root` with no attribute.
+
+### Token groups
+
+**Colour.** `--night`, `--night-2`, `--text`, `--soft`, `--faint`, `--glow`,
+`--on-glow`, `--sky`, `--violet`, `--scrim`, `--wash-a`, `--wash-b`.
+`--glow` is the single accent. `--on-glow` is the text colour that sits on it.
+
+**Type.** `--display`, `--body`, `--mono`, `--h-weight`, `--h-track`, `--h-scale`,
+`--h-lead`, `--measure`, `--lead`.
+
+**Form and rhythm.** `--radius` (panels), `--pill` (buttons), `--space` (a multiplier
+on stack gaps), `--gutter`, `--base` (baseline grid used by the specimen overlay).
+
+**Specimen ladder.** `--s1` through `--s5`, plus `--sw`, `--st`, `--sl`. These drive
+the five-step type ladder in the Design section only.
+
+### The three worlds
+
+| | Aurora (default) | Editorial | Engineered |
+|---|---|---|---|
+| Ground | Midnight navy | Ink-plum | Warm dark brown |
+| Light | Green, cyan, violet | Rose and coral | Amber |
+| Display face | Bricolage Grotesque | Instrument Serif | DM Mono |
+| Body face | Instrument Sans | Instrument Sans | DM Mono |
+| Heading scale | 1 | 1.1 | 0.62 |
+| Measure | 46ch | 40ch | 58ch |
+| Leading | 1.55 | 1.72 | 1.5 |
+| Button radius | 999px | 5px | 3px |
+
+Engineered's heading scale looks aggressive at 0.62. It is correct. DM Mono is a much
+wider face, so matching optical size means a much smaller point size. If you raise it,
+check the contact headline and the hero at 1280px wide before you ship.
+
+### How switching works
+
+The three controls live in the Design section (`#dirs`). Clicking one does four things:
+
+1. Sets `data-dir` on `#design`, which triggers the section's blur-and-settle animation.
+2. Sets `data-theme` on `<html>`, which swaps every token above.
+3. Sets `state.theme`, which the render loop reads to cross-fade the shader colours.
+4. Adds `.retype` to `<html>` for 500ms, giving the page a blur-and-settle of its own,
+   because a typeface cannot tween the way a colour can.
+
+Colour tokens are registered with `@property` so they interpolate. There is a
+`transition` on `html` covering them at 0.7s. Without `@property` a custom property is
+just a string and will not animate, so do not remove those declarations.
+
+There is exactly one copy of this system. The Design section used to keep a duplicate
+set of `--dir-*` tokens and it was a maintenance trap. Do not reintroduce one.
+
+---
+
+## 6. The WebGL layer
+
+A single fixed full-viewport `<canvas id="sky">` behind everything, `z-index: 0`.
+Page content sits in `.page` at `z-index: 1`. WebGL2, `alpha: false`.
+
+Two programs:
+
+**Background.** A fullscreen triangle. Value-noise FBM drives three aurora curtains
+plus a star field. Colours come from `uBg0`, `uBg1`, `uC1`, `uC2`, `uC3`.
+
+**Particles.** 30,000 points (11,000 under 821px), additive blending
+(`gl.blendFunc(gl.ONE, gl.ONE)`). Each particle morphs between two target shapes as
+you scroll. Colours come from `uC1`, `uC2`, `uC3`.
+
+### Shapes
+
+`makers[]` builds nine `Float32Array` position buffers. Indices 0, 1, 2, 5, 6, 7 and 8
+are drawn on a 2D canvas and sampled into points by `sample2D()`. Indices 3 and 4 are
+generated directly in 3D and are flagged in `is3D[]` so they rotate on their own axis.
+
+Section to shape mapping:
+
+| Section | `data-shape` | Shape |
+|---|---|---|
+| hero | 0 | "Hi, I'm Soren." in type |
+| design | 1 | circle, square, triangle |
+| build | 2 | `</>` |
+| projects | 7 | stacked bars |
+| operate | 3 | orbit rings |
+| product | 4 | wireframe cube |
+| ai | 5 | stars |
+| how | 8 | three tracks converging into one |
+| contact | 6 | paper plane |
+
+Shapes 0 and 2 are rebuilt once webfonts load, because they sample real glyphs.
+
+### Placement
+
+`place(sec)` returns `{x, y, s}` in clip space for each section. The frame loop finds
+which two sections the viewport centre sits between, lerps between their placements,
+and crossfades the particle targets. Two sections have hand-tuned overrides:
+
+- `#design` sits upper-right so it clears the specimen ladder in the lower left.
+- `#projects` sits high above the centred headline, which has no free side.
+
+### Small screens (under 821px)
+
+Phones do not use `place()`. They use a different model, because a shape pinned in the
+viewport ends up behind the copy as soon as the page scrolls.
+
+- **Stages.** Every section opens with an empty band, `--stage` in the mobile CSS layer.
+  `measureStages()` reads the band from the DOM (nav bottom to the top of the first piece
+  of copy) and fits the shape to it using `ext[]`, the measured reach of each shape. The
+  shape is anchored to the page, so it scrolls with its section and never crosses copy.
+  If you change the mobile padding, nothing in the JS needs to change.
+- **Loose field.** `uLoose` is 0 while a stage is on screen and eases to 1 as it leaves.
+  At 1 the particles let go into a dim parallax field that drifts with scroll (`uDrift`),
+  then gather into the next shape as the next stage arrives. `uLoose` is always 0 on
+  desktop, so that shader path is a no-op there.
+- **Scroll speed is the input.** `vel` spins the shape, leans it, and smears particles
+  along the direction of travel (`uVel`). 2D shapes spring back so type stays readable.
+- **Touch is not a cursor.** `pointermove` ignores `pointerType === "touch"`. A tap
+  (under 12px of travel, under 400ms, no scroll) fires the ripple and a short push at the
+  tap point through `uTouch`, which then decays to zero. Do not route touch moves back into
+  `mouse`: a scroll drag cuts a dent through the shape and the dent stays parked where the
+  finger lifted, because touch never fires `pointerleave`. That was the original bug.
+- **Stable canvas.** The canvas is `100lvh` and `H` is read from the canvas, not from
+  `innerHeight`, so the URL bar sliding away does not rescale the lights. Section heights
+  use `svh` and `lvh` for the same reason. Do not reintroduce `vh` or `dvh` on mobile.
+- **Budget.** 16,000 particles on stronger phones, 11,000 otherwise. If frames run long
+  after the intro, `dprCap` steps down. The loop stops while the tab is hidden.
+- A `ResizeObserver` on `.page` re-measures after a theme switch, since a new typeface
+  moves every section. This runs on desktop too and fixed stale `mids` there.
+
+The mobile menu (`#menu`, `#menu-btn`) and the arriving-copy classes (`.rv`, `.in`) are
+set up before the WebGL early return, so both work with no canvas. With no WebGL the page
+gets `html.nogl`, which closes the stages up. `.rv` is only ever added by JS, only under
+821px, and never under reduced motion.
+
+**If copy becomes unreadable because the lights are behind it, move the lights.**
+Change `place()`. See the list of things that do not work in section 8.
+
+---
+
+## 7. Content rules
+
+**Voice.** Plain, concrete, slightly wry. Short sentences are fine. No marketing
+language, no superlatives, no "passionate about."
+
+**No em dashes anywhere.** Rewrite the sentence instead of substituting another dash.
+This is a hard rule and it is the fastest way to make the copy read as machine-written.
+
+**Heading structure is deliberately varied.** The page previously had six headings that
+were all the same shape (a setup followed by a reversal) and it read as one joke told
+six times. The current set spreads across a fragment, a question, an imperative, two
+turns and three flat declaratives, with lengths from two words to seventeen. If you
+rewrite a heading, check what grammatical job the others are doing and pick a different
+one. These two are pinned and must not change:
+
+> "I build it by hand, and I build it to be handed over."
+> "Things break at 4:52 on a Friday. I plan for that."
+
+**Never invent numbers.** Every figure on the site is real and Soren can defend it in
+an interview. For provenance:
+
+- 2,000 seats at roughly $2,500 each is the conference registration system he built
+  and designed. The event was run by a full conference team. He owned the site and
+  registration, not the revenue, and the copy must keep that distinction.
+- Six figures of recurring cost removed came from a platform usage audit.
+- About 83% is the drop in tickets that had to be escalated outside customer support.
+- Nearly a thousand microsites is roughly 970 live. Do not round it up to "over a
+  thousand" on the page, even though more than a thousand have existed.
+
+**The proof blocks.** Each section ends with a `.proof` block: a small mono label
+reading "Recent work" above the outcome sentence, with an accent rule down the left.
+The label exists because without it people could not tell what the block was and read
+it as a pull quote. Do not remove the label.
+
+---
+
+## 8. Things that do not work
+
+Each of these was tried and reverted. Do not repeat them.
+
+**Dark scrims behind text.** Radial or linear gradients placed behind copy to raise
+contrast over the aurora. They read as grey blobs floating on the page and looked
+significantly worse than the problem they solved. The site is made of light. Do not put
+shadows on it.
+
+**Fading particles out behind text in the shader.** Passing the live text rectangle as
+a uniform and dropping particle alpha inside it. Technically elegant, visually a hole
+cut out of the sky. Rejected.
+
+**Anything that erases or covers the lights.** The pattern behind both failures above.
+If copy and lights collide, the fixes that are acceptable are: move the lights, move the
+copy, or raise the text's own contrast and weight. Nothing else.
+
+**Under-specified small text.** Labels and numbers set in `--faint` at 11 to 12px
+disappear over a bright curtain. If an element is information someone is meant to read,
+give it contrast that matches that job. `--soft` at 12.5px with medium weight works.
+
+**Text pinned to the right edge of a section.** The particle shape sweeps the full width
+during section transitions, so no placement can protect that zone. The specimen's size
+values were moved to a left rail for exactly this reason, which also happens to be where
+a real type specimen puts them.
+
+**Editing `index.html` directly.** Covered above, repeating it because it is the single
+easiest way to silently lose work. The source now ships in `src/`; earlier handoffs of
+this project shipped only the built output, which made the instruction impossible to
+follow. If `src/` is ever missing again, that is the bug.
+
+---
+
+## 9. Verifying changes
+
+There is no test suite. The site is verified visually, and it must be, because most of
+the failure modes are things you can only see.
+
+Rendering happens in headless Chromium with software GL:
+
+```bash
+chromium --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader
+```
+
+Under Playwright, screenshots of this page are slow. Use `device_scale_factor=1`, give
+`page.screenshot()` a timeout of 120 seconds, and wait 1.5 to 3.5 seconds after
+navigating so the intro animation settles and the shapes have built.
+
+What to check on any visual change:
+
+1. All three colour worlds, not just the one you edited.
+2. 1280x800, 1440x900 and 1920x1080 at minimum. The hero and the Design section are the
+   two that break first.
+3. Mobile at 390x844, 360x740 and 320x568, and assert `document.documentElement.scrollWidth <= innerWidth`.
+   `html` has `overflow-x: clip`, which hides overflow from that assertion, so also check that no
+   element's right edge passes `innerWidth` (the `.ways` swipe row is the one allowed exception).
+   Mono and the serif are both much wider than the default face and will overflow if
+   a `max-width` was missed.
+4. Scroll through the Design section at several offsets, not just at rest. The
+   transitions are where the lights land on the copy.
+5. `prefers-reduced-motion`. Every animation on the page has a reduced-motion branch
+   and new ones need theirs.
+
+The page must also work without WebGL. If context creation fails the canvas is hidden
+and the site degrades to a static dark page, which is why all the copy lives in real
+HTML rather than being drawn.
+
+---
+
+## 10. Open items
+
+- **No photo of Soren anywhere.** For contract work this is the cheapest remaining trust
+  signal. The plan if one is supplied: bottom of the contact block only, around 110px,
+  desaturated and tinted toward the ground colour so it belongs to the palette rather
+  than sitting on top of it. A studio portrait on white will fight the page. Something
+  shot against a dark or ambient background will absorb into it.
+- **Bing indexing.** Verified clean through Bing's live URL test. It is queue time on a
+  new domain, not a defect. Inbound links are the only real lever. The LinkedIn profile
+  website field and the GitHub profile are the two free ones.
+- **IndexNow** is set up in Bing Webmaster Tools but not wired into the deploy. Would
+  speed up recrawls if it ever matters.
+
+---
+
+## 11. Quick reference
+
+```
+Domain        sorenford.com (apex canonical, www redirects 308)
+Host          Vercel, project sorenford-site, auto-deploy on push
+DNS           Cloudflare, DNS-only
+Analytics     Vercel Web Analytics, script tags before </body>
+Email         sorenfrd@gmail.com
+LinkedIn      linkedin.com/in/soren-w-ford
+GitHub        github.com/sorenfrd
+Source        src/soren-ford.html  (edit this)
+Build         python3 src/build.py  (writes index.html)
+Sections      hero, design, build, projects, operate, product, ai, how, contact
+Themes        aurora (default), editorial, engineered
+```
