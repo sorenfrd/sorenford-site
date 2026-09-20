@@ -1,0 +1,60 @@
+"""Wraps soren-ford.html into the deployed index.html.
+
+    python3 build.py             # writes ../index.html (repo root)
+    python3 build.py <outfile>   # writes somewhere else
+
+Edit soren-ford.html. Never edit index.html; it is generated."""
+import re, sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SRC  = HERE / 'soren-ford.html'
+OUT  = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / 'index.html'
+
+s = SRC.read_text()
+m=re.match(r'(<title>.*?</title>\n<script>.*?</script>\n<link[^>]+>\n<style>.*?</style>\n)(.*)',s,re.S)
+head,body=m.group(1),m.group(2)
+head=head.replace('<link rel="stylesheet"','<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet"').replace("<title>Soren Ford Portfolio</title>","<title>Soren Ford | Web, Operations and Project Management</title>")
+html=f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Soren Ford is a web operations lead in Salt Lake City who designs and builds websites and runs the projects, processes and platforms around them.">
+<meta name="author" content="Soren Ford">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#060A18">
+<meta property="og:title" content="Soren Ford | Web, Operations and Project Management">
+<meta property="og:site_name" content="Soren Ford">
+<meta property="og:description" content="I build websites and run the operations around them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sorenford.com/">
+<meta property="og:image" content="https://sorenford.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sorenford.com/og.png">
+<link rel="canonical" href="https://sorenford.com/">
+<link rel="me" href="https://www.linkedin.com/in/soren-w-ford/">
+<link rel="me" href="https://github.com/sorenfrd">
+<script type="application/ld+json">
+{{"@context":"https://schema.org","@graph":[
+{{"@type":"Person","@id":"https://sorenford.com/#person","name":"Soren Ford","url":"https://sorenford.com/","image":"https://sorenford.com/og.png","email":"mailto:sorenfrd@gmail.com","jobTitle":"Web Operations Lead","description":"Web operations lead who designs and builds websites and runs the projects, processes and platforms around them.","address":{{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"}},"knowsAbout":["Web operations","Project management","Web design","Front-end development","WordPress","React","Product management","Process design","Vendor management","Event operations","AI-assisted development"],"sameAs":["https://www.linkedin.com/in/soren-w-ford/","https://github.com/sorenfrd"]}},
+{{"@type":"WebSite","@id":"https://sorenford.com/#website","url":"https://sorenford.com/","name":"Soren Ford","inLanguage":"en-US","publisher":{{"@id":"https://sorenford.com/#person"}}}},
+{{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{{"@id":"https://sorenford.com/#website"}},"mainEntity":{{"@id":"https://sorenford.com/#person"}},"dateModified":"2026-09-20T10:00:00-06:00"}}
+]}}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{head}</head>
+<body>
+{body}
+<!-- Vercel Web Analytics -->
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments);}};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
+'''
+OUT.write_text(html)
+print('wrote', OUT)

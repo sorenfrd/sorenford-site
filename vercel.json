@@ -5,6 +5,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
+      "source": "/src/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "sorenford-site.vercel.app" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
