@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"https://sorenford.com/#person","name":"Soren Ford","url":"https://sorenford.com/","image":"https://sorenford.com/og.png","email":"mailto:sorenfrd@gmail.com","jobTitle":"Web Operations Lead","description":"Web operations lead who designs and builds websites and runs the projects, processes and platforms around them.","address":{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"},"knowsAbout":["Web operations","Project management","Web design","Front-end development","WordPress","React","Product management","Process design","Vendor management","Event operations","AI-assisted development"],"sameAs":["https://www.linkedin.com/in/soren-w-ford/","https://github.com/sorenfrd"]},
 {"@type":"WebSite","@id":"https://sorenford.com/#website","url":"https://sorenford.com/","name":"Soren Ford","inLanguage":"en-US","publisher":{"@id":"https://sorenford.com/#person"}},
-{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{"@id":"https://sorenford.com/#website"},"mainEntity":{"@id":"https://sorenford.com/#person"},"dateModified":"2026-09-20T10:00:00-06:00"}
+{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{"@id":"https://sorenford.com/#website"},"mainEntity":{"@id":"https://sorenford.com/#person"},"dateModified":"2026-09-21T10:00:00-06:00"}
 ]}
 </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -59,7 +59,7 @@
   --s1:clamp(3rem,6.4vw,5.6rem); --s2:clamp(1.9rem,3.7vw,3.2rem); --s3:clamp(1.3rem,2.2vw,1.9rem);
   --s4:clamp(1rem,1.25vw,1.15rem); --s5:.82rem; --sw:800; --st:-.04em; --sl:.95;
 }
-/* dusk: an aubergine ground that lifts to indigo, under apricot, rose and periwinkle light. Warm low, cool high, like the sky it is named for. */
+/* dusk: an aubergine ground that lifts to indigo, under apricot, rose and periwinkle light. */
 html[data-theme="editorial"]{
   --night:#140A16; --night-2:#1E1746; --text:#F8EFE6; --soft:#D2B8B4; --faint:#9A8196;
   --glow:#FF8FA3; --on-glow:#2B0713; --sky:#FFB07A; --violet:#8F8CFF; --scrim:#140A16;
@@ -179,7 +179,7 @@ section[id]{scroll-margin-top:84px}
 .looks{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;align-items:baseline;gap:2px 22px}
 .looks-label{grid-column:1/-1;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--soft)}
 .look{appearance:none;cursor:pointer;position:relative;background:none;border:0;padding:7px 0 9px;line-height:1.2;color:var(--soft);transition:color .25s}
-.look[data-dir="aurora"]{font-family:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:1.08rem;letter-spacing:-.02em}
+.look[data-dir="expressive"]{font-family:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:1.08rem;letter-spacing:-.02em}
 .look[data-dir="editorial"]{font-family:"Instrument Serif",Georgia,serif;font-size:1.3rem}
 .look[data-dir="engineered"]{font-family:"DM Mono",ui-monospace,Menlo,monospace;font-weight:500;font-size:.98rem}
 .look::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--glow);transform:scaleX(0);transform-origin:left;
@@ -453,7 +453,7 @@ section[id]{scroll-margin-top:84px}
     <a href="#how" style="--m:6">Working together</a>
     <div class="looks menu-looks" role="group" aria-labelledby="menu-looks-label">
       <span class="looks-label" id="menu-looks-label">Change the whole look</span>
-      <button class="look" type="button" data-dir="aurora" aria-pressed="true">Aurora</button>
+      <button class="look" type="button" data-dir="expressive" aria-pressed="true">Expressive</button>
       <button class="look" type="button" data-dir="editorial" aria-pressed="false">Editorial</button>
       <button class="look" type="button" data-dir="engineered" aria-pressed="false">Engineered</button>
     </div>
@@ -467,7 +467,7 @@ section[id]{scroll-margin-top:84px}
         <a class="btn btn-line" href="#design">See what I do</a>
         <div class="looks" role="group" aria-labelledby="looks-label">
           <span class="looks-label" id="looks-label">Or change the whole look</span>
-          <button class="look" type="button" data-dir="aurora" aria-pressed="true">Aurora</button>
+          <button class="look" type="button" data-dir="expressive" aria-pressed="true">Expressive</button>
           <button class="look" type="button" data-dir="editorial" aria-pressed="false">Editorial</button>
           <button class="look" type="button" data-dir="engineered" aria-pressed="false">Engineered</button>
         </div>
@@ -475,7 +475,7 @@ section[id]{scroll-margin-top:84px}
       </div>
     </section>
 
-    <section class="skill wrap" id="design" data-shape="1" data-side="right" data-dir="aurora">
+    <section class="skill wrap" id="design" data-shape="1" data-side="right" data-dir="expressive">
       <div class="skill-body">
         <div class="rig" aria-hidden="true"></div>
         <h2 style="--i:0">Type scale, spacing, color, and the decisions underneath them that get made once and govern every page after.</h2>
@@ -485,7 +485,7 @@ section[id]{scroll-margin-top:84px}
           <p style="--i:2">A seven-city event tour page, conference launch pages, and a calm new look for a medspa. The marketing team ships the next campaign page itself off the same system.</p>
         </div>
         <div class="dirs" id="dirs" role="group" aria-label="Type systems. Picking one changes the whole site.">
-          <button type="button" data-dir="aurora" aria-pressed="true"><i>Aurora</i><u>Bricolage Grotesque</u></button>
+          <button type="button" data-dir="expressive" aria-pressed="true"><i>Expressive</i><u>Bricolage Grotesque</u></button>
           <button type="button" data-dir="editorial" aria-pressed="false"><i>Editorial</i><u>Instrument Serif</u></button>
           <button type="button" data-dir="engineered" aria-pressed="false"><i>Engineered</i><u>DM Mono</u></button>
         </div>
@@ -622,16 +622,16 @@ section[id]{scroll-margin-top:84px}
   var root = document.documentElement;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var state = { breakT:0, theme:"aurora" };
+  var state = { breakT:0, theme:"expressive" };
 
   /* ================= the small toys ================= */
   var dsec = document.getElementById("design"), dirs = document.getElementById("dirs"),
       dnote = document.getElementById("dir-note"), reT = 0, dvals = [].slice.call(document.querySelectorAll("#spec .spec-val")), morphT = 0;
   var DIRS = {
-    aurora:{ v:["90","51","30","18","13"],
+    expressive:{ v:["90","51","30","18","13"],
       n:"A grotesque on a 1.333 scale, a 46 character measure, a 13 pixel baseline. Roomy and confident, and it still holds up on a phone." },
     editorial:{ v:["106","59","34","19","13"],
-      n:"A high contrast serif on a 1.5 scale, a 37 character measure, a 17 pixel baseline. Slower to read on purpose, for pages people sit with." },
+      n:"A high contrast serif on a 1.5 scale, a 40 character measure, a 17 pixel baseline. Slower to read on purpose, for pages people sit with." },
     engineered:{ v:["54","37","25","18","13"],
       n:"One monospace family on a 1.2 scale, a 58 character measure, a 10 pixel baseline. Tight and literal, with nothing decorative left in it." }
   };
@@ -642,7 +642,7 @@ section[id]{scroll-margin-top:84px}
     lookBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-dir") === d ? "true" : "false"); });
     dsec.setAttribute("data-dir", d);
     state.theme = d;
-    if (d === "aurora") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", d);
+    if (d === "expressive") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", d);
     root.classList.remove("retype"); void root.offsetWidth; root.classList.add("retype");
     clearTimeout(reT); reT = setTimeout(function(){ root.classList.remove("retype"); }, 700);
     dnote.textContent = cfg.n;
@@ -982,11 +982,11 @@ section[id]{scroll-margin-top:84px}
   var PALETTE = {
     /* ground low, ground high, three lights, then how strong the curtains and the horizon band are.
        Each world is a full scheme with its own spread of hue and its own values, not one hue at three strengths. */
-    aurora:    [.020,.035,.090, .043,.075,.200, .30,1.00,.76, .27,.78,1.00, .63,.48,1.00, .30,.09],
+    expressive:[.020,.035,.090, .043,.075,.200, .30,1.00,.76, .27,.78,1.00, .63,.48,1.00, .30,.09],
     editorial: [.075,.035,.082, .105,.085,.270, 1.00,.58,.30, 1.00,.40,.58, .50,.52,1.00, .27,.15],
     engineered:[.052,.034,.022, .030,.130,.145, 1.00,.72,.26, 1.00,.40,.20, .22,.86,.76, .34,.06]
   };
-  var col = PALETTE.aurora.slice();
+  var col = PALETTE.expressive.slice();
   var t0 = performance.now(), last = t0, brk2 = 0, off = { x:0, y:.33, s:.5 }, firstFrame = true;
   var sSm = scrollY, lastSm = scrollY, vel = 0, spin = 0, spin3 = 0, loose = 0, cur = -1, ema = .016, slow = 0, running = true;
 
@@ -1044,7 +1044,7 @@ section[id]{scroll-margin-top:84px}
 
     gl.disable(gl.BLEND);
     gl.useProgram(bg); gl.bindVertexArray(bgVao);
-    var want = PALETTE[state.theme] || PALETTE.aurora, ck = reduce ? 1 : 1 - Math.exp(-dt*4.3);
+    var want = PALETTE[state.theme] || PALETTE.expressive, ck = reduce ? 1 : 1 - Math.exp(-dt*4.3);
     for (var ci = 0; ci < 17; ci++) col[ci] += (want[ci] - col[ci]) * ck;
     gl.uniform2f(bu.uRes, canvas.width, canvas.height); gl.uniform1f(bu.uTime, time);
     gl.uniform3f(bu.uBg0, col[0], col[1], col[2]); gl.uniform3f(bu.uBg1, col[3], col[4], col[5]);

@@ -112,7 +112,7 @@ JSON-LD inside `build.py`. `dateModified` must be full ISO 8601 with a timezone 
 
 The whole visual language is CSS custom properties on `:root`, overridden by
 `html[data-theme]`. There are three complete worlds and the page can switch between
-them at runtime. Aurora is the default and is expressed on `:root` with no attribute.
+them at runtime. Expressive is the default and is expressed on `:root` with no attribute.
 
 ### Token groups
 
@@ -131,7 +131,7 @@ the five-step type ladder in the Design section only.
 
 ### The three worlds
 
-| | Aurora (default) | Editorial | Engineered |
+| | Expressive (default) | Editorial | Engineered |
 |---|---|---|---|
 | Ground | Midnight navy to indigo | Aubergine lifting to indigo | Warm black cooling to petrol |
 | Light | Green, cyan, violet | Apricot, rose, periwinkle | Amber, vermilion, teal |
@@ -149,8 +149,8 @@ check the contact headline and the hero at 1280px wide before you ship.
 Each world is a full scheme: a ground with its own gradient, three lights spread across the
 wheel, and its own balance of curtain to horizon glow (the last two numbers in each `PALETTE`
 row). An earlier version gave Editorial and Engineered one hue at three strengths, and they
-read as a colour filter over Aurora. If you add or retune a world, give it a warm and a cool
-light and check it beside Aurora. `--glow` stays the single UI accent in every world.
+read as a colour filter over Expressive. If you add or retune a world, give it a warm and a cool
+light and check it beside Expressive. `--glow` stays the single UI accent in every world.
 In `PALETTE` the lights are ordered so neighbours mix cleanly in the particles, which blend
 first to second and second to third only.
 
@@ -458,5 +458,5 @@ GitHub        github.com/sorenfrd
 Source        src/soren-ford.html  (edit this)
 Build         python3 src/build.py  (writes index.html)
 Sections      hero, design, build, projects, operate, product, ai, how, contact
-Themes        aurora (default), editorial, engineered
+Themes        expressive (default), editorial, engineered
 ```
