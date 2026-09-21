@@ -426,7 +426,7 @@ section[id]{scroll-margin-top:84px}
   <main id="top">
     <section class="hero wrap" data-shape="0" data-pos="top">
       <h1 style="--d:0"><span class="sr">Hi, I'm Soren. </span>I build websites and run the operations around them.</h1>
-      <p style="--d:1">Design, development, project management, and the documentation that lets a team run the thing after I hand it over. Everything on this page is hand-built, including the lights.</p>
+      <p style="--d:1">Design, development, project management, and the documentation that lets your team run it after I hand it over. Everything on this page is hand-built, including the lights.</p>
       <div class="hero-row" style="--d:2">
         <a class="btn btn-line" href="#design">See what I do</a>
         <div class="looks" role="group" aria-labelledby="looks-label">
@@ -479,7 +479,7 @@ section[id]{scroll-margin-top:84px}
           <span class="toy-label">This page has no libraries. The lights are hand-written WebGL.</span>
           <div class="toy-row">
             <button class="btn btn-line btn-sm" id="xray" type="button" aria-pressed="false">X-ray this page</button>
-            <span class="toy-note" id="xray-note">See how it is put together.</span>
+            <span class="toy-note" id="xray-note">See how it's put together.</span>
           </div>
         </div>
       </div>
@@ -508,13 +508,13 @@ section[id]{scroll-margin-top:84px}
     <section class="skill wrap" id="operate" data-shape="3" data-side="left">
       <div class="skill-body">
         <h2>Things break at 4:52 on a Friday. I plan for that.</h2>
-        <p>Written ownership, release and escalation processes, vendor and agency management, cost audits, and data checks across systems that do not talk to each other.</p>
+        <p>Written ownership, release and escalation processes, vendor and agency management, cost audits, and data checks across systems that don't talk to each other.</p>
         <div class="proof">
           <h3 class="proof-tag">Recent work</h3>
-          <p>Defined a function from scratch, including who owns what, how releases go out, and who gets called when they do not. An audit of platform usage took six figures of recurring cost off the books.</p>
+          <p>Defined a function from scratch, including who owns what, how releases go out, and who gets called when they don't. An audit of platform usage took six figures of recurring cost off the books.</p>
         </div>
         <div class="toy">
-          <span class="toy-label">Go on. It is a safe environment.</span>
+          <span class="toy-label">Go on. It's a safe environment.</span>
           <div class="toy-row">
             <button class="btn btn-line btn-sm" id="break" type="button">Break production</button>
             <span class="toy-note" id="break-note" aria-live="polite">Everything is fine.</span>
@@ -557,17 +557,17 @@ section[id]{scroll-margin-top:84px}
         <h2>Most people hand over a website and disappear.</h2>
         <p>Three ways to start, depending on what you already have. Contract or full time, the shape of the work is the same.</p>
         <div class="ways">
-          <div><b>A build.</b> It does not exist yet. We settle scope in the first week, you see real pages in the second, and you get the site plus the guide and guardrails your team needs to run it.</div>
-          <div><b>A rescue.</b> It exists and it is not working. I audit what is there, tell you honestly whether to fix it or start over, and then do that.</div>
-          <div><b>Ongoing care.</b> Releases, integrations, edits, and the 4:52 on a Friday problem, handled monthly for as long as it is useful.</div>
+          <div><b>A build.</b> It doesn't exist yet. We settle scope in the first week, you see real pages in the second, and you get the site plus the guide and guardrails your team needs to run it.</div>
+          <div><b>A rescue.</b> It exists and it isn't working. I audit what is there, tell you honestly whether to fix it or start over, and then do that.</div>
+          <div><b>Ongoing care.</b> Releases, integrations, edits, and the 4:52 on a Friday problem, handled monthly for as long as it's useful.</div>
         </div>
-        <p class="ways-end">Either way you end up able to do it without me. That is the point.</p>
+        <p class="ways-end">Either way you end up able to do it without me. That's the point.</p>
       </div>
     </section>
 
     <section class="contact wrap" id="contact" data-shape="6" data-pos="right">
       <h2>Say hello.</h2>
-      <p>Have a website that needs looking after, or one that does not exist yet? I would like to hear about it.</p>
+      <p>Have a website that needs looking after, or one that doesn't exist yet? I'd like to hear about it.</p>
       <a class="mail" href="mailto:sorenfrd@gmail.com?subject=Hello%20Soren">sorenfrd@gmail.com</a>
       <div class="contact-row">
         <button class="btn btn-line" id="copy" type="button">Copy email</button>
@@ -626,7 +626,7 @@ section[id]{scroll-margin-top:84px}
   xray.addEventListener("click", function(){
     var on = root.classList.toggle("xray"); xray.setAttribute("aria-pressed", on);
     xray.textContent = on ? "Turn x-ray off" : "X-ray this page";
-    xnote.textContent = on ? "Every box on the page, outlined." : "See how it is put together.";
+    xnote.textContent = on ? "Every box on the page, outlined." : "See how it's put together.";
   });
 
   var brk = document.getElementById("break"), bnote = document.getElementById("break-note"), busy = false;
@@ -637,9 +637,9 @@ section[id]{scroll-margin-top:84px}
   });
 
   var picks = [].slice.call(document.querySelectorAll("#pick button")), pnote = document.getElementById("pick-note"), order = [];
-  var lines = { "Fast,Cheap":"Fast and cheap. It will not be good, and I will say so up front.", "Cheap,Fast":"Fast and cheap. It will not be good, and I will say so up front.",
-    "Fast,Good":"Fast and good. It will cost more, so let us trim the scope.", "Good,Fast":"Fast and good. It will cost more, so let us trim the scope.",
-    "Cheap,Good":"Cheap and good. It will take a while. I will send a timeline.", "Good,Cheap":"Cheap and good. It will take a while. I will send a timeline." };
+  var lines = { "Fast,Cheap":"Fast and cheap. It won't be good, and I'll say so up front.", "Cheap,Fast":"Fast and cheap. It won't be good, and I'll say so up front.",
+    "Fast,Good":"Fast and good. It'll cost more, so let's trim the scope.", "Good,Fast":"Fast and good. It'll cost more, so let's trim the scope.",
+    "Cheap,Good":"Cheap and good. It'll take a while. I'll send a timeline.", "Good,Cheap":"Cheap and good. It'll take a while. I'll send a timeline." };
   picks.forEach(function(b){ b.addEventListener("click", function(){
     var name = b.textContent, at = order.indexOf(name);
     if (at > -1) order.splice(at, 1); else { order.push(name); if (order.length > 2) order.shift(); }
@@ -650,7 +650,7 @@ section[id]{scroll-margin-top:84px}
   var field = document.getElementById("field"), tag = document.getElementById("tagline"), count = document.getElementById("count"), fnote = document.getElementById("field-note");
   function upd(){ var n = tag.value.length, max = +tag.maxLength; count.textContent = n + " / " + max;
     var full = n >= max; field.classList.toggle("at-limit", full);
-    fnote.textContent = full ? "That is the limit. A thousand pages stay tidy because none of them can do this." : "Go long. See what happens."; }
+    fnote.textContent = full ? "That's the limit. A thousand pages stay tidy because none of them can do this." : "Go long. See what happens."; }
   tag.addEventListener("input", upd); upd();
 
   var copyBtn = document.getElementById("copy"), copyLive = document.getElementById("copy-live"), EMAIL = "sorenfrd@gmail.com";
