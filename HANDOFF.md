@@ -234,6 +234,23 @@ the hero already introduces the switch one screen earlier.
 - **Smallest phones.** Under 361px the look switch tightens its gaps and type, because
   "Expressive" is the longest of the three names and the row spilled past the gutter.
 
+### Motion added for the "wow"
+
+- **Look-switch burst.** `setLook(d, from)` records the pressed control's centre in
+  `state.burstAt/X/Y`. The render loop turns that into `burst`, a 140ms throw and a
+  settle of about a second, and the particle shader throws every particle outward from
+  that point with a little swirl and depth (`uBurst`, `uBurstO`). The aurora brightens
+  with it and the existing ripple fires from the same point. The palette crossfade runs
+  underneath, so the particles land in the new colours. Off under reduced motion. Any
+  new control that switches the look should pass itself as `from`.
+- **Desktop headline arrivals.** On desktop only, each `.skill h2` and the contact `h2`
+  is split into word spans (`.hw`) inside an `aria-hidden` wrapper, with one clean
+  `.sr` copy for screen readers. When the heading scrolls in, words are grouped into
+  lines by `offsetTop` at that moment and rise line by line; the rest of the section
+  (`.dv`) follows once the headline is mostly up. Phones keep their own `.rv` arrivals.
+  Nothing is hidden without JS or under reduced motion. Headings must stay plain text
+  (no nested markup) because the splitter rebuilds them from `textContent`.
+
 ### The nav
 
 The nav is one flat layer or nothing. At the top of the page it has no background, so the
@@ -303,6 +320,13 @@ right-hand copy starts just past it, so right-hand sections put their lights fur
 (`x: -0.53 * aspect`) and smaller (Design 0.44, Product 0.47, against 0.55 on the left).
 At the symmetric placement the Design shapes and the Product cube both ran under the copy.
 `#projects` has its own placement, centred in the top third above its headline.
+
+Centred sections' lights ride with the page. Everywhere else the lights hold still in the
+window while copy scrolls past on the other side, but a centred section has no other
+side: held still, its copy scrolled straight up into the shape. So for `data-side="center"`
+the frame loop adds `offRide`, the section's scroll distance from its anchor, to the
+shape's height. It is added after the easing, not through it, because eased it lagged
+the scroll and the gap between shape and headline closed while scrolling down.
 
 Centred sections (Projects, AI) start their copy 30vh down, not 50vh. At 50vh a visitor
 arriving from the nav saw mostly empty sky with the paragraph below the fold.
