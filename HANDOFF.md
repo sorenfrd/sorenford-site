@@ -251,6 +251,25 @@ the hero already introduces the switch one screen earlier.
   Nothing is hidden without JS or under reduced motion. Headings must stay plain text
   (no nested markup) because the splitter rebuilds them from `textContent`.
 
+### Making the demos discoverable
+
+Visitors missed that the page is interactive, so three cues were added. Keep them quiet;
+arrows, "click me" badges and tooltips were considered and rejected as tutorial clutter.
+
+- **"Try it" tag.** Every `.toy` starts with `<span class="try">Try it</span>` in the accent
+  colour. Any new demo gets the same tag, so the pattern stays learnable. The existing
+  toy labels stay underneath as the joke.
+- **One pulse.** The first time a demo is 90% in view and untouched, its first button or
+  input gets `.nudge` (a ring in `--glow`, two beats, about 2 seconds). Never repeats, and
+  skipped if the visitor has already pressed or focused anything in it. Off under reduced
+  motion.
+- **Lights hint.** `.lights-hint` is a fixed pill that appears once, 7 seconds after load on
+  desktop (6 on touch), only if nobody has moved a mouse or tapped yet, and only while the
+  hero is on screen. It leaves on first interaction, after 6.5 seconds, or when the hero
+  scrolls away. Bottom centre on desktop; on phones it sits over the lights just under the
+  nav, clear of the copy and the look switch. It replaced the old inline hint in the hero
+  row, which was removed for clutter.
+
 ### The nav
 
 The nav is one flat layer or nothing. At the top of the page it has no background, so the
