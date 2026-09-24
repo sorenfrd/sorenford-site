@@ -253,13 +253,22 @@ the hero already introduces the switch one screen earlier.
 
 ### The launch-date demo (Projects)
 
-It replaced the fast, cheap, good picker. Six phases with dependencies (`P`), a forward and
-backward pass for the critical path, and three scope cuts (`CUTS`) that apply as the date
-moves under seven weeks. Critical tasks are drawn in `--glow`, spare time as a dashed buffer,
-and under four weeks it refuses with a plain line. Durations are relative weeks for
-illustration, not a quote or a claim, so they are exempt from the "never invent numbers"
-rule; keep them relative and never attach a price or a client to them. The copy for each
-state lives in `draw()`.
+It replaced the fast, cheap, good picker. The rule for its copy: every date gets a yes and a
+plan, never a refusal and never a list of things that were cut. Deferred work is scheduled in
+a "Phase two" lane after launch, not removed.
+
+`plan(T)` holds six phases with dependencies. A dependency is either "fs" (waits for the
+finish) or a number (starts that many weeks after the other starts, i.e. overlapped work).
+As the date comes in the plan moves, in order: build overlaps design (6 weeks), content and
+build slim down with animations and the blog moved to phase two, and integrations overlap
+too (5 weeks). Under 5 weeks the full plan stays at 5 and a separate landing page launches
+first, drawn as its own row with a second marker. A forward and backward pass finds the
+critical path, drawn in `--glow`, and the dependency lines between critical phases carry
+an animated dash (off under reduced motion). The launch marker drags directly on the chart;
+the range input stays for keyboard and screen reader users and is the single source of
+truth. Durations are relative weeks for illustration, not a quote, so they are exempt from
+the "never invent numbers" rule; keep them relative and never attach a price or a client.
+The copy for each state lives at the end of `draw()`.
 
 ### Making the demos discoverable
 
