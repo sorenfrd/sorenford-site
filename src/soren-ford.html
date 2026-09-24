@@ -142,6 +142,32 @@ section[id]{scroll-margin-top:84px}
 .hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(22px,2.4vw,36px)}
 /* The hint is parked. With the look switch in this row it became a third thing competing for the same glance, and the
    lights answer the cursor on their own. To bring it back, delete the display rule. */
+/* the launch-date demo: a small critical-path plan that re-flows as the date moves */
+.tl{position:relative;display:grid;gap:7px;margin:26px 0 14px;--lw:92px}
+.tl-row{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;gap:10px}
+.tl-name{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--soft);white-space:nowrap}
+.tl-track{position:relative;height:14px}
+.tl-bar{position:absolute;top:0;bottom:0;border-radius:min(var(--radius),4px);background:color-mix(in srgb,var(--text) 24%,transparent);
+  transition:left .55s cubic-bezier(.16,1,.3,1),width .55s cubic-bezier(.16,1,.3,1),background-color .35s,opacity .35s}
+.tl-bar.crit{background:var(--glow)}
+.tl-bar.late{opacity:.35}
+.tl-weeks{display:grid;grid-template-columns:var(--lw) 1fr;gap:10px}
+.tl-scale{position:relative;height:16px;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.tl-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tl-scale span:first-child{transform:none}.tl-scale span:last-child{transform:translateX(-100%)}
+.tl-launch{position:absolute;top:-6px;bottom:18px;width:0;border-left:1.5px solid var(--text);transition:left .55s cubic-bezier(.16,1,.3,1)}
+.tl-launch i{position:absolute;top:-16px;left:0;transform:translateX(-50%);font-style:normal;font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--text);white-space:nowrap}
+.tl-buffer{position:absolute;top:0;bottom:0;border:1.5px dashed color-mix(in srgb,var(--glow) 70%,transparent);border-radius:min(var(--radius),4px);
+  transition:left .55s cubic-bezier(.16,1,.3,1),width .55s cubic-bezier(.16,1,.3,1),opacity .35s}
+.tl-control{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tl-control label{font-family:var(--mono);font-size:13px;color:var(--soft);min-width:18ch}
+.tl-control b{color:var(--text);font-weight:500}
+.tl-control input{flex:1 1 200px;accent-color:var(--glow);height:28px;cursor:pointer}
+.tl-note{margin-top:10px!important;font-size:.98rem!important;color:var(--text)!important;min-height:3.2em;max-width:none!important}
+.tl-note s{text-decoration:none;color:var(--soft)}
+#projects .toy{text-align:left}
+@media (max-width:820px){.tl{--lw:78px}.tl-name{font-size:11.5px}.tl-note{min-height:4.6em}.tl-control{gap:6px}.tl-control input{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.tl-bar,.tl-launch,.tl-buffer{transition:none}}
 /* the lights hint: appears once, only if nobody has touched the lights after a few seconds, and leaves on first interaction */
 .lights-hint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:15;transform:translate(-50%,10px);
   font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--text);white-space:nowrap;
@@ -533,13 +559,13 @@ section[id]{scroll-margin-top:84px}
         </div>
         <div class="toy">
           <span class="try" aria-hidden="true">Try it</span>
-          <span class="toy-label">Every project, eventually.</span>
-          <div class="toy-row" id="pick">
-            <button class="btn btn-line btn-sm" type="button" aria-pressed="false">Fast</button>
-            <button class="btn btn-line btn-sm" type="button" aria-pressed="false">Cheap</button>
-            <button class="btn btn-line btn-sm" type="button" aria-pressed="false">Good</button>
-            <span class="toy-note" id="pick-note" aria-live="polite">Pick what matters.</span>
+          <span class="toy-label">A website launch, planned. Move the date and watch the plan answer.</span>
+          <div class="tl" id="tl" aria-hidden="true"></div>
+          <div class="tl-control">
+            <label for="tl-date">Launch in <b id="tl-weeks">7</b> weeks</label>
+            <input id="tl-date" type="range" min="3" max="12" step="1" value="7">
           </div>
+          <p class="tl-note" id="tl-note" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -684,16 +710,46 @@ section[id]{scroll-margin-top:84px}
     setTimeout(function(){ root.classList.remove("broken"); state.breakT = 0; bnote.textContent = "Rolled back in 1.4 seconds. Nobody noticed."; busy = false; }, 1400);
   });
 
-  var picks = [].slice.call(document.querySelectorAll("#pick button")), pnote = document.getElementById("pick-note"), order = [];
-  var lines = { "Fast,Cheap":"Fast and cheap. It won’t be good, and I’ll say so up front.", "Cheap,Fast":"Fast and cheap. It won’t be good, and I’ll say so up front.",
-    "Fast,Good":"Fast and good. It’ll cost more, so let’s trim the scope.", "Good,Fast":"Fast and good. It’ll cost more, so let’s trim the scope.",
-    "Cheap,Good":"Cheap and good. It’ll take a while. I’ll send a timeline.", "Good,Cheap":"Cheap and good. It’ll take a while. I’ll send a timeline." };
-  picks.forEach(function(b){ b.addEventListener("click", function(){
-    var name = b.textContent, at = order.indexOf(name);
-    if (at > -1) order.splice(at, 1); else { order.push(name); if (order.length > 2) order.shift(); }
-    picks.forEach(function(x){ x.setAttribute("aria-pressed", order.indexOf(x.textContent) > -1); });
-    pnote.textContent = order.length === 2 ? lines[order.join(",")] : order.length === 1 ? "And one more." : "Pick what matters.";
-  }); });
+  /* launch-date demo. Relative weeks only: this shows how the plan reacts, not a quote. */
+  (function(){
+    var P=[{id:"disc",n:"Discovery",d:1,a:[]},{id:"des",n:"Design",d:2,a:["disc"]},{id:"con",n:"Content",d:3,a:["disc"]},
+           {id:"bld",n:"Build",d:3,a:["des"]},{id:"int",n:"Integrations",d:2,a:["des"]},{id:"qa",n:"QA",d:1,a:["bld","int","con"]}];
+    var CUTS=[{at:6,fx:{bld:-1},n:"Custom animations become a follow-up."},
+              {at:5,fx:{des:-1},n:"One design round instead of two. You pick a direction on day one."},
+              {at:4,fx:{bld:-1,int:-1,con:-1},n:"The blog migration moves to phase two, and the CRM sync starts as a simple form."}];
+    var SPAN=12, tl=document.getElementById("tl"), inp=document.getElementById("tl-date"), wk=document.getElementById("tl-weeks"), note=document.getElementById("tl-note");
+    var pct=function(w){ return (w/SPAN*100)+"%"; }, bars={}, launch, buffer;
+    P.forEach(function(ph){ var r=document.createElement("div"); r.className="tl-row";
+      r.innerHTML='<span class="tl-name">'+ph.n+'</span><div class="tl-track"><span class="tl-bar"></span></div>'; tl.appendChild(r);
+      bars[ph.id]=r.querySelector(".tl-bar"); if (ph.id==="qa"){ buffer=document.createElement("span"); buffer.className="tl-buffer"; r.querySelector(".tl-track").appendChild(buffer); } });
+    var sc=document.createElement("div"); sc.className="tl-weeks";
+    sc.innerHTML='<span></span><div class="tl-scale">'+[0,3,6,9,12].map(function(w){ return '<span style="left:'+pct(w)+'">'+(w?"wk "+w:"start")+'</span>'; }).join("")+'</div>';
+    tl.appendChild(sc);
+    var lane=document.createElement("div"); lane.style.cssText="position:absolute;top:0;bottom:0;right:0;left:calc(var(--lw) + 10px);pointer-events:none";
+    launch=document.createElement("span"); launch.className="tl-launch"; launch.innerHTML="<i>launch</i>"; lane.appendChild(launch); tl.appendChild(lane);
+    function plan(T){
+      var d={}; P.forEach(function(p){ d[p.id]=p.d; }); var cut=[];
+      CUTS.forEach(function(c){ if (T<=c.at){ cut.push(c.n); for (var k in c.fx) d[k]+=c.fx[k]; } });
+      var es={}, ef={}; P.forEach(function(p){ es[p.id]=Math.max.apply(null,[0].concat(p.a.map(function(x){ return ef[x]; }))); ef[p.id]=es[p.id]+d[p.id]; });
+      var fin=ef.qa, lf={}, ls={}; P.slice().reverse().forEach(function(p){
+        var succ=P.filter(function(q){ return q.a.indexOf(p.id)>-1; }); lf[p.id]=succ.length?Math.min.apply(null,succ.map(function(q){ return ls[q.id]; })):fin; ls[p.id]=lf[p.id]-d[p.id]; });
+      return {d:d,es:es,ef:ef,fin:fin,crit:function(id){ return ls[id]-es[id]===0; },cut:cut};
+    }
+    function draw(){
+      var T=+inp.value, pl=plan(T), floor=T<pl.fin; wk.textContent=T;
+      P.forEach(function(p){ var b=bars[p.id]; b.style.left=pct(pl.es[p.id]); b.style.width=pct(pl.d[p.id]);
+        b.classList.toggle("crit",pl.crit(p.id)); b.classList.toggle("late",floor&&pl.ef[p.id]>T); });
+      launch.style.left=pct(T);
+      var buf=T-pl.fin; buffer.style.left=pct(pl.fin); buffer.style.width=pct(Math.max(buf,0)); buffer.style.opacity=buf>0?1:0;
+      var msg;
+      if (floor) msg="Not in "+T+" weeks. That date needs a second developer or a smaller site, and I’ll tell you which on day one.";
+      else if (buf>0) msg=buf+" week"+(buf>1?"s":"")+" of buffer for whatever nobody saw coming. The highlighted path still sets the pace.";
+      else if (!pl.cut.length) msg="No buffer. Design, build and QA set the date, so those are the ones to protect.";
+      else msg=(P.every(function(p){ return pl.crit(p.id); })?"Every task is on the critical path now. ":"")+"To make it: <s>"+pl.cut.join("</s> <s>")+"</s>";
+      note.innerHTML=msg;
+    }
+    inp.addEventListener("input",draw); draw();
+  })();
 
   var field = document.getElementById("field"), tag = document.getElementById("tagline"), count = document.getElementById("count"), fnote = document.getElementById("field-note");
   function upd(){ var n = tag.value.length, max = +tag.maxLength; count.textContent = n + " / " + max;
