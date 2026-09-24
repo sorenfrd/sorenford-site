@@ -251,6 +251,16 @@ the hero already introduces the switch one screen earlier.
   Nothing is hidden without JS or under reduced motion. Headings must stay plain text
   (no nested markup) because the splitter rebuilds them from `textContent`.
 
+### The launch-date demo (Projects)
+
+It replaced the fast, cheap, good picker. Six phases with dependencies (`P`), a forward and
+backward pass for the critical path, and three scope cuts (`CUTS`) that apply as the date
+moves under seven weeks. Critical tasks are drawn in `--glow`, spare time as a dashed buffer,
+and under four weeks it refuses with a plain line. Durations are relative weeks for
+illustration, not a quote or a claim, so they are exempt from the "never invent numbers"
+rule; keep them relative and never attach a price or a client to them. The copy for each
+state lives in `draw()`.
+
 ### Making the demos discoverable
 
 Visitors missed that the page is interactive, so three cues were added. Keep them quiet;
