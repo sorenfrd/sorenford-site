@@ -217,6 +217,23 @@ three faces, and under 1100px the ladder is allowed to wrap. The type note (`#di
 the specimen's caption, not a paragraph in the copy. The "Try one" label was removed because
 the hero already introduces the switch one screen earlier.
 
+### Small details that are easy to undo by accident
+
+- **Reading sizes.** Section body text is `clamp(1.06rem, 1.32vw, 1.25rem)`, about 19px
+  at 1440. Proof text is about 17px. Mono labels (proof tags, the look label, toy labels)
+  are 13.5px. `--soft` was lifted one step in all three worlds for contrast. Do not drop
+  these back: at 17px in the old grey, paragraphs read as captions next to the headlines.
+- **Toolbar colour.** `setLook()` also writes `<meta name="theme-color">` from
+  `THEME_BAR`, so Safari's toolbar follows the look. Keep `THEME_BAR` in step with each
+  world's `--night`.
+- **Tap polish.** `-webkit-tap-highlight-color: transparent` on `html` and
+  `touch-action: manipulation` on controls. Every control has its own `:active` state, so
+  nothing is lost.
+- **Skip link.** `.skip` is the first thing in `.page`, hidden above the window until it
+  gets keyboard focus. It targets `main`, which has `tabindex="-1"` so focus actually moves.
+- **Smallest phones.** Under 361px the look switch tightens its gaps and type, because
+  "Expressive" is the longest of the three names and the row spilled past the gutter.
+
 ### The nav
 
 The nav is one flat layer or nothing. At the top of the page it has no background, so the
@@ -273,11 +290,26 @@ Shapes 0 and 2 are rebuilt once webfonts load, because they sample real glyphs.
 
 `place(sec)` returns `{x, y, s}` in clip space for each section. The frame loop finds
 which two sections the viewport centre sits between, lerps between their placements,
-and crossfades the particle targets. One section has a hand-tuned override:
+and crossfades the particle targets.
 
-- `#design` used to have one, back when it sat on the left with its specimen in the lower
-  left. It now sits on the right like any other right-hand section and uses the default.
-- `#projects` sits high above the centred headline, which has no free side.
+Each section's anchor (`mids[]`) is its top plus half a screen, or its middle if it is
+shorter than a screen. That is the scroll position the nav lands on, so the lights have
+finished moving by the time you arrive. Anchoring a section taller than a screen at its
+true middle left the hand-off unfinished on arrival; Design showed its shapes still
+crossing the headline.
+
+Placement is not symmetric. Left-hand copy ends well short of the centre line, but
+right-hand copy starts just past it, so right-hand sections put their lights further out
+(`x: -0.53 * aspect`) and smaller (Design 0.44, Product 0.47, against 0.55 on the left).
+At the symmetric placement the Design shapes and the Product cube both ran under the copy.
+`#projects` has its own placement, centred in the top third above its headline.
+
+Centred sections (Projects, AI) start their copy 30vh down, not 50vh. At 50vh a visitor
+arriving from the nav saw mostly empty sky with the paragraph below the fold.
+
+When checking placement in headless Chromium, remember software GL runs this page at
+3 to 5 frames a second, so the eased placement needs 8 to 10 seconds to settle. A
+screenshot taken sooner shows lights mid-move and looks like an overlap bug.
 
 ### Small screens (under 821px)
 
@@ -349,6 +381,9 @@ language, no superlatives, no "passionate about."
 
 **No em dashes anywhere.** Rewrite the sentence instead of substituting another dash.
 This is a hard rule and it is the fastest way to make the copy read as machine-written.
+
+**Typeset apostrophes.** Contractions in visible copy use ’, not a straight '. That
+includes the toy messages in the script. Code keeps straight quotes.
 
 **Heading structure is deliberately varied.** The page previously had six headings that
 were all the same shape (a setup followed by a reversal) and it read as one joke told
