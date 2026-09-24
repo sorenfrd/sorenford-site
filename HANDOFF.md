@@ -28,6 +28,8 @@ would make the copy a lie.
 ├── src/
 │   ├── soren-ford.html     SOURCE OF TRUTH, edit this
 │   └── build.py            generates ../index.html
+├── .vercelignore           keeps src/ and this file off the live site
+├── HANDOFF.md              this file, never deployed
 ├── vercel.json
 ├── robots.txt
 ├── sitemap.xml
@@ -38,17 +40,19 @@ would make the copy a lie.
 ```
 
 `src/` is committed on purpose. The source has to live with the code or the next person
-has no way to make a change safely. It is excluded from search in both `robots.txt` and
-`vercel.json`, and Vercel serves the root as static files without running anything, so
-`build.py` sitting there is inert.
+has no way to make a change safely. It is not deployed: `.vercelignore` lists `src`,
+`HANDOFF.md` and itself, so Vercel skips them on every deploy and `/src/soren-ford.html` and
+`/HANDOFF.md` return 404 on the live site. Keep the GitHub repo private, since the repo is
+the one place the readable source and this handoff are still visible.
 
 | File | Purpose |
 |---|---|
 | `index.html` | The entire site. HTML, CSS, JS and both GLSL shaders inline. Generated. |
 | `src/soren-ford.html` | The source. Every edit starts here. |
 | `src/build.py` | Wraps the source into `index.html`. |
-| `vercel.json` | Response headers. Noindex on the resume PDF, on `/src/`, and on the `.vercel.app` host. |
-| `robots.txt` | Allows everything except the resume PDF and `/src/`. Points at the sitemap. |
+| `.vercelignore` | Files kept in the repo but never deployed: `src`, `HANDOFF.md`, itself. |
+| `vercel.json` | Response headers. Noindex on the resume PDF and on the `.vercel.app` host. |
+| `robots.txt` | Allows everything except the resume PDF. Points at the sitemap. |
 | `sitemap.xml` | One URL, the apex, with a `lastmod`. Bump the date when content changes. |
 | `llms.txt` | Plain-text summary for AI crawlers. |
 | `Soren_Ford_Resume.pdf` | Linked from the contact block. Blocked from indexing. |
@@ -91,6 +95,19 @@ find yourself editing `index.html`, stop and check whether `src/` is present fir
 
 Anything that belongs in the `<head>` (meta tags, structured data, analytics, icons)
 lives in `build.py`, not in the source file. That includes `dateModified`.
+
+`build.py` also packs the output. CSS loses comments and whitespace. JS loses block
+comments, indentation and blank lines but keeps its line breaks, so automatic semicolon
+insertion behaves exactly as in the source. HTML loses indentation, blank lines and
+comments but keeps line breaks, so spacing between inline elements is unchanged. It is a
+deterrent to casual copying, not protection: anything a browser runs can be read. The
+minifier assumes three things about the source, and breaks if they stop being true: no
+`//` line comments (use `/* */`), no template literals (backticks), and no `/*` inside a
+string. The source currently has none of the three. After a build, run `node --check` on
+each inline script if you have changed JS.
+
+The footer carries a copyright line (`&copy; 2026 Soren Ford.`). Update the year when
+the content changes in a new year.
 
 ---
 

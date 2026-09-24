@@ -1,0 +1,5 @@
+# Kept in the repo, never deployed. The source and the handoff are for whoever works on the site,
+# not for visitors. Vercel skips these on every deploy, Git or CLI.
+src
+HANDOFF.md
+.vercelignore
