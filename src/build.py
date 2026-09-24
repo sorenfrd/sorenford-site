@@ -11,6 +11,25 @@ HERE = Path(__file__).resolve().parent
 SRC  = HERE / 'soren-ford.html'
 OUT  = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / 'index.html'
 
+def minify(doc):
+    """Conservative minify for the deployed file. The source stays readable; only index.html is packed.
+    CSS: comments out, whitespace collapsed. JS: block comments, indentation and blank lines out, line
+    breaks kept so automatic semicolon insertion still behaves. HTML: indentation, blank lines and
+    comments out, line breaks kept so spacing between inline elements does not change."""
+    def css(m):
+        c = re.sub(r'/\*.*?\*/', '', m.group(2), flags=re.S)
+        c = re.sub(r'\s+', ' ', c)
+        c = re.sub(r'\s*([{};])\s*', r'\1', c).replace(';}', '}')
+        return m.group(1) + c.strip() + m.group(3)
+    def js(m):
+        c = re.sub(r'/\*.*?\*/', '', m.group(2), flags=re.S)
+        c = '\n'.join(l.strip() for l in c.split('\n') if l.strip())
+        return m.group(1) + c + m.group(3)
+    doc = re.sub(r'(<style>)(.*?)(</style>)', css, doc, flags=re.S)
+    doc = re.sub(r'(<script>)(.*?)(</script>)', js, doc, flags=re.S)
+    doc = re.sub(r'<!--.*?-->\n?', '', doc, flags=re.S)
+    return '\n'.join(l.strip() for l in doc.split('\n') if l.strip()) + '\n'
+
 s = SRC.read_text()
 m=re.match(r'(<title>.*?</title>\n<script>.*?</script>\n<link[^>]+>\n<style>.*?</style>\n)(.*)',s,re.S)
 head,body=m.group(1),m.group(2)
@@ -41,7 +60,7 @@ html=f'''<!doctype html>
 {{"@context":"https://schema.org","@graph":[
 {{"@type":"Person","@id":"https://sorenford.com/#person","name":"Soren Ford","url":"https://sorenford.com/","image":"https://sorenford.com/og.png","email":"mailto:sorenfrd@gmail.com","jobTitle":"Web Operations Lead","description":"Web operations lead who designs and builds websites and runs the projects, processes and platforms around them.","address":{{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"}},"knowsAbout":["Web operations","Project management","Web design","Front-end development","WordPress","React","Product management","Process design","Vendor management","Event operations","AI-assisted development"],"sameAs":["https://www.linkedin.com/in/soren-w-ford/","https://github.com/sorenfrd"]}},
 {{"@type":"WebSite","@id":"https://sorenford.com/#website","url":"https://sorenford.com/","name":"Soren Ford","inLanguage":"en-US","publisher":{{"@id":"https://sorenford.com/#person"}}}},
-{{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{{"@id":"https://sorenford.com/#website"}},"mainEntity":{{"@id":"https://sorenford.com/#person"}},"dateModified":"2026-09-21T10:00:00-06:00"}}
+{{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{{"@id":"https://sorenford.com/#website"}},"mainEntity":{{"@id":"https://sorenford.com/#person"}},"dateModified":"2026-09-24T10:00:00-06:00"}}
 ]}}
 </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -56,5 +75,5 @@ html=f'''<!doctype html>
 </body>
 </html>
 '''
-OUT.write_text(html)
+OUT.write_text(minify(html))
 print('wrote', OUT)
