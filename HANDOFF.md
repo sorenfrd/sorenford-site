@@ -277,8 +277,10 @@ The copy for each state lives at the end of `draw()`.
 - **AI demo (draw).** Visitors draw on a pad and the AI section's particles rebuild the
   drawing as a 3D solid. It replaced a registration-check table (read as one more
   panel-and-button) and then a type-a-word mode (letters made of particles, turning in 3D,
-  were hard to read). The section's headline is "Rough in, finished out." so the demo is the section's point
-  rather than a detour, and the copy says outright "No AI in this one, just code" so nobody mistakes it for an AI claim.
+  were hard to read). The section is about building tools, not about AI: the headline is "If the team does it
+  twice, I build the tool.", the nav calls it Automation, and coding agents get one plain
+  mention. Earlier versions led with AI and read as if AI did the work. The demo is framed
+  as a small hand-built tool, and the copy says outright "No AI in this one, just code" so nobody mistakes it for an AI claim.
   The UI lives before the WebGL code and calls `state.buildShape(kind, src)`, which the WebGL
   code installs; without WebGL the demo says so. The builder rasterises the strokes (a stroke
   that ends near its start is filled as a closed shape, others stay as thick lines), then
@@ -371,7 +373,7 @@ Section to shape mapping:
 | projects | 7 | stacked bars |
 | operate | 3 | orbit rings |
 | product | 4 | wireframe cube |
-| ai | 5 | stars |
+| ai (nav: Automation) | 5 | stars, or the visitor's drawing |
 | how | 8 | three tracks converging into one |
 | contact | 6 | paper plane |
 
