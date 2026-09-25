@@ -206,8 +206,9 @@ set of `--dir-*` tokens and it was a maintenance trap. Do not reintroduce one.
 
 ### Which side each section sits on
 
-Hero left, Design right, Build left, Projects centre, Operate left, Product right, AI centre,
-Working together left, Contact left. The hero and Design used to both sit left with lights
+Hero left, Design right, Build left, Projects centre, Operate left, Product right, AI left,
+Working together right, Contact left. (AI moved from centre to left so its lights sit beside the
+make-a-shape demo; Working together flipped right to keep the alternation.) The hero and Design used to both sit left with lights
 upper right, which made the first two screens the same composition. If you add or reorder a
 section, keep neighbours on different sides. A section cannot be split across both sides,
 because the lights are fixed in the window while copy scrolls, so they must own one side each.
@@ -273,12 +274,16 @@ The copy for each state lives at the end of `draw()`.
 
 ### Added for the "cool" pass
 
-- **AI demo (registration check).** Seven made-up registrations with four planted problems:
-  a duplicate differing only by case and a space, a VIP ticket paid at the General price, a
-  misspelled company, and an email with no domain ending. "Run the check" really runs the
-  checks in the browser (normalised email match, price table, edit distance of 2 or less
-  against a more common company name, email pattern) and reports its own time. The names
-  and companies are invented; never swap in real attendee data.
+- **AI demo (type or draw).** It replaced a registration-check table that read as one more
+  panel-and-button. Visitors type a word (up to 12 characters) or draw on a pad, and the AI
+  section's particles rebuild it as a 3D solid. The UI lives before the WebGL code and calls
+  `state.buildShape(kind, src)`, which the WebGL code installs; without WebGL the demo says so.
+  The builder rasterises the input (text in the current look's heading face; drawings as thick
+  strokes, with any stroke that ends near its start filled as a closed shape), then `extrude()`
+  places particles on the front and back faces and along the edges through the depth. The
+  result replaces `shapes[5]`, a burst from the shape's screen position covers the swap, and
+  words sway while drawings turn all the way round (`ang()`). "Back to the stars" restores
+  the original. Drawings build 650ms after the last stroke, so a drawing can have several.
 - **Paper plane send-off.** Clicking the email or "Copy email" while the contact section is
   on screen sets `state.flyAt`. The shader (`uFly`, `uFlyA`) throws the plane up and right
   with a trailing stagger, then fades it back in at home after about 2.5 seconds. Off under

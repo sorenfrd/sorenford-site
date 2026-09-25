@@ -181,21 +181,25 @@ section[id]{scroll-margin-top:84px}
 #projects .toy{text-align:left}
 @media (max-width:820px){.tl-p2note{display:none}.tl{--lw:78px}.tl-name{font-size:11.5px}.tl-note{min-height:4.6em}.tl-control{gap:6px}.tl-control input{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.tl-bar,.tl-mark,.tl-buffer,.tl-row{transition:none}.tl-links path.crit{animation:none}}
-/* the AI demo: a registration export, checked for real in the browser */
-.chk{display:grid;gap:0;margin:2px 0 14px;border-top:1px solid var(--panel-line)}
-.chk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--panel-line);
-  transition:background-color .4s}
-.chk-row b{font-weight:500;color:var(--text);font-size:.95rem}
-.chk-row small{display:block;font-family:var(--mono);font-size:12px;color:var(--soft);overflow-wrap:anywhere}
-.chk-co{font-size:.92rem;color:var(--soft)}.chk-co::before{content:"· "}
-.chk-tier{font-family:var(--mono);font-size:12px;color:var(--soft);text-align:right;white-space:nowrap}
-.chk-flag{grid-column:1/-1;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--glow);max-height:0;overflow:hidden;opacity:0;
-  transition:max-height .5s cubic-bezier(.16,1,.3,1),opacity .4s;transition-delay:calc(var(--k,0)*90ms)}
-.chk-row.bad{background:color-mix(in srgb,var(--glow) 7%,transparent)}
-.chk-row.bad .chk-flag{max-height:3em;opacity:1}
-.chk-row.bad .hit{color:var(--glow);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-#ai .toy{text-align:left}
-@media (prefers-reduced-motion:reduce){.chk-row,.chk-flag{transition:none}}
+/* the AI demo: type a word or draw a shape, and the particles build it in 3D */
+.mk-modes{display:flex;gap:18px;margin:2px 0 12px}
+.mk-mode{appearance:none;background:none;border:0;padding:4px 0 6px;cursor:pointer;position:relative;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--soft)}
+.mk-mode::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--glow);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.mk-mode[aria-pressed="true"]{color:var(--text)}.mk-mode[aria-pressed="true"]::after{transform:scaleX(1)}
+.mk-type{display:flex;gap:10px;flex-wrap:wrap}
+.mk-type input{flex:1 1 180px;min-width:0;font:inherit;font-size:1.05rem;color:var(--text);background:color-mix(in srgb,var(--night) 55%,transparent);
+  border:1.5px solid var(--panel-line);border-radius:var(--pill);padding:.6em 1.1em}
+.mk-type input::placeholder{color:var(--faint)}
+.mk-draw{position:relative}
+#mk [hidden]{display:none!important}
+.mk-pad{display:block;width:100%;height:180px;border-radius:var(--radius);border:1.5px dashed var(--panel-line);background:color-mix(in srgb,var(--night) 45%,transparent);
+  cursor:crosshair;touch-action:none}
+.mk-clear,.mk-reset{appearance:none;background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--soft);padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.mk-clear{position:absolute;right:12px;top:6px}
+.mk-clear:hover,.mk-reset:hover{color:var(--text)}
+#mk .toy-row{margin-top:10px;justify-content:space-between}
+#mk .toy-note{flex-basis:auto}
+@media (max-width:820px){.mk-pad{height:160px}#mk .toy-note{flex-basis:100%}}
 /* the lights hint: appears once, only if nobody has touched the lights after a few seconds, and leaves on first interaction */
 .lights-hint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:15;transform:translate(-50%,10px);
   font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--text);white-space:nowrap;
@@ -636,7 +640,7 @@ section[id]{scroll-margin-top:84px}
       </div>
     </section>
 
-    <section class="skill wrap" id="ai" data-shape="5" data-side="center" data-pos="top">
+    <section class="skill wrap" id="ai" data-shape="5" data-side="left">
       <div class="skill-body">
         <h2>I use coding agents every day, mostly to stop doing the same job twice.</h2>
         <p>Coding agents for production front ends, instruction sets that carry brand and code standards from one project to the next, and scripted checks across spreadsheets, site code and exports.</p>
@@ -644,19 +648,31 @@ section[id]{scroll-margin-top:84px}
           <h3 class="proof-tag">Recent work</h3>
           <p>One-off requests become repeatable tools, so the second time is always faster than the first.</p>
         </div>
-        <div class="toy">
+        <div class="toy mk" id="mk">
           <span class="try" aria-hidden="true">Try it</span>
-          <span class="toy-label">An event registration export, the way it usually arrives.</span>
-          <div class="chk" id="chk"></div>
+          <span class="toy-label">Describe it once and the lights build it. Type a word or draw something.</span>
+          <div class="mk-modes" role="group" aria-label="How to make a shape">
+            <button type="button" class="mk-mode" data-mode="type" aria-pressed="true">Type</button>
+            <button type="button" class="mk-mode" data-mode="draw" aria-pressed="false">Draw</button>
+          </div>
+          <form class="mk-type" id="mk-type" autocomplete="off">
+            <label class="sr" for="mk-word">A word for the lights</label>
+            <input id="mk-word" type="text" maxlength="12" placeholder="Your name…" spellcheck="false">
+            <button class="btn btn-line btn-sm" type="submit">Build it</button>
+          </form>
+          <div class="mk-draw" id="mk-draw" hidden>
+            <canvas class="mk-pad" id="mk-pad" aria-label="Drawing pad. Draw a shape and the lights build it in 3D."></canvas>
+            <button class="mk-clear" id="mk-clear" type="button">Clear</button>
+          </div>
           <div class="toy-row">
-            <button class="btn btn-line btn-sm" id="chk-run" type="button">Run the check</button>
-            <span class="toy-note" id="chk-note" aria-live="polite">Seven rows. Something is off in a few of them.</span>
+            <span class="toy-note" id="mk-note" aria-live="polite">It turns up in 3D, beside this.</span>
+            <button class="mk-reset" id="mk-reset" type="button" hidden>Back to the stars</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="skill wrap" id="how" data-shape="8" data-side="left">
+    <section class="skill wrap" id="how" data-shape="8" data-side="right">
       <div class="skill-body">
         <h2>Most people hand over a website and disappear.</h2>
         <p>Three ways to start, depending on what you already have. Contract or full time, the shape of the work is the same.</p>
@@ -747,47 +763,45 @@ section[id]{scroll-margin-top:84px}
     setTimeout(function(){ root.classList.remove("broken"); state.breakT = 0; bnote.textContent = "Rolled back in 1.4 seconds. Nobody noticed."; busy = false; }, 1400);
   });
 
-  /* AI demo: a registration export with the usual problems. The check below really runs, on this data, in the browser. */
+  /* AI demo: type or draw, and the lights build it. The UI lives here; the shape itself is built by state.buildShape,
+     which the WebGL code installs. Without WebGL the demo says so instead of doing nothing. */
   (function(){
-    var ROWS=[
-      {n:"Maren Solberg",e:"maren@northpine.co",c:"Northpine Co",t:"General",p:450},
-      {n:"Dev Kapoor",e:"dev.kapoor@lumenfield.com",c:"Lumenfield",t:"VIP",p:900},
-      {n:"Maren Solberg",e:"Maren@Northpine.co ",c:"Northpine Co",t:"General",p:450},
-      {n:"Ada Whitlock",e:"ada@harborline.io",c:"Harborline",t:"VIP",p:450},
-      {n:"Tomas Reyes",e:"tomas@lumenfeild.com",c:"Lumenfeild",t:"General",p:450},
-      {n:"Priya Natarajan",e:"priya@quarryhill",c:"Quarry Hill",t:"General",p:450},
-      {n:"Leo Brandt",e:"leo@lumenfield.com",c:"Lumenfield",t:"General",p:450}];
-    var PRICE={General:450,VIP:900}, box=document.getElementById("chk"), run=document.getElementById("chk-run"), note=document.getElementById("chk-note");
-    var esc=function(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
-    box.innerHTML=ROWS.map(function(r){ return '<div class="chk-row"><span><b>'+esc(r.n)+'</b> <span class="chk-co">'+esc(r.c)+'</span><small class="chk-e">'+esc(r.e.trim())+'</small></span>'+
-      '<span class="chk-tier">'+r.t+' · $'+r.p+'</span><span class="chk-flag"></span></div>'; }).join("");
-    function lev(a,b){ var m=[],i,j; for(i=0;i<=a.length;i++){ m[i]=[i]; } for(j=0;j<=b.length;j++) m[0][j]=j;
-      for(i=1;i<=a.length;i++) for(j=1;j<=b.length;j++) m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return m[a.length][b.length]; }
-    function check(){
-      var out=ROWS.map(function(){ return []; }), seen={}, cos={};
-      ROWS.forEach(function(r){ cos[r.c]=(cos[r.c]||0)+1; });
-      ROWS.forEach(function(r,i){
-        var e=r.e.trim().toLowerCase();
-        if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) out[i].push(["e","Email has no domain ending. The receipt will bounce."]);
-        if (seen[e]!==undefined) out[i].push(["e","Same person as row "+(seen[e]+1)+". Email only differs by case and a space."]); else seen[e]=i;
-        if (PRICE[r.t]!==r.p) out[i].push(["t",r.t+" costs $"+PRICE[r.t]+", paid $"+r.p+". Wrong tier or an unpaid balance."]);
-        Object.keys(cos).forEach(function(c){ if (c!==r.c && cos[c]>cos[r.c] && lev(c.toLowerCase(),r.c.toLowerCase())<=2) out[i].push(["c","Probably “"+c+"”. Same company, misspelled."]); });
-      });
-      return out;
+    var box=document.getElementById("mk"), note=document.getElementById("mk-note"), reset=document.getElementById("mk-reset");
+    var form=document.getElementById("mk-type"), word=document.getElementById("mk-word"), drawBox=document.getElementById("mk-draw");
+    var pad=document.getElementById("mk-pad"), pg=pad.getContext("2d"), strokes=[], cur=null, timer=0;
+    var HOME=innerWidth<821?"It turns up in 3D, at the top of this section.":"It turns up in 3D, beside this."; note.textContent=HOME;
+    [].forEach.call(box.querySelectorAll(".mk-mode"),function(b){ b.addEventListener("click",function(){
+      var m=b.getAttribute("data-mode");
+      [].forEach.call(box.querySelectorAll(".mk-mode"),function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); });
+      form.hidden=m!=="type"; drawBox.hidden=m!=="draw"; if (m==="draw") sizePad(); }); });
+    function build(kind,src,label){
+      if (!state.buildShape){ note.textContent="The lights need WebGL, and this browser has it switched off."; return; }
+      state.buildShape(kind,src);
+      note.textContent=label; reset.hidden=false;
+      /* on a phone the lights sit above the copy, so bring them into view */
+      if (innerWidth<821){ var sec=document.getElementById("ai"); scrollTo({top:sec.getBoundingClientRect().top+scrollY,behavior:reduce?"auto":"smooth"}); }
     }
-    var done=false;
-    run.addEventListener("click",function(){
-      var rows=[].slice.call(box.children);
-      if (done){ rows.forEach(function(r){ r.classList.remove("bad"); [].forEach.call(r.querySelectorAll(".hit"),function(h){ h.classList.remove("hit"); }); });
-        done=false; run.textContent="Run the check"; note.textContent="Seven rows. Something is off in a few of them."; return; }
-      var t0=performance.now(), res=check(), ms=performance.now()-t0, n=0, k=0;
-      res.forEach(function(f,i){ if (!f.length) return; n+=f.length; var r=rows[i]; r.style.setProperty("--k",k++);
-        r.querySelector(".chk-flag").textContent=f.map(function(x){ return x[1]; }).join(" ");
-        f.forEach(function(x){ var el=r.querySelector(x[0]==="e"?".chk-e":x[0]==="t"?".chk-tier":".chk-co"); if (el) el.classList.add("hit"); });
-        r.classList.add("bad"); });
-      done=true; run.textContent="Reset";
-      note.textContent=n+" problems in "+ROWS.length+" rows, found in "+(ms<1?"under a millisecond":Math.round(ms)+" ms")+". It used to be an afternoon with a spreadsheet.";
-    });
+    form.addEventListener("submit",function(e){ e.preventDefault(); var t=word.value.trim(); if (!t){ word.focus(); return; }
+      build("text",t,"“"+t+"”, built from light."); });
+    reset.addEventListener("click",function(){ if (state.buildShape) state.buildShape("reset"); reset.hidden=true; note.textContent=HOME; });
+    /* the drawing pad */
+    function sizePad(){ var r=pad.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); if (!r.width) return;
+      pad.width=Math.round(r.width*d); pad.height=Math.round(r.height*d); pg.setTransform(d,0,0,d,0,0); paint(); }
+    function paint(){ var r=pad.getBoundingClientRect(); pg.clearRect(0,0,r.width,r.height);
+      pg.strokeStyle=getComputedStyle(root).getPropertyValue("--glow").trim()||"#4DFFC3"; pg.lineWidth=3; pg.lineCap=pg.lineJoin="round";
+      strokes.concat(cur?[cur]:[]).forEach(function(s){ pg.beginPath(); s.forEach(function(p,i){ if (i) pg.lineTo(p[0],p[1]); else pg.moveTo(p[0],p[1]); }); if (s.length===1) pg.lineTo(s[0][0]+.1,s[0][1]); pg.stroke(); }); }
+    function at(e){ var r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
+    pad.addEventListener("pointerdown",function(e){ clearTimeout(timer); pad.setPointerCapture(e.pointerId); cur=[at(e)]; paint(); });
+    pad.addEventListener("pointermove",function(e){ if (!cur) return; var p=at(e), q=cur[cur.length-1]; if (Math.hypot(p[0]-q[0],p[1]-q[1])>2){ cur.push(p); paint(); } });
+    function end(){ if (!cur) return; strokes.push(cur); cur=null; paint();
+      /* build once the visitor pauses, so a drawing can have more than one stroke */
+      clearTimeout(timer); timer=setTimeout(function(){
+        var len=0; strokes.forEach(function(s){ for (var i=1;i<s.length;i++) len+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]); });
+        if (len<30){ note.textContent="A little bigger, and the lights can build it."; return; }
+        build("draw",strokes.map(function(s){ return s.slice(); }),"Your drawing, built from light. Draw more to add to it."); },650); }
+    pad.addEventListener("pointerup",end); pad.addEventListener("pointercancel",end);
+    document.getElementById("mk-clear").addEventListener("click",function(){ clearTimeout(timer); strokes=[]; cur=null; paint(); });
+    addEventListener("resize",function(){ if (!drawBox.hidden) sizePad(); });
   })();
 
   /* launch-date demo. Every date gets a yes and a plan. Relative weeks only: this shows how the plan reacts, not a quote. */
@@ -1176,6 +1190,46 @@ section[id]{scroll-margin-top:84px}
       var r = Math.sqrt(a[k]*a[k] + a[k+1]*a[k+1] + a[k+2]*a[k+2]); if (r > mr) mr = r; }
     return is3D[i] ? { x:mr*1.16, y:mr*1.16 } : { x:mx, y:my }; }
   var ext = shapes.map(function(_, i){ return extent(i); });
+  /* the AI demo's builder. Whatever arrives (a word or a drawing) is rasterised, then extruded into a solid: particles on the
+     front and back faces, and along the edges through the depth, so it reads as a real 3D object when it turns. */
+  var custom = null, starShape = shapes[5];
+  function extrude(c, span, depth){
+    var W2=c.width, H2=c.height, a=c.getContext("2d").getImageData(0,0,W2,H2).data, fill=[], edge=[];
+    for (var y=1;y<H2-1;y++) for (var x=1;x<W2-1;x++){ var i=y*W2+x; if (a[i*4+3]<128) continue; fill.push(i);
+      if (a[(i-1)*4+3]<128||a[(i+1)*4+3]<128||a[(i-W2)*4+3]<128||a[(i+W2)*4+3]<128) edge.push(i); }
+    var out=new Float32Array(N*3); if (!fill.length) return out;
+    for (var k=0;k<N;k++){ var side=edge.length&&Math.random()<.3, id=side?edge[(Math.random()*edge.length)|0]:fill[(Math.random()*fill.length)|0];
+      var px=id%W2+Math.random(), py=((id/W2)|0)+Math.random();
+      out[k*3]=(px/W2-.5)*span; out[k*3+1]=-(py/H2-.5)*span*H2/W2;
+      out[k*3+2]=side?(Math.random()*2-1)*depth:(Math.random()<.5?-depth:depth)+(Math.random()-.5)*.01; }
+    return out;
+  }
+  state.buildShape = function(kind, src){
+    if (kind === "reset"){ custom = null; shapes[5] = starShape; }
+    else if (kind === "text"){
+      var h2 = getComputedStyle(document.querySelector("#ai h2")), fs = 180, c = document.createElement("canvas"), g = c.getContext("2d");
+      var font = h2.fontWeight + " " + fs + "px " + h2.fontFamily; g.font = font;
+      c.width = Math.ceil(g.measureText(src).width) + 40; c.height = Math.round(fs*1.3);
+      g = c.getContext("2d"); g.font = font; g.fillStyle = "#fff"; g.textBaseline = "middle"; g.fillText(src, 20, c.height/2);
+      shapes[5] = extrude(c, Math.min(2.5, 1.35*c.width/c.height), .15); custom = "text";
+    } else {
+      var xs=[], ys=[]; src.forEach(function(s){ s.forEach(function(p){ xs.push(p[0]); ys.push(p[1]); }); });
+      var x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs), y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys);
+      var bw=Math.max(x1-x0,1), bh=Math.max(y1-y0,1), sc=360/Math.max(bw,bh);
+      var c2=document.createElement("canvas"); c2.width=Math.round(bw*sc+60); c2.height=Math.round(bh*sc+60);
+      var g2=c2.getContext("2d"); g2.strokeStyle=g2.fillStyle="#fff"; g2.lineCap=g2.lineJoin="round"; g2.lineWidth=16;
+      src.forEach(function(s){ var P=s.map(function(p){ return [(p[0]-x0)*sc+30,(p[1]-y0)*sc+30]; });
+        g2.beginPath(); P.forEach(function(p,i){ if (i) g2.lineTo(p[0],p[1]); else g2.moveTo(p[0],p[1]); }); if (P.length===1) g2.lineTo(P[0][0]+.1,P[0][1]);
+        /* a stroke that ends where it began is a closed shape, so it is filled and becomes a solid */
+        var e=P[P.length-1], gap=Math.hypot(e[0]-P[0][0],e[1]-P[0][1]);
+        if (P.length>8 && gap<Math.max(bw,bh)*sc*.14){ g2.closePath(); g2.fill(); }
+        g2.stroke(); });
+      shapes[5] = extrude(c2, Math.min(2.3, 2.3*c2.width/c2.height), .2); custom = "draw";
+    }
+    ext[5] = extent(5); var a = curA, b = curB; curA = curB = -1; setPair(a, b); resize();
+    /* cover the swap: the particles are thrown out from where the shape sits and settle into the new one */
+    state.burstAt = performance.now(); state.burstX = state.shapeX; state.burstY = state.shapeY;
+  };
   /* small screens: the stage is the band between the nav and a section's first piece of copy */
   function measureStages(){
     var navH = 64, sy = scrollY;
@@ -1301,6 +1355,8 @@ section[id]{scroll-margin-top:84px}
       pulse.t = 0; pulse.x = (2*state.burstX/W - 1)*aspect; pulse.y = 1 - 2*state.burstY/H; }
     var intro = reduce ? 1 : Math.min(1, Math.max(0, (now - t0 - 350)/2600));
     function ang(i){
+      /* a typed word sways so it stays readable; a drawing turns all the way round */
+      if (i === 5 && custom) return custom === "text" ? [Math.sin(time*.55)*.62 + (small ? spin : mN.x*.3), .12 + Math.sin(time*.4)*.1] : [time*.5 + (small ? spin3 : 0), .3];
       /* on a phone every shape turns in depth, and scroll speed leans into it */
       if (small) return is3D[i] ? [time*.38 + spin3, .42 + vel*.4] : [Math.sin(time*.55 + i)*.42 + spin, Math.sin(time*.43 + i)*.13 + vel*.35];
       return is3D[i] ? [time*.32, .42] : [Math.sin(time*.4 + i)*.22 + mN.x*.5, Math.sin(time*.31 + i)*.08 + mN.y*.3]; }
@@ -1335,6 +1391,7 @@ section[id]{scroll-margin-top:84px}
     gl.uniform1f(pu.uFly, fly); gl.uniform1f(pu.uFlyA, flyA);
     gl.uniform1f(pu.uBurst, burst); gl.uniform2f(pu.uBurstO, (2*(state.burstX||0)/W - 1)*aspect, 1 - 2*(state.burstY||0)/H);
     gl.uniform1f(pu.uPulse, pulse.t); gl.uniform1f(pu.uCalm, reduce ? 0 : 1);
+    state.shapeX = (off.x/aspect*.5 + .5)*W; state.shapeY = (.5 - (off.y + (small ? 0 : offRide))*.5)*H;
     gl.uniform2f(pu.uOff, off.x, off.y + (small ? 0 : offRide)); gl.uniform2f(pu.uMouse, mouse.x, mouse.y); gl.uniform2f(pu.uPulseO, pulse.x, pulse.y);
     gl.uniform2f(pu.uAngA, aA[0], aA[1]); gl.uniform2f(pu.uAngB, aB[0], aB[1]);
     gl.uniform3f(pu.uC1, col[6], col[7], col[8]); gl.uniform3f(pu.uC2, col[9], col[10], col[11]);
