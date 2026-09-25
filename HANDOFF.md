@@ -48,6 +48,7 @@ the one place the readable source and this handoff are still visible.
 | File | Purpose |
 |---|---|
 | `index.html` | The entire site. HTML, CSS, JS and both GLSL shaders inline. Generated. |
+| `404.html` | Not-found page. Generated from `src/404.html`. |
 | `src/soren-ford.html` | The source. Every edit starts here. |
 | `src/build.py` | Wraps the source into `index.html`. |
 | `.vercelignore` | Files kept in the repo but never deployed: `src`, `HANDOFF.md`, itself. |
@@ -269,6 +270,25 @@ the range input stays for keyboard and screen reader users and is the single sou
 truth. Durations are relative weeks for illustration, not a quote, so they are exempt from
 the "never invent numbers" rule; keep them relative and never attach a price or a client.
 The copy for each state lives at the end of `draw()`.
+
+### Added for the "cool" pass
+
+- **AI demo (registration check).** Seven made-up registrations with four planted problems:
+  a duplicate differing only by case and a space, a VIP ticket paid at the General price, a
+  misspelled company, and an email with no domain ending. "Run the check" really runs the
+  checks in the browser (normalised email match, price table, edit distance of 2 or less
+  against a more common company name, email pattern) and reports its own time. The names
+  and companies are invented; never swap in real attendee data.
+- **Paper plane send-off.** Clicking the email or "Copy email" while the contact section is
+  on screen sets `state.flyAt`. The shader (`uFly`, `uFlyA`) throws the plane up and right
+  with a trailing stagger, then fades it back in at home after about 2.5 seconds. Off under
+  reduced motion; rate-limited so repeated clicks don't stack.
+- **404 page.** Source is `src/404.html`. `build.py` injects the site's own `BG_FS` aurora
+  shader and writes a minified `404.html` to the root, which Vercel serves for unknown
+  paths automatically. The "404" is a few thousand particles in a 2D canvas that spring
+  into place and scatter from the cursor. It is `noindex`.
+- **Console note.** A short styled hello in the dev tools console pointing at the X-ray
+  button and the email. Keep the particle count in it honest ("up to 30,000").
 
 ### Making the demos discoverable
 

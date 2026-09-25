@@ -76,4 +76,11 @@ html=f'''<!doctype html>
 </html>
 '''
 OUT.write_text(minify(html))
+
+# the 404 page: standalone, but it borrows the site's aurora shader so the two never drift apart
+bg=re.search(r'var BG_FS = (\[.*?\]\.join\("\\n"\));', s, re.S)
+if bg:
+    page=(HERE/'404.html').read_text().replace('/*BG_FS*/', bg.group(1))
+    (OUT.parent/'404.html').write_text(minify(page))
+    print('wrote', OUT.parent/'404.html')
 print('wrote', OUT)

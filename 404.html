@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060A18">
+<title>Not found | Soren Ford</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@500&display=swap">
+<style>:root{--night:#060A18;--text:#EEF2FF;--soft:#BAC4E2;--glow:#4DFFC3;--on-glow:#04120D}*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--night);color:var(--text);font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#pts{pointer-events:none}.brand{position:fixed;top:calc(22px + env(safe-area-inset-top,0px));left:max(24px,4.6vw);z-index:2;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.03em;color:var(--text);text-decoration:none}main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(24px,4.6vw) max(56px,9vh)}h1{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.1rem,5vw,4rem);letter-spacing:-.035em;line-height:1;max-width:16ch}p{margin:18px 0 0;color:var(--soft);font-size:clamp(1.02rem,1.3vw,1.2rem);line-height:1.55;max-width:44ch}.btn{display:inline-flex;margin-top:28px;align-self:flex-start;padding:.95em 1.7em;border-radius:999px;background:var(--glow);color:var(--on-glow);font-family:"Bricolage Grotesque",sans-serif;font-weight:700;text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1)}.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}:focus-visible{outline:3px solid var(--glow);outline-offset:4px;border-radius:6px}.code{font-family:"DM Mono",monospace;font-size:13px;font-weight:500;color:var(--glow);letter-spacing:.06em;margin-bottom:14px}</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="pts" aria-hidden="true"></canvas>
+<a class="brand" href="/">Soren Ford</a>
+<main>
+<span class="code">404</span>
+<h1>This page wandered off.</h1>
+<p>The link may be old, or it never existed. Everything that does exist is one click away.</p>
+<a class="btn" href="/">Take me home</a>
+</main>
+<script>(function(){
+"use strict";
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var BG_FS=[
+"#version 300 es", "precision highp float;",
+"uniform vec2 uRes; uniform float uTime; uniform float uScroll; uniform vec2 uM; uniform int uPass; uniform sampler2D uTex; uniform vec2 uAur; uniform float uGain;",
+"uniform vec3 uBg0,uBg1,uC1,uC2,uC3; out vec4 o;",
+"float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }",
+"float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }",
+"float fbm(vec2 p){ float a=0.5, s=0.0; for(int i=0;i<4;i++){ s+=a*noise(p); p*=2.03; a*=0.5; } return s; }",
+"void main(){",
+" vec2 uv=gl_FragCoord.xy/uRes; float x=uv.x*uRes.x/uRes.y;",
+" float vig=mix(0.62,1.0,smoothstep(0.0,0.55,uv.y));",
+" vec3 col=mix(uBg0,uBg1,smoothstep(0.0,1.0,uv.y));",
+" vec3 c1=uC1, c2=uC2, c3=uC3;",
+" if(uPass==2){ col=texture(uTex,uv).rgb; } else {",
+" for(int i=0;i<3;i++){ float fi=float(i);",
+"  float y0=0.50+0.11*fi+0.10*sin(x*1.25+uTime*0.06+fi*2.1+uScroll*3.0)+0.16*(fbm(vec2(x*0.7+fi*7.0,uTime*0.04+uScroll))-0.5)+uM.y*0.03;",
+"  float dy=uv.y-y0; float rays=fbm(vec2(x*9.0+fi*3.0+uM.x*0.4,uTime*0.10)); rays=pow(rays*1.35,2.2);",
+"  float curtain=smoothstep(-0.015,0.02,dy)*exp(-max(dy,0.0)*2.6)*(0.18+0.95*rays);",
+"  float band=exp(-dy*dy*60.0);",
+"  float w=fract(fi/3.0+uScroll*0.9); vec3 ac=w<0.333?mix(c1,c2,w*3.0):(w<0.666?mix(c2,c3,(w-0.333)*3.0):mix(c3,c1,(w-0.666)*3.0));",
+"  col+=ac*(curtain*uAur.x+band*uAur.y)*uGain; } }",
+" if(uPass==1){ o=vec4(col*vig,1.0); return; }",
+" vec2 sp=gl_FragCoord.xy/5.0; vec2 g=floor(sp); float h=hash(g); vec2 sc=fract(sp)-0.5-(vec2(hash(g+3.1),hash(g+7.7))-0.5)*0.6;",
+" float st=step(0.986,h)*smoothstep(0.28,0.0,length(sc))*(0.6+0.4*sin(uTime*1.3+h*90.0))*smoothstep(0.3,0.95,uv.y);",
+" vec3 star=vec3(0.85,0.92,1.0)*st*0.8;",
+" col=uPass==2?col+star*vig:(col+star)*vig;",
+" col+=(hash(gl_FragCoord.xy+uTime)-0.5)*0.012;",
+" o=vec4(col,1.0); }"
+].join("\n");
+var sky=document.getElementById("sky"), gl=null;
+try{ gl=sky.getContext("webgl2",{alpha:false}); }catch(e){}
+var W,H,D=Math.min(devicePixelRatio||1,1.5);
+if (gl){
+var sh=function(t,s){ var x=gl.createShader(t); gl.shaderSource(x,s); gl.compileShader(x); return x; };
+var pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,"#version 300 es\nvoid main(){ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); gl_Position=vec4(p*2.0-1.0,0.0,1.0); }"));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,BG_FS)); gl.linkProgram(pr);
+if (!gl.getProgramParameter(pr,gl.LINK_STATUS)) gl=null; else { gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray()); }
+}
+var U=function(n){ return gl.getUniformLocation(pr,n); };
+var pts=document.getElementById("pts"), g=pts.getContext("2d"), P=[], mouse={x:-9e3,y:-9e3};
+function build(){
+W=innerWidth; H=innerHeight;
+[sky,pts].forEach(function(c){ c.width=Math.round(W*D); c.height=Math.round(H*D); });
+var o=document.createElement("canvas"), fs=Math.min(W*0.34,H*0.42); o.width=Math.round(fs*2.4); o.height=Math.round(fs*1.1);
+var k=o.getContext("2d"); k.fillStyle="#fff"; k.textAlign="center"; k.textBaseline="middle"; k.font="800 "+fs+"px 'Bricolage Grotesque',sans-serif"; k.fillText("404",o.width/2,o.height/2);
+var d=k.getImageData(0,0,o.width,o.height).data, on=[]; for (var i=3;i<d.length;i+=8) if (d[i]>128) on.push((i-3)/4);
+var cx=W>820?W*0.66:W*0.5, cy=W>820?H*0.36:H*0.3, n=Math.min(on.length,W>820?14000:4200); P=[];
+for (var j=0;j<n;j++){ var id=on[(Math.random()*on.length)|0], x=id%o.width, y=(id/o.width)|0;
+var hx=cx+(x-o.width/2), hy=cy+(y-o.height/2);
+P.push({hx:hx,hy:hy,x:reduce?hx:Math.random()*W,y:reduce?hy:Math.random()*H,vx:0,vy:0,r:.9+Math.random()*1.4,h:Math.random()}); }
+}
+addEventListener("resize",build); addEventListener("pointermove",function(e){ mouse.x=e.clientX; mouse.y=e.clientY; },{passive:true});
+addEventListener("pointerleave",function(){ mouse.x=mouse.y=-9e3; });
+var t0=performance.now(), C=[[77,255,195],[70,200,255],[160,123,255]];
+function frame(now){
+var t=(now-t0)/1000;
+if (gl){ gl.viewport(0,0,sky.width,sky.height); gl.uniform2f(U("uRes"),sky.width,sky.height); gl.uniform1f(U("uTime"),reduce?12:t); gl.uniform1f(U("uScroll"),0);
+gl.uniform2f(U("uM"),0,0); gl.uniform1i(U("uPass"),0); gl.uniform2f(U("uAur"),.30,.09); gl.uniform1f(U("uGain"),1);
+gl.uniform3f(U("uBg0"),.020,.035,.090); gl.uniform3f(U("uBg1"),.043,.075,.200); gl.uniform3f(U("uC1"),.30,1,.76); gl.uniform3f(U("uC2"),.27,.78,1); gl.uniform3f(U("uC3"),.63,.48,1);
+gl.drawArrays(gl.TRIANGLES,0,3); }
+g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H); g.globalCompositeOperation="lighter";
+for (var i=0;i<P.length;i++){ var p=P[i];
+var dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+if (d2<14000){ var f=(1-d2/14000)*1.6; p.vx+=dx/Math.sqrt(d2+1)*f; p.vy+=dy/Math.sqrt(d2+1)*f; }
+p.vx+=(p.hx+Math.sin(t*.8+p.h*40)*1.5-p.x)*.018; p.vy+=(p.hy+Math.cos(t*.7+p.h*40)*1.5-p.y)*.018; p.vx*=.86; p.vy*=.86;
+if (!reduce){ p.x+=p.vx; p.y+=p.vy; }
+var u=Math.min(1,Math.max(0,(p.x-(W>820?W*0.4:0))/(W>820?W*0.55:W))), a=u<.5?C[0]:C[1], b=u<.5?C[1]:C[2], m=u<.5?u*2:(u-.5)*2;
+g.fillStyle="rgba("+Math.round(a[0]+(b[0]-a[0])*m)+","+Math.round(a[1]+(b[1]-a[1])*m)+","+Math.round(a[2]+(b[2]-a[2])*m)+","+(.5+.5*p.h)+")";
+g.fillRect(p.x-p.r/2,p.y-p.r/2,p.r,p.r); }
+if (!reduce) requestAnimationFrame(frame);
+}
+(document.fonts&&document.fonts.load?document.fonts.load("800 100px 'Bricolage Grotesque'").catch(function(){}):Promise.resolve()).then(function(){ build(); requestAnimationFrame(frame); });
+})();</script>
+</body>
+</html>
