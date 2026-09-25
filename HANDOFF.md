@@ -274,16 +274,18 @@ The copy for each state lives at the end of `draw()`.
 
 ### Added for the "cool" pass
 
-- **AI demo (type or draw).** It replaced a registration-check table that read as one more
-  panel-and-button. Visitors type a word (up to 12 characters) or draw on a pad, and the AI
-  section's particles rebuild it as a 3D solid. The UI lives before the WebGL code and calls
-  `state.buildShape(kind, src)`, which the WebGL code installs; without WebGL the demo says so.
-  The builder rasterises the input (text in the current look's heading face; drawings as thick
-  strokes, with any stroke that ends near its start filled as a closed shape), then `extrude()`
-  places particles on the front and back faces and along the edges through the depth. The
-  result replaces `shapes[5]`, a burst from the shape's screen position covers the swap, and
-  words sway while drawings turn all the way round (`ang()`). "Back to the stars" restores
-  the original. Drawings build 650ms after the last stroke, so a drawing can have several.
+- **AI demo (draw).** Visitors draw on a pad and the AI section's particles rebuild the
+  drawing as a 3D solid. It replaced a registration-check table (read as one more
+  panel-and-button) and then a type-a-word mode (letters made of particles, turning in 3D,
+  were hard to read). The copy frames it as the section's idea, rough in and finished out,
+  and says outright "No AI in this one, just code" so nobody mistakes it for an AI claim.
+  The UI lives before the WebGL code and calls `state.buildShape(kind, src)`, which the WebGL
+  code installs; without WebGL the demo says so. The builder rasterises the strokes (a stroke
+  that ends near its start is filled as a closed shape, others stay as thick lines), then
+  `extrude()` places particles on the front and back faces and along the edges through the
+  depth. The result replaces `shapes[5]`, a burst from the shape's screen position covers the
+  swap, and the shape turns all the way round. It builds 650ms after the last stroke, so a
+  drawing can have several. "Back to the stars" restores the original.
 - **Paper plane send-off.** Clicking the email or "Copy email" while the contact section is
   on screen sets `state.flyAt`. The shader (`uFly`, `uFlyA`) throws the plane up and right
   with a trailing stagger, then fades it back in at home after about 2.5 seconds. Off under
@@ -294,6 +296,14 @@ The copy for each state lives at the end of `draw()`.
   into place and scatter from the cursor. It is `noindex`.
 - **Console note.** A short styled hello in the dev tools console pointing at the X-ray
   button and the email. Keep the particle count in it honest ("up to 30,000").
+
+### How many demos
+
+Three sections have demos: Projects (launch date), Operate (break production) and AI (draw).
+The look switch in the hero and Design section is the fourth interactive piece. There used to
+be six panel demos, and by the fifth they read as a template, so the X-ray became a plain button
+under the Build proof (`.xray-row`, no panel or "Try it" tag) and the Product tagline field was cut. Before adding a demo, cut one or
+make sure it looks nothing like a panel with a button.
 
 ### Making the demos discoverable
 
