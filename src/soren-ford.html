@@ -480,7 +480,7 @@ section[id]{scroll-margin-top:84px}
         <a href="#projects">Projects</a>
         <a href="#operate">Operate</a>
         <a href="#product">Product</a>
-        <a href="#ai">AI</a>
+        <a href="#ai">Automation</a>
         <a href="#how">Working together</a>
       </nav>
       <a class="btn btn-glow btn-sm" href="#contact">Say hello</a>
@@ -494,7 +494,7 @@ section[id]{scroll-margin-top:84px}
     <a href="#projects" style="--m:2">Projects</a>
     <a href="#operate" style="--m:3">Operate</a>
     <a href="#product" style="--m:4">Product</a>
-    <a href="#ai" style="--m:5">AI</a>
+    <a href="#ai" style="--m:5">Automation</a>
     <a href="#how" style="--m:6">Working together</a>
     <div class="looks menu-looks" role="group" aria-labelledby="menu-looks-label">
       <span class="looks-label" id="menu-looks-label">Change the whole look</span>
@@ -615,15 +615,15 @@ section[id]{scroll-margin-top:84px}
 
     <section class="skill wrap" id="ai" data-shape="5" data-side="left">
       <div class="skill-body">
-        <h2>Rough in, finished out.</h2>
-        <p>That’s how I work with coding agents, every day. Production front ends, instruction sets that carry brand and code standards from one project to the next, and scripted checks across spreadsheets, site code and exports.</p>
+        <h2>If the team does it twice, I build the tool.</h2>
+        <p>Checks that catch problems in spreadsheets, site code and exports before anyone else does. Instruction sets that carry brand and code standards from one project to the next. Templates and rules that keep nearly a thousand coach sites consistent without anyone policing them. Coding agents help me build them faster.</p>
         <div class="proof">
           <h3 class="proof-tag">Recent work</h3>
           <p>One-off requests become repeatable tools, so the second time is always faster than the first.</p>
         </div>
         <div class="toy mk" id="mk">
           <span class="try" aria-hidden="true">Try it</span>
-          <span class="toy-label">Draw something rough. It comes back as a finished 3D object.</span>
+          <span class="toy-label">A small tool: draw something rough and it comes back as a 3D object.</span>
           <div class="mk-draw" id="mk-draw">
             <canvas class="mk-pad" id="mk-pad" aria-label="Drawing pad. Draw a shape and the lights build it in 3D."></canvas>
             <button class="mk-clear" id="mk-clear" type="button">Clear</button>
@@ -756,7 +756,7 @@ section[id]{scroll-margin-top:84px}
       clearTimeout(timer); timer=setTimeout(function(){
         var len=0; strokes.forEach(function(s){ for (var i=1;i<s.length;i++) len+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]); });
         if (len<30){ note.textContent="A little bigger, and the lights can build it."; return; }
-        build("draw",strokes.map(function(s){ return s.slice(); }),"Built from your sketch in plain code, no AI. Clear it to start over."); },650); }
+        build("draw",strokes.map(function(s){ return s.slice(); }),"Hand-written. No AI, no libraries. Clear it to start over."); },650); }
     pad.addEventListener("pointerup",end); pad.addEventListener("pointercancel",end);
     /* clearing the pad puts the stars back too */
     document.getElementById("mk-clear").addEventListener("click",function(){ clearTimeout(timer); strokes=[]; cur=null; paint();
