@@ -48,11 +48,11 @@ html=f'''<!doctype html>
 <meta property="og:description" content="I build websites and run the operations around them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sorenford.com/">
-<meta property="og:image" content="https://sorenford.com/og.png">
+<meta property="og:image" content="https://sorenford.com/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sorenford.com/og.png">
+<meta name="twitter:image" content="https://sorenford.com/og.png?v=2">
 <link rel="canonical" href="https://sorenford.com/">
 <link rel="me" href="https://www.linkedin.com/in/soren-w-ford/">
 <link rel="me" href="https://github.com/sorenfrd">
