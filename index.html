@@ -186,7 +186,7 @@
 </div>
 <div class="toy mk" id="mk">
 <span class="try" aria-hidden="true">Try it</span>
-<span class="toy-label">A small tool: draw something rough and it comes back as a 3D object.</span>
+<span class="toy-label">A small tool: draw something rough and it comes back as a 3D object. Try a cube, a pyramid or a can.</span>
 <div class="mk-draw" id="mk-draw">
 <canvas class="mk-pad" id="mk-pad" aria-label="Drawing pad. Draw a shape and the lights build it in 3D."></canvas>
 <button class="mk-clear" id="mk-clear" type="button">Clear</button>
@@ -284,8 +284,8 @@ var pad=document.getElementById("mk-pad"), pg=pad.getContext("2d"), strokes=[], 
 var HOME=innerWidth<821?"It turns up at the top of this section.":"It turns up beside this."; note.textContent=HOME;
 function build(kind,src,label){
 if (!state.buildShape){ note.textContent="The lights need WebGL, and this browser has it switched off."; return; }
-state.buildShape(kind,src); built=true;
-note.textContent=label;
+var saw=state.buildShape(kind,src); built=true;
+note.textContent=saw?"Read as "+saw.replace("your ","a ")+" and lifted into 3D, your lines and all. Hand-written, no AI.":label;
 if (innerWidth<821){ var sec=document.getElementById("ai"); scrollTo({top:sec.getBoundingClientRect().top+scrollY,behavior:reduce?"auto":"smooth"}); }
 }
 function sizePad(){ var r=pad.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); if (!r.width) return;
@@ -302,7 +302,7 @@ function end(){ if (!cur) return; strokes.push(cur); cur=null; paint();
 clearTimeout(timer); timer=setTimeout(function(){
 var len=0; strokes.forEach(function(s){ for (var i=1;i<s.length;i++) len+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]); });
 if (len<30){ note.textContent="A little bigger, and the lights can build it."; return; }
-build("draw",strokes.map(function(s){ return s.slice(); }),"Hand-written. No AI, no libraries. Clear it to start over."); },650); }
+build("draw",strokes.map(function(s){ return s.slice(); }),"Hand-written. No AI, no libraries. Clear it to start over."); },900); }
 pad.addEventListener("pointerup",end); pad.addEventListener("pointercancel",end);
 document.getElementById("mk-clear").addEventListener("click",function(){ clearTimeout(timer); strokes=[]; cur=null; paint();
 if (state.buildShape && built){ state.buildShape("reset"); built=false; } note.textContent=HOME; });
@@ -655,8 +655,108 @@ out[k*3]=(px/W2-.5)*span; out[k*3+1]=-(py/H2-.5)*span*H2/W2;
 out[k*3+2]=side?(Math.random()*2-1)*depth:(Math.random()<.5?-depth:depth)+(Math.random()-.5)*.01; }
 return out;
 }
+function liftSketch(strokes, N){
+var all=[]; strokes.forEach(function(s){ s.forEach(function(p){ all.push(p); }); });
+var x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+all.forEach(function(p){ x0=Math.min(x0,p[0]); y0=Math.min(y0,p[1]); x1=Math.max(x1,p[0]); y1=Math.max(y1,p[1]); });
+var S=Math.max(x1-x0,y1-y0,1), bw=(x1-x0)/S, bh=(y1-y0)/S;
+var ST=strokes.map(function(s){ return s.map(function(p){ return [(p[0]-x0)/S,(p[1]-y0)/S]; }); });
+function rdpI(pts,a,b,eps,out){ var A=pts[a],B=pts[b],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1e-9,mi=-1,md=0;
+if (L<.02 && b-a>2){ for (var j=a+1;j<b;j++){ var dj=Math.hypot(pts[j][0]-A[0],pts[j][1]-A[1]); if (dj>md){ md=dj; mi=j; } } rdpI(pts,a,mi,eps,out); rdpI(pts,mi,b,eps,out); return; }
+for (var i=a+1;i<b;i++){ var d=Math.abs(dy*pts[i][0]-dx*pts[i][1]+B[0]*A[1]-B[1]*A[0])/L; if (d>md){ md=d; mi=i; } }
+if (md>eps){ rdpI(pts,a,mi,eps,out); rdpI(pts,mi,b,eps,out); } else out.push([a,b]); }
+var segs=[], ellipses=[], arcs=[];
+ST.forEach(function(s){
+if (s.length<2) return;
+var len=0; for (var i=1;i<s.length;i++) len+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]); if (len<.08) return;
+var sx0=Infinity,sy0=Infinity,sx1=-Infinity,sy1=-Infinity; s.forEach(function(p){ sx0=Math.min(sx0,p[0]); sy0=Math.min(sy0,p[1]); sx1=Math.max(sx1,p[0]); sy1=Math.max(sy1,p[1]); });
+var diag=Math.hypot(sx1-sx0,sy1-sy0)||1e-9, gap=Math.hypot(s[0][0]-s[s.length-1][0],s[0][1]-s[s.length-1][1]);
+var runs=[]; rdpI(s,0,s.length-1,.04,runs);
+var turn=0; for (var k=1;k<runs.length;k++){ var p=s[runs[k-1][0]],q=s[runs[k][0]],r=s[runs[k][1]];
+var a1=Math.atan2(q[1]-p[1],q[0]-p[0]), a2=Math.atan2(r[1]-q[1],r[0]-q[0]), d=Math.abs(a2-a1); if (d>Math.PI) d=2*Math.PI-d; turn=Math.max(turn,d); }
+var ecx=(sx0+sx1)/2, ecy=(sy0+sy1)/2, erx=Math.max((sx1-sx0)/2,1e-6), ery=Math.max((sy1-sy0)/2,1e-6), dev=0;
+s.forEach(function(p){ dev+=Math.abs(Math.sqrt(Math.pow((p[0]-ecx)/erx,2)+Math.pow((p[1]-ecy)/ery,2))-1); }); dev/=s.length;
+if (gap<diag*.25 && dev<.1 && (sy1-sy0)>.03){ ellipses.push({s:s,cx:(sx0+sx1)/2,cy:(sy0+sy1)/2,rx:(sx1-sx0)/2,ry:(sy1-sy0)/2}); return; }
+if (runs.length>=3 && turn<1.1 && gap>diag*.25 && gap<len*.93){ arcs.push(s); return; }
+runs.forEach(function(r){ var A=s[r[0]],B=s[r[1]]; if (Math.hypot(B[0]-A[0],B[1]-A[1])>.06) segs.push({s:s,a:r[0],b:r[1],A:A,B:B}); });
+});
+function tubes(lines, extra){
+var cum=[], tot=0; lines.forEach(function(l){ for (var i=1;i<l.length;i++){ tot+=Math.hypot(l[i][0]-l[i-1][0],l[i][1]-l[i-1][1],l[i][2]-l[i-1][2]); cum.push([tot,l,i]); } });
+var out=new Float32Array(N*3), nl=extra?Math.round(N*.55):N;
+for (var k=0;k<nl;k++){ var t=Math.random()*tot, lo=0, hi=cum.length-1; while (lo<hi){ var m=(lo+hi)>>1; if (cum[m][0]<t) lo=m+1; else hi=m; }
+var c=cum[lo], l=c[1], i=c[2], a=l[i-1], b=l[i], seg=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])||1e-9, f=1-(c[0]-t)/seg;
+var r=.022*Math.sqrt(Math.random()), ang=Math.random()*6.283;
+out[k*3]=a[0]+(b[0]-a[0])*f+r*Math.cos(ang); out[k*3+1]=a[1]+(b[1]-a[1])*f+r*Math.sin(ang); out[k*3+2]=a[2]+(b[2]-a[2])*f+r*Math.cos(ang*1.7); }
+if (extra) for (k=nl;k<N;k++){ var e=extra(); out[k*3]=e[0]; out[k*3+1]=e[1]; out[k*3+2]=e[2]; }
+return out;
+}
+function finish(out,label){ var cx=0,cy=0,cz=0,n=out.length/3,i; for (i=0;i<n;i++){ cx+=out[i*3]; cy+=out[i*3+1]; cz+=out[i*3+2]; } cx/=n; cy/=n; cz/=n;
+var R=0; for (i=0;i<n;i++){ out[i*3]-=cx; out[i*3+1]-=cy; out[i*3+2]-=cz; R=Math.max(R,Math.hypot(out[i*3],out[i*3+1],out[i*3+2])); }
+var k=1.15/(R||1); for (i=0;i<out.length;i++) out[i]*=k; return {pts:out,label:label}; }
+function along(seg,P,Q){ var s=seg.s, A=seg.A, B=seg.B, dx=B[0]-A[0], dy=B[1]-A[1], L2=dx*dx+dy*dy||1e-9, pts=[];
+for (var i=seg.a;i<=seg.b;i++){ var p=s[i], f=Math.max(0,Math.min(1,((p[0]-A[0])*dx+(p[1]-A[1])*dy)/L2)), wx=p[0]-(A[0]+dx*f), wy=p[1]-(A[1]+dy*f);
+pts.push([P[0]+(Q[0]-P[0])*f+wx, P[1]+(Q[1]-P[1])*f-wy, P[2]+(Q[2]-P[2])*f]); } return pts; }
+if (ellipses.length===1 && !segs.length && arcs.length<=1){
+var E=ellipses[0], rad=new Float32Array(180);
+E.s.forEach(function(p){ var a=Math.atan2(-(p[1]-E.cy),p[0]-E.cx), b=((Math.round((a+Math.PI)/(2*Math.PI)*180))%180+180)%180; rad[b]=Math.max(rad[b],Math.hypot(p[0]-E.cx,p[1]-E.cy)); });
+for (var pass=0;pass<3;pass++) for (var b=0;b<180;b++) if (!rad[b]) rad[b]=Math.max(rad[(b+179)%180],rad[(b+1)%180]);
+var Rof=function(a){ return rad[((Math.round((a+Math.PI)/(2*Math.PI)*180))%180+180)%180]||Math.max(E.rx,E.ry); };
+var ring=[E.s.map(function(p){ return [p[0]-E.cx,-(p[1]-E.cy),0]; })];
+arcs.forEach(function(s){ ring.push(s.map(function(p){ var x=p[0]-E.cx, y=-(p[1]-E.cy), R=Rof(Math.atan2(y,x)); return [x,y,Math.sqrt(Math.max(R*R-x*x-y*y,0))]; })); });
+return finish(tubes(ring,function(){ var u=Math.random()*2-1, t=Math.random()*6.283, s=Math.sqrt(1-u*u), dx=s*Math.cos(t), dy=s*Math.sin(t), R=Rof(Math.atan2(dy,dx)); return [dx*R,dy*R,u*R]; }),"your ball");
+}
+var vert=segs.filter(function(g){ var dx=g.B[0]-g.A[0],dy=g.B[1]-g.A[1]; return Math.abs(dy)>.25 && Math.abs(Math.atan2(dx,Math.abs(dy)))<.62; });
+if ((ellipses.length||arcs.length) && vert.length>=2){
+var side=[]; vert.forEach(function(g){ for (var i=g.a;i<=g.b;i++) side.push(g.s[i]); });
+var sy0=Infinity,sy1=-Infinity; side.forEach(function(p){ sy0=Math.min(sy0,p[1]); sy1=Math.max(sy1,p[1]); });
+var ax=0; side.forEach(function(p){ ax+=p[0]; }); ax/=side.length;
+var B=48, prof=new Float32Array(B+1);
+side.forEach(function(p){ var b=Math.round((p[1]-sy0)/Math.max(sy1-sy0,1e-6)*B); prof[b]=Math.max(prof[b],Math.abs(p[0]-ax)); });
+for (var b2=0;b2<=B;b2++) if (!prof[b2]){ var lo=b2,hi=b2; while (lo>0&&!prof[lo]) lo--; while (hi<B&&!prof[hi]) hi++; prof[b2]=prof[lo]&&prof[hi]?(prof[lo]+prof[hi])/2:prof[lo]||prof[hi]; }
+var rAt=function(y){ var f=(y-sy0)/Math.max(sy1-sy0,1e-6)*B, i=Math.max(0,Math.min(B-1,Math.floor(f))); return prof[i]+(prof[i+1]-prof[i])*(f-i); };
+var H=sy1-sy0, lines=[], tipTop=prof[0]<prof[B]*.3, tipBot=prof[B]<prof[0]*.3;
+vert.forEach(function(g){ var l=[]; for (var i=g.a;i<=g.b;i++){ var p=g.s[i]; l.push([p[0]-ax,-(p[1]-sy0),0]); } lines.push(l); });
+[0,B].forEach(function(b){ var r=prof[b]; if (r<.04) return; var y=-(b/B*H), l=[]; for (var i=0;i<=48;i++){ var t=i/48*6.283; l.push([r*Math.cos(t),y,r*Math.sin(t)]); } lines.push(l); });
+var label=tipTop||tipBot?"your cone":Math.abs(prof[0]-prof[B])<Math.max(prof[0],prof[B])*.2?"your cylinder":"your shape";
+return finish(tubes(lines,function(){ var y=sy0+Math.random()*H, r=rAt(y), t=Math.random()*6.283; return [r*Math.cos(t),-(y-sy0),r*Math.sin(t)]; }),label);
+}
+if (ellipses.length || segs.length<4) return null;
+var V=[], snap=function(p){ for (var i=0;i<V.length;i++) if (Math.hypot(V[i][0]-p[0],V[i][1]-p[1])<.07){ V[i].n++; return i; } V.push([p[0],p[1]]); V[V.length-1].n=1; return V.length-1; };
+segs.forEach(function(g){ g.va=snap(g.A); g.vb=snap(g.B); });
+var apex=-1, best=0;
+V.forEach(function(v,i){ if (v[1]>.35*bh) return; var down=0;
+segs.forEach(function(g){ var o=g.va===i?g.B:g.vb===i?g.A:null; if (!o) return; var dx=o[0]-v[0], dy=o[1]-v[1]; if (dy>.3*bh && dy/Math.hypot(dx,dy)>.45) down++; });
+if (down>best){ best=down; apex=i; } });
+if (best>=3){
+var base=[]; V.forEach(function(v,i){ if (i!==apex) base.push(i); });
+var yf=-Infinity; base.forEach(function(i){ yf=Math.max(yf,V[i][1]); });
+var P3=V.map(function(v){ return [v[0],0,(yf-v[1])*1.8]; });
+var mx=0,mz=0,my=0; base.forEach(function(i){ mx+=P3[i][0]; mz+=P3[i][2]; my+=V[i][1]; }); mx/=base.length; mz/=base.length; my/=base.length;
+P3[apex]=[mx, my-V[apex][1], mz];
+return finish(tubes(segs.map(function(g){ return along(g,P3[g.va],P3[g.vb]); })),"your pyramid");
+}
+var groups=[]; segs.forEach(function(g){ var a=Math.atan2(g.B[1]-g.A[1],g.B[0]-g.A[0]); if (a<0) a+=Math.PI; if (a>=Math.PI) a-=Math.PI;
+var G=groups.filter(function(G){ var d=Math.abs(G.a-a); return Math.min(d,Math.PI-d)<.22; })[0]; if (G){ G.n++; g.g=G; } else { G={a:a,n:1}; groups.push(G); g.g=G; } });
+groups.sort(function(a,b){ return b.n-a.n; });
+if (groups.length<3 || groups[2].n<1) return null;
+var fam=groups.slice(0,3), cov=fam.reduce(function(t,g){ return t+g.n; },0);
+if (cov<segs.length*.85 || segs.length<6) return null;
+var upr=function(G){ return Math.abs(Math.sin(G.a)); };
+var byUp=fam.slice().sort(function(a,b){ return upr(b)-upr(a); }), Yf=byUp[0];
+var rest=byUp.slice(1).sort(function(a,b){ return upr(a)-upr(b); }), Xf=rest[0], Zf=rest[1];
+var oblique=upr(Xf)<.2, zk=oblique?1.6:1;
+Yf.ax=1; Xf.ax=0; Zf.ax=2;
+var P=V.map(function(){ return [0,0,0]; });
+for (var it=0;it<400;it++) segs.forEach(function(g){ if (fam.indexOf(g.g)<0) return;
+var vx=g.B[0]-g.A[0], vy=g.B[1]-g.A[1], L=Math.hypot(vx,vy), ax=g.g.ax;
+var want=ax===0?(vx>=0?L:-L):ax===1?(vy<=0?L:-L):(vy<=0?L:-L)*zk;
+for (var a2=0;a2<3;a2++){ var w=a2===ax?want:0, d=P[g.vb][a2]-P[g.va][a2], c=(w-d)/2; P[g.va][a2]-=c; P[g.vb][a2]+=c; } });
+return finish(tubes(segs.filter(function(g){ return fam.indexOf(g.g)>=0; }).map(function(g){ return along(g,P[g.va],P[g.vb]); })),"your box");
+}
 state.buildShape = function(kind, src){
-if (kind === "reset"){ custom = null; shapes[5] = starShape; }
+var said = "";
+if (kind === "reset"){ custom = null; shapes[5] = starShape; is3D[5] = false; }
+else if ((said = liftSketch(src, N))){ shapes[5] = said.pts; is3D[5] = true; custom = "draw"; said = said.label; }
 else {
 var xs=[], ys=[]; src.forEach(function(s){ s.forEach(function(p){ xs.push(p[0]); ys.push(p[1]); }); });
 var x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs), y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys);
@@ -668,10 +768,11 @@ g2.beginPath(); P.forEach(function(p,i){ if (i) g2.lineTo(p[0],p[1]); else g2.mo
 var e=P[P.length-1], gap=Math.hypot(e[0]-P[0][0],e[1]-P[0][1]);
 if (P.length>8 && gap<Math.max(bw,bh)*sc*.14){ g2.closePath(); g2.fill(); }
 g2.stroke(); });
-shapes[5] = extrude(c2, Math.min(2.3, 2.3*c2.width/c2.height), .2); custom = "draw";
+shapes[5] = extrude(c2, Math.min(2.3, 2.3*c2.width/c2.height), .2); is3D[5] = false; custom = "draw"; said = "";
 }
 ext[5] = extent(5); var a = curA, b = curB; curA = curB = -1; setPair(a, b); resize();
 state.burstAt = performance.now(); state.burstX = state.shapeX; state.burstY = state.shapeY;
+return said;
 };
 function measureStages(){
 var navH = 64, sy = scrollY;
