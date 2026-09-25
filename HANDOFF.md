@@ -57,7 +57,7 @@ the one place the readable source and this handoff are still visible.
 | `sitemap.xml` | One URL, the apex, with a `lastmod`. Bump the date when content changes. |
 | `llms.txt` | Plain-text summary for AI crawlers. |
 | `Soren_Ford_Resume.pdf` | Linked from the contact block. Blocked from indexing. |
-| `og.png` | Social share image. |
+| `og.png` | Social share image, 1200x630. Rendered from the site's own aurora shader, particle type and fonts. The meta tags point at `og.png?v=2`; bump the number when the image changes so LinkedIn and others refetch it. |
 | `favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icons. |
 
 Only external request the page makes is one Google Fonts stylesheet.
