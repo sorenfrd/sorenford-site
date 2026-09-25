@@ -277,15 +277,16 @@ The copy for each state lives at the end of `draw()`.
 - **AI demo (draw).** Visitors draw on a pad and the AI section's particles rebuild the
   drawing as a 3D solid. It replaced a registration-check table (read as one more
   panel-and-button) and then a type-a-word mode (letters made of particles, turning in 3D,
-  were hard to read). The copy frames it as the section's idea, rough in and finished out,
-  and says outright "No AI in this one, just code" so nobody mistakes it for an AI claim.
+  were hard to read). The section's headline is "Rough in, finished out." so the demo is the section's point
+  rather than a detour, and the copy says outright "No AI in this one, just code" so nobody mistakes it for an AI claim.
   The UI lives before the WebGL code and calls `state.buildShape(kind, src)`, which the WebGL
   code installs; without WebGL the demo says so. The builder rasterises the strokes (a stroke
   that ends near its start is filled as a closed shape, others stay as thick lines), then
   `extrude()` places particles on the front and back faces and along the edges through the
   depth. The result replaces `shapes[5]`, a burst from the shape's screen position covers the
   swap, and the shape turns all the way round. It builds 650ms after the last stroke, so a
-  drawing can have several. "Back to the stars" restores the original.
+  drawing can have several. Clear empties the pad and puts the stars back; there is no
+  separate reset link.
 - **Paper plane send-off.** Clicking the email or "Copy email" while the contact section is
   on screen sets `state.flyAt`. The shader (`uFly`, `uFlyA`) throws the plane up and right
   with a trailing stagger, then fades it back in at home after about 2.5 seconds. Off under
