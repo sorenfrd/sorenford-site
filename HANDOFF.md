@@ -287,8 +287,23 @@ The copy for each state lives at the end of `draw()`.
   `extrude()` places particles on the front and back faces and along the edges through the
   depth. The result replaces `shapes[5]`, a burst from the shape's screen position covers the
   swap, and the shape turns all the way round. It builds 650ms after the last stroke, so a
-  drawing can have several. Clear empties the pad and puts the stars back; there is no
+  drawing can have several (900ms after the last stroke). Clear empties the pad and puts the stars back; there is no
   separate reset link.
+- **Drawn solids.** Before extruding, `liftSketch()` checks whether the drawing is a solid drawn
+  the way people draw them on paper, and if so lifts the visitor's own lines into 3D instead of
+  flattening them. It never swaps in a generated shape: every particle sits on their strokes (or,
+  for round things, on a surface shaped by their outline), so wobbles and proportions survive.
+  Boxes: edges fall into three families of parallel lines; each family becomes an axis and the
+  corner positions are solved so every edge moves only along its axis by its drawn length.
+  Pyramids: three or more lines run downhill from one point near the top; the base is laid flat
+  (higher on the page means further back) and the tip lifted over its middle. Balls: a single
+  closed oval; the surface follows the drawn outline. Cans and cones: rims (closed ovals or open
+  arcs) plus upright side lines; the side lines are spun into a surface of revolution. Anything
+  else returns null and is extruded as before (hearts, stars, squiggles, a plain square or
+  triangle). Ovals are detected by how closely every point fits the ellipse of the stroke's
+  bounding box (mean deviation under 0.1; a square scores about 0.14). The note names what it
+  read ("Read as a box and lifted into 3D, your lines and all."). The label under the demo
+  suggests a cube, a pyramid or a can so people find it.
 - **Paper plane send-off.** Clicking the email or "Copy email" while the contact section is
   on screen sets `state.flyAt`. The shader (`uFly`, `uFlyA`) throws the plane up and right
   with a trailing stagger, then fades it back in at home after about 2.5 seconds. Off under
