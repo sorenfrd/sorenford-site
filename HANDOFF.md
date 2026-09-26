@@ -320,11 +320,15 @@ The copy for each state lives at the end of `draw()`.
   Curves: an open stroke is an arc if its straight runs bow away from their chords (mean sag over
   1.8% of its length); polylines stay under about 1.6%. A curve drawn too flat to pass still counts
   when it runs between the feet of two side lines (a rim) or across a ball's outline (a band).
+  Cans and cones also need straight side lines (a run of a curvy stroke that happens to be upright
+  does not count: each side line must bow less than 2.5% of its length) and at least one flat rim
+  (oval under 0.8 as tall as wide, or an arc) running from the end of one side line to the end of
+  another. Without this, a heart drawn in two halves was read as a cone.
   Line directions group on doubled angles, and each of a box's three families needs at least two
   lines (so a house is not a box). Receding edges move back 1.8 times their drawn length.
-  Stress set (scratch, not shipped): 27 kinds of sketch x 40 random versions with wobble, overshoot,
+  Stress set (scratch, not shipped): 44 kinds of sketch (including flat ones that must stay flat: hearts, sun, tree, fish, ice cream, lollipop, flower, letters, arrow, envelope, bolt, crown, window, and a real two-stroke heart from the live site) x 40 random versions with wobble, overshoot,
   gaps, shuffled order and reversed strokes, including perspective boxes, hidden-edge boxes and split
-  hearts. All 27 read as intended.
+  hearts. All 44 read as intended.
 - **Paper plane send-off.** Clicking the email or "Copy email" while the contact section is
   on screen sets `state.flyAt`. The shader (`uFly`, `uFlyA`) throws the plane up and right
   with a trailing stagger, then fades it back in at home after about 2.5 seconds. Off under

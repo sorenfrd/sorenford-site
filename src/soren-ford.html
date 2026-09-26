@@ -1242,7 +1242,8 @@ section[id]{scroll-margin-top:84px}
       var sag=0; runs.forEach(function(r){ var A=s[r[0]],B=s[r[1]],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1e-9,m=0;
         for (var i=r[0];i<=r[1];i++) m+=(dx*(s[i][1]-A[1])-dy*(s[i][0]-A[0]))/L; sag+=Math.abs(m/(r[1]-r[0]+1)); }); sag/=len;
       if (runs.length>=2 && turn<1.2 && sag>.018 && gap>diag*.25 && gap<len*.93){ arcs.push(s); return; }
-      var mine=[]; runs.forEach(function(r){ var A=s[r[0]],B=s[r[1]]; if (Math.hypot(B[0]-A[0],B[1]-A[1])>.06){ var g={s:s,a:r[0],b:r[1],A:A,B:B}; segs.push(g); mine.push(g); } });
+      var mine=[]; runs.forEach(function(r){ var A=s[r[0]],B=s[r[1]]; if (Math.hypot(B[0]-A[0],B[1]-A[1])>.06){ var L=Math.hypot(B[0]-A[0],B[1]-A[1]), m=0; for (var i=r[0];i<=r[1];i++) m+=Math.abs((B[0]-A[0])*(s[i][1]-A[1])-(B[1]-A[1])*(s[i][0]-A[0]))/L;
+          var g={s:s,a:r[0],b:r[1],A:A,B:B,bow:m/(r[1]-r[0]+1)/L}; segs.push(g); mine.push(g); } });
       if (runs.length>=2 && turn<1.2 && gap>diag*.25) bent.push({s:s,mine:mine,runs:runs.length,sag:sag});
     });
     /* a curve drawn a little flat can read as corners, so what it joins up to decides: a band across a ball,
@@ -1290,7 +1291,14 @@ section[id]{scroll-margin-top:84px}
     var vert=segs.filter(function(g){ var dx=g.B[0]-g.A[0],dy=g.B[1]-g.A[1]; return Math.abs(dy)>.25 && Math.abs(Math.atan2(dx,Math.abs(dy)))<.62; });
     /* ---- a can, cup or cone: rims plus side lines. Rims keep their drawn ovals (the top of an oval is its back);
        the body between them is filled in as a round surface that passes through the drawn side lines ---- */
-    if ((ellipses.length||arcs.length) && vert.length>=2){
+    /* side lines are straight strokes (a curvy stroke's upright stretch is not one), and at least one rim has to
+       run from the end of one side line to the end of another, or it is some other drawing with an oval in it */
+    vert=vert.filter(function(g){ return g.bow<.025; });
+    var feet=[]; vert.forEach(function(g){ feet.push(g.A,g.B); });
+    var foot=function(p){ return feet.some(function(q){ return Math.hypot(p[0]-q[0],p[1]-q[1])<.12; }); };
+    var rimmed=ellipses.some(function(E){ return E.ry<E.rx*.8 && foot([E.cx-E.rx,E.cy]) && foot([E.cx+E.rx,E.cy]); }) ||
+      arcs.some(function(s2){ var l=s2[0], r=s2[0]; s2.forEach(function(p){ if (p[0]<l[0]) l=p; if (p[0]>r[0]) r=p; }); return foot(l) && foot(r); });
+    if ((ellipses.length||arcs.length) && vert.length>=2 && rimmed){
       var side=[]; vert.forEach(function(g){ for (var i=g.a;i<=g.b;i++) side.push(g.s[i]); });
       var sy0=Infinity,sy1=-Infinity; side.forEach(function(p){ sy0=Math.min(sy0,p[1]); sy1=Math.max(sy1,p[1]); });
       var ax=0; side.forEach(function(p){ ax+=p[0]; }); ax/=side.length;
