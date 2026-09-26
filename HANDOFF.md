@@ -281,29 +281,50 @@ The copy for each state lives at the end of `draw()`.
   twice, I build the tool.", the nav calls it Automation, and coding agents get one plain
   mention. Earlier versions led with AI and read as if AI did the work. The demo is framed
   as a small hand-built tool, and the copy says outright "No AI in this one, just code" so nobody mistakes it for an AI claim.
-  The UI lives before the WebGL code and calls `state.buildShape(kind, src)`, which the WebGL
-  code installs; without WebGL the demo says so. The builder rasterises the strokes (a stroke
-  that ends near its start is filled as a closed shape, others stay as thick lines), then
-  `extrude()` places particles on the front and back faces and along the edges through the
-  depth. The result replaces `shapes[5]`, a burst from the shape's screen position covers the
-  swap, and the shape turns all the way round. It builds 650ms after the last stroke, so a
-  drawing can have several (900ms after the last stroke). Clear empties the pad and puts the stars back; there is no
-  separate reset link.
+  The UI lives before the WebGL code and calls `state.buildShape(kind, src, again)`, which the WebGL
+  code installs; without WebGL the demo says so. It builds 900ms after the last stroke (a small ring
+  fills in the pad's corner while it waits), so a drawing can have several strokes. Strokes stay until
+  Clear, and any line added later rebuilds from all of them: `again` is true then, so there is no
+  second full turn and only a light burst (`state.burstK` .35) while it reshapes in place. The first
+  build of a drawing bursts from the pad toward the lights on desktop. Undo (button, or Cmd/Ctrl+Z
+  while the demo is on screen) takes back the last line and rebuilds; undoing the last line puts the
+  stars back. Undo and Clear only show once something is drawn. The pad has a faint dot grid and the
+  ink is smoothed through midpoints; the builder always reads the raw points.
+  Hidden test aid: Option/Alt-click Clear copies the raw strokes as JSON instead of clearing, so a
+  drawing that reads wrong can be pasted back and reproduced.
+  Flat drawings: `closedPaths()` chains strokes whose ends meet (within 9% of the drawing's size,
+  nearest ends first) and marks a chain closed when it comes back to its start (14%). So half a heart
+  now and the other half ten seconds later is one filled heart. Closed outlines fill with even-odd,
+  so one drawn inside another is a hole (eyes in a face); lines lying on a filled face are carved
+  into it rather than lost. Then `extrude()` puts particles on the front and back faces and along
+  the edges through the depth. If a drawing only closes up once joined, it gets a second pass
+  through `liftSketch()` (two halves of a circle become a ball).
 - **Drawn solids.** Before extruding, `liftSketch()` checks whether the drawing is a solid drawn
-  the way people draw them on paper, and if so lifts the visitor's own lines into 3D instead of
-  flattening them. It never swaps in a generated shape: every particle sits on their strokes (or,
-  for round things, on a surface shaped by their outline), so wobbles and proportions survive.
-  Boxes: edges fall into three families of parallel lines; each family becomes an axis and the
-  corner positions are solved so every edge moves only along its axis by its drawn length.
-  Pyramids: three or more lines run downhill from one point near the top; the base is laid flat
-  (higher on the page means further back) and the tip lifted over its middle. Balls: a single
-  closed oval; the surface follows the drawn outline. Cans and cones: rims (closed ovals or open
-  arcs) plus upright side lines; the side lines are spun into a surface of revolution. Anything
-  else returns null and is extruded as before (hearts, stars, squiggles, a plain square or
-  triangle). Ovals are detected by how closely every point fits the ellipse of the stroke's
-  bounding box (mean deviation under 0.1; a square scores about 0.14). The note names what it
-  read ("Read as a box and lifted into 3D, your lines and all."). The label under the demo
-  suggests a cube, a pyramid or a can so people find it.
+  the way people draw them on paper, and if so gives it depth. Rule: every particle keeps exactly the
+  left-right and up-down position it was drawn at; only how far back it sits is worked out. From
+  the front it is the visitor's drawing, line for line. An earlier version rebuilt boxes from edge
+  lengths and spun them a full turn, and it read as a shape forced on the visitor.
+  Boxes: edges fall into three families of parallel lines; the receding family moves points back by
+  its drawn length (up the page is further away), every other edge keeps one depth. Pyramids: three
+  or more lines run downhill from one point near the top; base points higher on the page sit
+  further back, the tip sits at the base's average depth. Balls: a single closed oval; the surface
+  follows the drawn outline. Cans and cones: rims (closed ovals or open arcs) plus upright side
+  lines; rims keep their drawn ovals with the top of each oval at the back, and the body is filled
+  as a round surface through the drawn sides. Anything else returns null and is extruded as before.
+  Ovals are detected by how closely every point fits the ellipse of the stroke's bounding box
+  (mean deviation under 0.1; a square scores about 0.14). A new drawing makes one full turn over 2.4 seconds
+  (`state.spinAt`, eased so it ends exactly on the sway), then sways about +/-30 degrees facing front.
+  No spin under reduced motion. The demo label does not suggest shapes to draw.
+  Depth is worked out as distance back from the page and flipped in `finish()`, because the shader
+  counts +z toward the viewer (`pz=3/(3-z)`). Lines further back get up to half as many particles.
+  Curves: an open stroke is an arc if its straight runs bow away from their chords (mean sag over
+  1.8% of its length); polylines stay under about 1.6%. A curve drawn too flat to pass still counts
+  when it runs between the feet of two side lines (a rim) or across a ball's outline (a band).
+  Line directions group on doubled angles, and each of a box's three families needs at least two
+  lines (so a house is not a box). Receding edges move back 1.8 times their drawn length.
+  Stress set (scratch, not shipped): 27 kinds of sketch x 40 random versions with wobble, overshoot,
+  gaps, shuffled order and reversed strokes, including perspective boxes, hidden-edge boxes and split
+  hearts. All 27 read as intended.
 - **Paper plane send-off.** Clicking the email or "Copy email" while the contact section is
   on screen sets `state.flyAt`. The shader (`uFly`, `uFlyA`) throws the plane up and right
   with a trailing stagger, then fades it back in at home after about 2.5 seconds. Off under
