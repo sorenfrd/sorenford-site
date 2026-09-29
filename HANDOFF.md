@@ -661,3 +661,8 @@ The very first submission makes FormSubmit send a one-time confirmation email to
 that link is clicked. After confirming, FormSubmit also offers a random alias for the address that can replace the
 email in the URL. Validation is inline (no browser popups), a hidden _honey field catches bots, and a successful send
 flies the paper plane. If the request fails the note says so and points to the email address.
+
+Update: FormSubmit started answering with server errors (500, no CORS header), so the form now prefers Web3Forms.
+Put the Web3Forms access key in the form's data-key attribute (in src/soren-ford.html, or directly in index.html:
+search for data-key=""). With a key it posts to https://api.web3forms.com/submit; with an empty key it falls back
+to FormSubmit. The key is meant to be public; Web3Forms only ever emails the address it was created for.
