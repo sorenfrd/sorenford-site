@@ -936,8 +936,12 @@ section[id]{scroll-margin-top:84px}
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status); }); })
         .then(function(){ form.classList.add("sent"); go.textContent = "Sent"; status.className = "nf-status ok";
           status.textContent = "Got it, " + F.name.value.trim().split(" ")[0] + ". I’ll write back soon."; sendOff(); })
-        .catch(function(){ go.disabled = false; go.textContent = "Try again"; status.className = "nf-status no";
-          status.textContent = "That didn’t send. Try again, or email " + EMAIL + " directly."; });
+        .catch(function(err){ go.disabled = false; go.textContent = "Try again"; status.className = "nf-status no";
+          /* before the inbox owner confirms FormSubmit's one-time activation email, every note is held back with this message */
+          var why = String(err && err.message || "");
+          status.textContent = /activat/i.test(why) ? "This form is waiting on a one-time activation. For now, email " + EMAIL + " directly."
+            : "That didn’t send. Try again, or email " + EMAIL + " directly.";
+          if (window.console) console.warn("Contact note failed:", why); });
     });
   })();
   copyBtn.addEventListener("click", sendOff);
