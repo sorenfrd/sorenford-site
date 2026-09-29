@@ -683,7 +683,7 @@ section[id]{scroll-margin-top:84px}
     <section class="contact wrap" id="contact" data-shape="6" data-pos="right">
       <h2>Say hello.</h2>
       <p>Have a website that needs looking after, or one that doesn’t exist yet? I’d like to hear about it.</p>
-      <form class="note-form" id="note" novalidate>
+      <form class="note-form" id="note" novalidate data-key="b1cfa8ef-da38-487a-9b58-32dbbc985150">
         <fieldset class="nf-topic">
           <legend>What’s it about?</legend>
           <label><input type="radio" name="topic" value="A new build" checked><span>A new build</span></label>
@@ -930,10 +930,13 @@ section[id]{scroll-margin-top:84px}
       if (form._honey.value) return;
       var topic = (form.querySelector("input[name=topic]:checked") || {}).value || "Hello";
       go.disabled = true; go.textContent = "Sending"; status.className = "nf-status"; status.textContent = "On its way.";
-      fetch("https://formsubmit.co/ajax/" + EMAIL, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-        body:JSON.stringify({ name:F.name.value.trim(), email:F.email.value.trim(), topic:topic, message:F.message.value.trim(),
-          _subject:"sorenford.com: " + topic + " from " + F.name.value.trim(), _template:"table", _captcha:"false" }) })
-        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status); }); })
+      var name = F.name.value.trim(), subject = "sorenford.com: " + topic + " from " + name, key = form.getAttribute("data-key") || "";
+      /* Web3Forms when the form carries an access key (data-key on the form), FormSubmit otherwise */
+      var req = key ? fetch("https://api.web3forms.com/submit", { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+          body:JSON.stringify({ access_key:key, subject:subject, from_name:"sorenford.com", name:name, email:F.email.value.trim(), topic:topic, message:F.message.value.trim() }) })
+        : fetch("https://formsubmit.co/ajax/" + EMAIL, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+          body:JSON.stringify({ name:name, email:F.email.value.trim(), topic:topic, message:F.message.value.trim(), _subject:subject, _template:"table", _captcha:"false" }) });
+      req.then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status); }); })
         .then(function(){ form.classList.add("sent"); go.textContent = "Sent"; status.className = "nf-status ok";
           status.textContent = "Got it, " + F.name.value.trim().split(" ")[0] + ". I’ll write back soon."; sendOff(); })
         .catch(function(err){ go.disabled = false; go.textContent = "Try again"; status.className = "nf-status no";
