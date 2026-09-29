@@ -362,6 +362,34 @@ section[id]{scroll-margin-top:84px}
 .mail{font-family:var(--display);font-weight:var(--h-weight);font-size:calc(clamp(1.3rem,2.6vw,2.6rem)*var(--h-scale));letter-spacing:-.025em;text-underline-offset:.2em;text-decoration-thickness:.07em;text-decoration-color:var(--glow);overflow-wrap:anywhere}
 .contact-row{display:flex;flex-wrap:wrap;gap:12px}
 .foot{margin-top:clamp(40px,6vw,88px);color:var(--faint);font-size:.95rem}
+/* the contact note: a short form on a glass panel, same as the demos, that lands in the inbox */
+.note-form{width:min(100%,680px);background:var(--panel);border:1px solid var(--panel-line);border-radius:var(--radius);padding:clamp(18px,2vw,26px);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;gap:18px}
+.nf-topic{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nf-topic legend{font-family:var(--mono);font-size:13px;color:var(--soft);margin-bottom:10px;padding:0}
+.nf-topic label{position:relative;cursor:pointer}
+.nf-topic input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.nf-topic span{display:inline-block;padding:.55em 1em;border-radius:var(--pill);border:1px solid var(--panel-line);font-size:.95rem;color:var(--soft);transition:background-color .2s,color .2s,border-color .2s}
+.nf-topic input:checked+span{background:var(--text);color:var(--night);border-color:var(--text)}
+.nf-topic input:focus-visible+span{outline:2px solid var(--glow);outline-offset:3px}
+.nf-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nf-field{display:grid;gap:6px;min-width:0}
+.nf-field label{font-family:var(--mono);font-size:13px;color:var(--soft)}
+.nf-field input,.nf-field textarea{width:100%;font:inherit;font-size:1.05rem;color:var(--text);background:transparent;border:0;border-bottom:1.5px solid rgba(238,242,255,.3);
+  border-radius:0;padding:8px 0;outline:none;transition:border-color .2s;resize:vertical}
+.nf-field textarea{min-height:5.5em;line-height:1.5}
+.nf-field input::placeholder,.nf-field textarea::placeholder{color:var(--faint)}
+.nf-field input:focus,.nf-field textarea:focus{border-bottom-color:var(--glow)}
+.nf-field.bad input,.nf-field.bad textarea{border-bottom-color:#FF8A7A}
+.nf-err{font-size:.88rem;color:#FF9C8F;min-height:0}
+.nf-err:empty{display:none}
+.nf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.nf-send{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.nf-status{font-family:var(--mono);font-size:13px;color:var(--soft)}
+.nf-status.ok{color:var(--glow)}
+.nf-status.no{color:#FF9C8F}
+.note-form.sent .nf-topic,.note-form.sent .nf-row,.note-form.sent .nf-field{opacity:.45;pointer-events:none;transition:opacity .4s}
+.contact p.nf-or{font-size:1rem;margin-bottom:-8px}
 
 /* ================= mobile ================= */
 /* Every section opens with a stage, an empty band the lights own. The shape is anchored to it and
@@ -443,6 +471,8 @@ section[id]{scroll-margin-top:84px}
   .contact p{font-size:1.02rem}
   .mail{font-size:calc(clamp(1.35rem,6.4vw,2rem)*var(--h-scale))}
   .contact-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .nf-row{grid-template-columns:1fr}
+  .nf-send .btn{width:100%}
   .contact-row .btn{width:100%;padding-inline:.6em;font-size:.98rem}
   .contact-row a.btn:last-of-type{grid-column:1/-1}
   .foot{margin-top:22px;font-size:.88rem}
@@ -651,6 +681,23 @@ section[id]{scroll-margin-top:84px}
     <section class="contact wrap" id="contact" data-shape="6" data-pos="right">
       <h2>Say hello.</h2>
       <p>Have a website that needs looking after, or one that doesn’t exist yet? I’d like to hear about it.</p>
+      <form class="note-form" id="note" novalidate>
+        <fieldset class="nf-topic">
+          <legend>What’s it about?</legend>
+          <label><input type="radio" name="topic" value="A new build" checked><span>A new build</span></label>
+          <label><input type="radio" name="topic" value="A rescue"><span>A rescue</span></label>
+          <label><input type="radio" name="topic" value="Ongoing care"><span>Ongoing care</span></label>
+          <label><input type="radio" name="topic" value="A role on your team"><span>A role on your team</span></label>
+        </fieldset>
+        <div class="nf-row">
+          <div class="nf-field"><label for="nf-name">Your name</label><input id="nf-name" name="name" type="text" autocomplete="name" required maxlength="120"><span class="nf-err" id="nf-name-err"></span></div>
+          <div class="nf-field"><label for="nf-email">Your email</label><input id="nf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200"><span class="nf-err" id="nf-email-err"></span></div>
+        </div>
+        <div class="nf-field"><label for="nf-msg">A few lines about it</label><textarea id="nf-msg" name="message" rows="4" required maxlength="4000" placeholder="What you have, what you need, and when you need it."></textarea><span class="nf-err" id="nf-msg-err"></span></div>
+        <input class="nf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="nf-send"><button class="btn btn-glow" id="nf-go" type="submit">Send it</button><span class="nf-status" id="nf-status" role="status" aria-live="polite">It lands straight in my inbox.</span></div>
+      </form>
+      <p class="nf-or">Or write to me directly.</p>
       <a class="mail" href="mailto:sorenfrd@gmail.com?subject=Hello%20Soren">sorenfrd@gmail.com</a>
       <div class="contact-row">
         <button class="btn btn-line" id="copy" type="button">Copy email</button>
@@ -865,6 +912,32 @@ section[id]{scroll-margin-top:84px}
   /* the paper plane only flies from the contact section, where it is the shape on screen */
   function sendOff(){ var c=document.getElementById("contact").getBoundingClientRect(); if (c.top < innerHeight*.6 && (!state.flyAt || performance.now()-state.flyAt > 2600)) state.flyAt = performance.now(); }
   document.querySelector(".mail").addEventListener("click", sendOff);
+  /* the contact note. No backend of its own: FormSubmit forwards each note to the inbox as an email with the sender
+     set as reply-to. The first note ever sent triggers a one-time confirmation email to that inbox. */
+  (function(){
+    var form = document.getElementById("note"), go = document.getElementById("nf-go"), status = document.getElementById("nf-status");
+    var F = { name:document.getElementById("nf-name"), email:document.getElementById("nf-email"), message:document.getElementById("nf-msg") };
+    var MSG = { name:"Add your name so I know who to write back to.", email:"That email doesn’t look right. Check for a typo?", message:"Add a line or two about what you need." };
+    function check(k){ var el = F[k], v = el.value.trim(), ok = k === "email" ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : v.length > (k === "message" ? 3 : 0);
+      el.parentNode.classList.toggle("bad", !ok); document.getElementById(el.id + "-err").textContent = ok ? "" : MSG[k];
+      el.setAttribute("aria-invalid", ok ? "false" : "true"); return ok; }
+    Object.keys(F).forEach(function(k){ F[k].addEventListener("blur", function(){ if (F[k].value) check(k); });
+      F[k].addEventListener("input", function(){ if (F[k].parentNode.classList.contains("bad")) check(k); }); });
+    form.addEventListener("submit", function(e){ e.preventDefault(); if (go.disabled) return;
+      var bad = Object.keys(F).filter(function(k){ return !check(k); }); if (bad.length){ F[bad[0]].focus(); return; }
+      if (form._honey.value) return;
+      var topic = (form.querySelector("input[name=topic]:checked") || {}).value || "Hello";
+      go.disabled = true; go.textContent = "Sending"; status.className = "nf-status"; status.textContent = "On its way.";
+      fetch("https://formsubmit.co/ajax/" + EMAIL, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+        body:JSON.stringify({ name:F.name.value.trim(), email:F.email.value.trim(), topic:topic, message:F.message.value.trim(),
+          _subject:"sorenford.com: " + topic + " from " + F.name.value.trim(), _template:"table", _captcha:"false" }) })
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status); }); })
+        .then(function(){ form.classList.add("sent"); go.textContent = "Sent"; status.className = "nf-status ok";
+          status.textContent = "Got it, " + F.name.value.trim().split(" ")[0] + ". I’ll write back soon."; sendOff(); })
+        .catch(function(){ go.disabled = false; go.textContent = "Try again"; status.className = "nf-status no";
+          status.textContent = "That didn’t send. Try again, or email " + EMAIL + " directly."; });
+    });
+  })();
   copyBtn.addEventListener("click", sendOff);
   copyBtn.addEventListener("click", function(){
     function done(ok){ copyBtn.textContent = ok ? "Copied" : EMAIL; copyLive.textContent = ok ? "Email address copied" : "";
@@ -1298,7 +1371,9 @@ section[id]{scroll-margin-top:84px}
     var foot=function(p){ return feet.some(function(q){ return Math.hypot(p[0]-q[0],p[1]-q[1])<.12; }); };
     var rimmed=ellipses.some(function(E){ return E.ry<E.rx*.8 && foot([E.cx-E.rx,E.cy]) && foot([E.cx+E.rx,E.cy]); }) ||
       arcs.some(function(s2){ var l=s2[0], r=s2[0]; s2.forEach(function(p){ if (p[0]<l[0]) l=p; if (p[0]>r[0]) r=p; }); return foot(l) && foot(r); });
-    if ((ellipses.length||arcs.length) && vert.length>=2 && rimmed){
+    /* three or more straight lines meeting at one top point are a pyramid's edges, not a cone's sides */
+    var peaked=vert.some(function(g){ var t=g.A[1]<g.B[1]?g.A:g.B; return segs.filter(function(h){ return Math.hypot(h.A[0]-t[0],h.A[1]-t[1])<.07 || Math.hypot(h.B[0]-t[0],h.B[1]-t[1])<.07; }).length>=3; });
+    if ((ellipses.length||arcs.length) && vert.length>=2 && rimmed && !peaked){
       var side=[]; vert.forEach(function(g){ for (var i=g.a;i<=g.b;i++) side.push(g.s[i]); });
       var sy0=Infinity,sy1=-Infinity; side.forEach(function(p){ sy0=Math.min(sy0,p[1]); sy1=Math.max(sy1,p[1]); });
       var ax=0; side.forEach(function(p){ ax+=p[0]; }); ax/=side.length;
@@ -1347,6 +1422,8 @@ section[id]{scroll-margin-top:84px}
     if (groups.length<3 || groups[2].n<2) return null;
     var fam=groups.slice(0,3), cov=fam.reduce(function(t,g){ return t+g.n; },0);
     if (cov<segs.length*.85 || segs.length<6) return null;
+    /* a box has a corner where all three directions meet; a tree's crown and trunk never do */
+    if (!V.some(function(v,i){ return fam.every(function(G){ return segs.some(function(g){ return g.g===G && (g.va===i||g.vb===i); }); }); })) return null;
     /* the receding edges are the family that is neither the most upright nor the most level */
     var upr=function(G){ return Math.abs(Math.sin(G.a)); };
     var byUp=fam.slice().sort(function(a,b){ return upr(b)-upr(a); }), Zf=byUp.slice(1).sort(function(a,b){ return upr(b)-upr(a); })[0];

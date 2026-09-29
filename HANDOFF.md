@@ -652,3 +652,12 @@ Build         python3 src/build.py  (writes index.html)
 Sections      hero, design, build, projects, operate, product, ai, how, contact
 Themes        expressive (default), editorial, engineered
 ```
+
+## Contact note (form)
+The contact section has a short form: a topic (new build, rescue, ongoing care, a role), name, email and a few lines.
+There is no backend of our own. The script posts JSON to FormSubmit (https://formsubmit.co/ajax/sorenfrd@gmail.com),
+which emails each note to the inbox with the sender as reply-to and the subject "sorenford.com: <topic> from <name>".
+The very first submission makes FormSubmit send a one-time confirmation email to the inbox; nothing arrives until
+that link is clicked. After confirming, FormSubmit also offers a random alias for the address that can replace the
+email in the URL. Validation is inline (no browser popups), a hidden _honey field catches bots, and a successful send
+flies the paper plane. If the request fails the note says so and points to the email address.
