@@ -1,4 +1,4 @@
-# sorenford.com — handoff
+# sorenford.com handoff
 
 Everything a person or a model needs to work on this site without breaking it.
 Read the whole file before making changes. Several of the rules below exist because
@@ -233,8 +233,9 @@ the hero already introduces the switch one screen earlier.
   nothing is lost.
 - **Skip link.** `.skip` is the first thing in `.page`, hidden above the window until it
   gets keyboard focus. It targets `main`, which has `tabindex="-1"` so focus actually moves.
-- **Smallest phones.** Under 361px the look switch tightens its gaps and type, because
-  "Expressive" is the longest of the three names and the row spilled past the gutter.
+- **Smallest phones.** Under 381px the look switch tightens its padding and type, because
+  "Expressive" is the longest of the three names. Under 821px the track spans the column and
+  the three options share it, so it can never run past the gutter.
 
 ### Motion added for the "wow"
 
@@ -331,8 +332,9 @@ The copy for each state lives at the end of `draw()`.
   hearts. All 44 read as intended.
 - **Paper plane send-off.** Clicking the email or "Copy email" while the contact section is
   on screen sets `state.flyAt`. The shader (`uFly`, `uFlyA`) throws the plane up and right
-  with a trailing stagger, then fades it back in at home after about 2.5 seconds. Off under
-  reduced motion; rate-limited so repeated clicks don't stack.
+  with a trailing stagger, then a new sheet folds itself into a plane at home (about 3.1
+  seconds in all; see "Paper plane send-off (rebuilt)" below). Off under reduced motion;
+  rate-limited so repeated clicks don't stack.
 - **404 page.** Source is `src/404.html`. `build.py` injects the site's own `BG_FS` aurora
   shader and writes a minified `404.html` to the root, which Vercel serves for unknown
   paths automatically. The "404" is a few thousand particles in a 2D canvas that spring
@@ -666,3 +668,56 @@ Update: FormSubmit started answering with server errors (500, no CORS header), s
 Put the Web3Forms access key in the form's data-key attribute (in src/soren-ford.html, or directly in index.html:
 search for data-key=""). With a key it posts to https://api.web3forms.com/submit; with an empty key it falls back
 to FormSubmit. The key is meant to be public; Web3Forms only ever emails the address it was created for.
+
+## Paper plane send-off (rebuilt)
+Triggered by clicking the email, Copy email, and a successful form send (the form forces it even if the contact
+section is not the shape on screen). Timeline, driven by uFly (0..1 over 1.45s) and uFlyA (0..1 over 1.6s after):
+a short pull back, then a launch on an arc up and to the right that banks, rolls and recedes in depth so the plane
+shrinks into the distance. The tail leaves a moment after the nose, and about 16% of particles lag as a contrail and
+fade. Then the return, a fold: loose particles gather into a flat sheet of paper, the sheet folds in half along the
+crease, the corners tuck in toward the nose so the folded strip tapers into a dart, and the wing opens out into the
+plane. All in the particle vertex shader; no motion under reduced motion. Rate limit is 3.3s between throws.
+
+The fold stays coherent because each particle has a fixed spot on both the sheet and the plane. The `aS` attribute
+(vec4, built once in JS from `shapes[6]`) holds sheet coords in xy and plane coords in zw, both measured along and
+across the crease line (nose to the inner corner of the wing cut, constants c0/cd in the shader and cx/cy/dx/dy in
+JS). On the sheet, particles are spaced evenly along the crease in order, and each row of the plane is stretched out to
+the paper's edge. If the plane drawing (maker 6) ever changes, update those crease constants in both places.
+
+## Look switch (made obvious)
+The three looks in the hero and the phone menu used to be three words with an underline, which read as
+labels, not controls. They are now a segmented control: `.look-track` holds the three `.look` buttons,
+the active one is filled with `--text` and set in `--night`, and the track takes each look's own
+`--pill` radius, so it goes from a pill to a square as the look changes. The label says what it does:
+"Or restyle this whole site" (hero), "Restyle this whole site" (menu). In the Design section the
+`.dirs` options are bordered cards (name in its own face, typeface under it) and the active card takes
+the accent edge; the one-time sweep cue on first view still runs along each card's bottom edge.
+Clicks are still handled by the one delegated listener on `button[data-dir]`.
+
+## Drawn solids: sturdier reading of hand drawings
+Clean mouse drawings always worked, but real hand drawings often fell through to the flat extrude
+(which looks like a slab or blob). Tested with a generator that adds hand error (corners off by a few
+percent, ends that overshoot or stop short, bowed edges, rounded corners): about half of cubes and
+pyramids failed. Causes and fixes in `liftSketch()`:
+- A square drawn in one stroke with rounded corners passed the "closed oval" test (mean ellipse
+  deviation under .1), so the front face of a cube became a ball rim. Real ovals sit under .06 even
+  drawn loosely and squares sit around .09 to .12, so the cut is now .065.
+- Corner joining used first-come snapping at .07. Line ends are now joined nearest pair first
+  (union-find), within a reach of about 28% of the median edge length (clamped .07 to .13), never
+  joining both ends of one line. Short scraps from rounded corners (under 30% of the median edge)
+  are dropped before joining.
+- Edge families: tolerance widened (doubled-angle cos .6), and the "85% of edges belong to three
+  families" test now counts by length, not by count, so a rounded-corner scrap can't sink it.
+- A stroke with a bend (the U along the bottom of a cube drawn corner on) read as a curve and its
+  edges were thrown away. Curvy strokes still count as rims for cans, but if no can fits, their edges
+  come back for the box and pyramid reading. A can read only from open arcs is now a fallback: the
+  box reading goes first, and an arc only counts as a rim if it's wide, shallow and level at the ends.
+- Pyramids: a line whose top end lands near the tip (within 1.8x the reach) counts toward the tip
+  and is joined to it.
+- Cans: side lines may bow a little more (.035), rims may land a little further from them (.16),
+  and cylinder vs cone is named from the averaged width near each end.
+- Isometric boxes (no level edges) now get depth on both slanted edge families, so they turn like a
+  box instead of flattening edge-on.
+With the same hand error: cubes 99 to 100%, pyramids 93 to 100%, cans 98%, cones and balls 100%.
+Every non-solid drawing in the test set (hearts, stars, letters, house, envelope, face, flower, etc.)
+still extrudes flat.
