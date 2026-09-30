@@ -1262,18 +1262,20 @@ section[id]{scroll-margin-top:84px}
     var loc = gl.getAttribLocation(pt, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0); return b; }
   var vao = gl.createVertexArray(); gl.bindVertexArray(vao);
   var bA = buf(shapes[0], "aA", 3), bB = buf(shapes[1], "aB", 3); buf(rnd, "aR", 4);
-  /* where each particle sits for the paper plane's fold (see the return in the vertex shader). Along the crease the sheet
-     takes the particles in order, spaced evenly; across it, each row of the plane is stretched out to the paper's edge. */
-  (function(){ var P = shapes[6], sh = new Float32Array(N*4), cx = -.0771, cy = -.2057, dx = .7477, dy = .664, B = 40, lo = -.7, hi = 1.6,
-      up = [], dn = [], ord = [], i, k;
-    for (i = 0; i < B; i++){ up[i] = .04; dn[i] = .04; }
-    function bin(a){ return Math.max(0, Math.min(B - 1, ((a - lo)/(hi - lo)*B)|0)); }
+  /* where each particle sits for the paper plane's fold (see the return in the vertex shader). The plane's two wings are
+     laid out as the two halves of one flat sheet: each wing's particles are spread evenly along the crease in order, then
+     in each slice across it they're spaced evenly from the crease out to the paper's edge. So the sheet is a clean
+     rectangle with no gap at the crease (the plane has a cut line there) and no notch where the keel or tail sit. */
+  (function(){ var P = shapes[6], sh = new Float32Array(N*4), cx = -.0771, cy = -.2057, dx = .7477, dy = .664, B = 48,
+      side = [[], []], a0 = Infinity, a1 = -Infinity, k;
     for (k = 0; k < N; k++){ var x = P[k*3] - cx, y = P[k*3+1] - cy, a = x*dx + y*dy, s = y*dx - x*dy;
-      sh[k*4+2] = a; sh[k*4+3] = s; ord.push(k); if (s > 0) up[bin(a)] = Math.max(up[bin(a)], s); else dn[bin(a)] = Math.max(dn[bin(a)], -s); }
-    ord.sort(function(m, n){ return sh[m*4+2] - sh[n*4+2]; });
-    var a0 = sh[ord[0]*4+2], a1 = sh[ord[N-1]*4+2];
-    for (i = 0; i < N; i++){ k = ord[i]; var s2 = sh[k*4+3], b2 = bin(sh[k*4+2]);
-      sh[k*4] = a0 + (i + .5)/N*(a1 - a0); sh[k*4+1] = s2 > 0 ? s2/up[b2]*.82 : s2/dn[b2]*.82; }
+      sh[k*4+2] = a; sh[k*4+3] = s; side[s > 0 ? 0 : 1].push(k); a0 = Math.min(a0, a); a1 = Math.max(a1, a); }
+    side.forEach(function(L, lower){ var n = L.length, bins = [], i, j;
+      L.sort(function(m, q){ return sh[m*4+2] - sh[q*4+2]; });
+      for (i = 0; i < B; i++) bins.push([]);
+      L.forEach(function(k2, r){ sh[k2*4] = a0 + (r + .5)/n*(a1 - a0); bins[Math.min(B - 1, (r*B/n)|0)].push(k2); });
+      bins.forEach(function(bn){ bn.sort(function(m, q){ return Math.abs(sh[m*4+3]) - Math.abs(sh[q*4+3]); });
+        for (j = 0; j < bn.length; j++) sh[bn[j]*4+1] = (lower ? -1 : 1)*(j + .5)/bn.length*.72; }); });
     buf(sh, "aS", 4); })();
   var bgVao = gl.createVertexArray();
   var curA = 0, curB = 1;

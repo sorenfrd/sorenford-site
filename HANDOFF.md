@@ -681,8 +681,11 @@ plane. All in the particle vertex shader; no motion under reduced motion. Rate l
 The fold stays coherent because each particle has a fixed spot on both the sheet and the plane. The `aS` attribute
 (vec4, built once in JS from `shapes[6]`) holds sheet coords in xy and plane coords in zw, both measured along and
 across the crease line (nose to the inner corner of the wing cut, constants c0/cd in the shader and cx/cy/dx/dy in
-JS). On the sheet, particles are spaced evenly along the crease in order, and each row of the plane is stretched out to
-the paper's edge. If the plane drawing (maker 6) ever changes, update those crease constants in both places.
+JS). Each wing becomes one half of the sheet, laid out on its own: its particles are spaced evenly along the crease in
+order, then in each slice across it they are spaced evenly from the crease out to the paper's edge (.72 either side).
+Doing it per wing and by rank matters. An earlier version stretched each row in proportion, which kept the plane's cut
+line as a blank strip down the middle of the paper, and spaced both wings together, which left a notch where the lower
+wing is shorter than the upper one (it has no tail). If the plane drawing (maker 6) ever changes, update those crease constants in both places.
 
 ## Look switch (made obvious)
 The three looks in the hero and the phone menu used to be three words with an underline, which read as
