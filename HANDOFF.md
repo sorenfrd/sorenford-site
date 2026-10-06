@@ -8,8 +8,8 @@ they were violated once already and the result had to be reverted.
 
 ## 1. What this is
 
-A single-page portfolio for Soren Ford. Web operations, project management and design,
-based in Salt Lake City. The site doubles as a work sample: the visuals are hand-written
+A single-page portfolio for Soren Ford. Websites, web apps and WordPress plugins, plus the
+operations, project management and design around them, based in Salt Lake City. The site doubles as a work sample: the visuals are hand-written
 WebGL with zero third-party libraries, and the page says so, so introducing a library
 would make the copy a lie.
 
@@ -696,6 +696,9 @@ the active one is filled with `--text` and set in `--night`, and the track takes
 `.dirs` options are bordered cards (name in its own face, typeface under it) and the active card takes
 the accent edge; the one-time sweep cue on first view still runs along each card's bottom edge.
 Clicks are still handled by the one delegated listener on `button[data-dir]`.
+Each card name is pinned to its own face by name, never through `--display` or `--body`: those tokens
+follow the active look, so "Expressive" set in `var(--display)` turned into DM Mono under Engineered and
+ran past the edge of its card.
 
 ## Drawn solids: sturdier reading of hand drawings
 Clean mouse drawings always worked, but real hand drawings often fell through to the flat extrude
