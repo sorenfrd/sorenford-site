@@ -45,7 +45,7 @@ html=f'''<!doctype html>
 <meta name="theme-color" content="#060A18">
 <meta property="og:title" content="Soren Ford | Web, Operations and Project Management">
 <meta property="og:site_name" content="Soren Ford">
-<meta property="og:description" content="I build websites, web apps and plugins, and run the operations around them.">
+<meta property="og:description" content="I build websites and run the operations around them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sorenford.com/">
 <meta property="og:image" content="https://sorenford.com/og.png?v=2">
