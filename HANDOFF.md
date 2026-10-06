@@ -107,8 +107,9 @@ minifier assumes three things about the source, and breaks if they stop being tr
 string. The source currently has none of the three. After a build, run `node --check` on
 each inline script if you have changed JS.
 
-The footer carries a copyright line (`&copy; 2026 Soren Ford.`). Update the year when
-the content changes in a new year.
+The footer carries a copyright line (`&copy; 2026 Soren Ford. Salt Lake City, Utah.`). Update the year
+when the content changes in a new year. Its selector is `.contact p.foot`: a plain `.foot` loses to
+`.contact p` and the footer rendered at body size for a while without anyone noticing.
 
 ---
 
@@ -330,7 +331,7 @@ The copy for each state lives at the end of `draw()`.
   Stress set (scratch, not shipped): 44 kinds of sketch (including flat ones that must stay flat: hearts, sun, tree, fish, ice cream, lollipop, flower, letters, arrow, envelope, bolt, crown, window, and a real two-stroke heart from the live site) x 40 random versions with wobble, overshoot,
   gaps, shuffled order and reversed strokes, including perspective boxes, hidden-edge boxes and split
   hearts. All 44 read as intended.
-- **Paper plane send-off.** Clicking the email or "Copy email" while the contact section is
+- **Paper plane send-off.** Clicking the email while the contact section is
   on screen sets `state.flyAt`. The shader (`uFly`, `uFlyA`) throws the plane up and right
   with a trailing stagger, then a new sheet folds itself into a plane at home (about 3.1
   seconds in all; see "Paper plane send-off (rebuilt)" below). Off under reduced motion;
@@ -356,7 +357,8 @@ Visitors missed that the page is interactive, so three cues were added. Keep the
 arrows, "click me" badges and tooltips were considered and rejected as tutorial clutter.
 
 - **"Try it" tag.** Every `.toy` starts with `<span class="try">Try it</span>` in the accent
-  colour. Any new demo gets the same tag, so the pattern stays learnable. The existing
+  colour. It is set exactly like the "Recent work" label (13.5px mono, sentence case): it used to be 12px
+  uppercase tracked, and the two labels stacked 40px apart read as two different systems. Any new demo gets the same tag, so the pattern stays learnable. The existing
   toy labels stay underneath as the joke.
 - **One pulse.** The first time a demo is 90% in view and untouched, its first button or
   input gets `.nudge` (a ring in `--glow`, two beats, about 2 seconds). Never repeats, and
@@ -370,6 +372,10 @@ arrows, "click me" badges and tooltips were considered and rejected as tutorial 
   row, which was removed for clutter.
 
 ### The nav
+
+When `#contact` is on screen the "Say hello" button points at where the visitor already is, so the section observer
+adds `.at-end` to the nav and the button drops to 45% opacity. It stays clickable.
+
 
 The nav is one flat layer or nothing. At the top of the page it has no background, so the
 lights run to the edge of the window. Once the page moves, `.nav.stuck::before` fades in a
@@ -415,11 +421,18 @@ Section to shape mapping:
 | projects | 7 | stacked bars |
 | operate | 3 | orbit rings |
 | product | 4 | wireframe cube |
-| ai (nav: Automation) | 5 | stars, or the visitor's drawing |
+| ai (nav: Automation) | 5 | three tiles, the third one outlined, or the visitor's drawing |
 | how | 8 | three tracks converging into one |
 | contact | 6 | paper plane |
 
-Shapes 0 and 2 are rebuilt once webfonts load, because they sample real glyphs.
+Shapes 0 and 2 are rebuilt once webfonts load, because they sample real glyphs. Shape 0 (the greeting)
+is also resampled on every look switch in that look's display face (`GREET` in the WebGL code: Bricolage 800,
+Instrument Serif 400, DM Mono 500), so the lights restyle with the page. `setLook()` calls `state.regreet(d)`,
+which waits for the face to load and then rebuilds; the burst already running covers the swap.
+
+Shape 5 used to be three four-point stars. That glyph has become the universal "AI feature" icon, under a
+headline whose copy says "No AI in this one", so it was replaced with three tiles: two solid, the third an
+outline with three bars inside (the template that makes the next one). Do not bring the sparkle back.
 
 ### Placement
 
@@ -537,6 +550,10 @@ one. These two are pinned and must not change:
 > "I build it by hand, and I build it to be handed over."
 > "Things break at 4:52 on a Friday. I plan for that."
 
+**Say each thing once.** "Websites, web apps and WordPress plugins" lives in the hero paragraph and nowhere
+else; the hand-over idea lives in the Build headline and the "A build" line. A phrase that appears in
+four sections reads as a template filling slots.
+
 **Never invent numbers.** Every figure on the site is real and Soren can defend it in
 an interview. For provenance:
 
@@ -549,7 +566,9 @@ an interview. For provenance:
   thousand" on the page, even though more than a thousand have existed.
 
 **The proof blocks.** Each section ends with a `.proof` block: a small mono label
-reading "Recent work" above the outcome sentence, with an accent rule down the left.
+reading "Recent work" above the outcome sentence, with an accent rule down the left (a short centred
+rule above the label in centred sections, so Projects does not read as a pull quote). Every proof
+names a concrete thing; a principle is not a proof.
 The label exists because without it people could not tell what the block was and read
 it as a pull quote. Do not remove the label.
 
@@ -670,7 +689,8 @@ search for data-key=""). With a key it posts to https://api.web3forms.com/submit
 to FormSubmit. The key is meant to be public; Web3Forms only ever emails the address it was created for.
 
 ## Paper plane send-off (rebuilt)
-Triggered by clicking the email, Copy email, and a successful form send (the form forces it even if the contact
+Triggered by clicking the email and a successful form send ("Copy email" was cut: the address is a link and the
+row had three ways to email) (the form forces it even if the contact
 section is not the shape on screen). Timeline, driven by uFly (0..1 over 1.45s) and uFlyA (0..1 over 1.6s after):
 a short pull back, then a launch on an arc up and to the right that banks, rolls and recedes in depth so the plane
 shrinks into the distance. The tail leaves a moment after the nose, and about 16% of particles lag as a contrail and
