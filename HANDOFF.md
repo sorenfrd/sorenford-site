@@ -34,6 +34,7 @@ would make the copy a lie.
 ├── robots.txt
 ├── sitemap.xml
 ├── llms.txt
+├── .well-known/security.txt
 ├── Soren_Ford_Resume.pdf
 ├── og.png
 └── favicon.ico, icon-192.png, icon-512.png, apple-touch-icon.png
@@ -56,6 +57,7 @@ the one place the readable source and this handoff are still visible.
 | `robots.txt` | Allows everything except the resume PDF. Points at the sitemap. |
 | `sitemap.xml` | One URL, the apex, with a `lastmod`. Bump the date when content changes. |
 | `llms.txt` | Plain-text summary for AI crawlers. |
+| `.well-known/security.txt` | RFC 9116 contact for security reports. `Expires` is 2027-10-10; bump it yearly or Cloudflare flags it again. |
 | `Soren_Ford_Resume.pdf` | Linked from the contact block. Blocked from indexing. |
 | `og.png` | Social share image, 1200x630. Rendered from the site's own aurora shader, particle type and fonts. The meta tags point at `og.png?v=2`; bump the number when the image changes so LinkedIn and others refetch it. |
 | `favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icons. |
