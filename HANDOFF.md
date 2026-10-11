@@ -780,21 +780,28 @@ Home page changes (kept small on purpose):
   label. **Projects** is renamed **Planning**.
 - Hero button: **See the work**, linking to `/work/` (a link, no screenshots on the home page).
 - Proof blocks link to the matching case: Build to Eventide, Product to Content Insights,
-  Automation to Strata. Text links only, no screenshots.
+  Automation to Strata. Text links only, no screenshots. They read "Related case study: …" so a
+  reader doesn’t take Eventide for the conference system in the proof line above it.
 - The chosen look is kept for the visit in `sessionStorage` (`sf-look`), so the work pages open in
   the same look and the home page keeps it when you come back. Wrapped in try/catch.
 - 320px: the two contact buttons stack, so LinkedIn is no longer clipped.
 
 The work pages (`src/work.html` frame, `src/cases.py` words, written by `build.py`):
 
-- `/work/`: the index. "Work" with the screens mark in particles, then one row per project
-  (clip in a dark frame, name, two lines, Role and Stack, link), alternating sides.
+- `/work/`: the index. "Work" and one line, short enough that Eventide shows on the first screen,
+  then Eventide full width and Content Insights and Strata side by side. Each row: clip in a dark
+  frame (the frame links to the case), name, two lines, the full three-part record, a link.
 - `/work/eventide/`, `/work/content-insights/`, `/work/strata/`: the case studies. Same night
   ground and aurora at reading strength (gain .7 falling to .42 as you scroll), the project's mark
   in 2D particles (timeline, bars, strata) that lets go and fades as reading starts, a framed hero
   clip, a 68ch reading column with wide and paired figures, and the next case as the closing link.
-- Clips play only on screen, never under reduced motion, and each has a Pause button. Strata's
-  light screens get `.light` (brightness .86).
+- Clips play only on screen and each has a Pause button. Under reduced motion they wait on the
+  poster with a Play button (no native controls). Light screens get `.light` (brightness .74,
+  contrast 1.04) and stay at reading width so they don’t out-shout the night ground.
+- Body content, index rows and the next-case link fade in on scroll (desktop, motion allowed),
+  added by JS so nothing is hidden without it.
+- Design review (impeccable, design-taste, ui-ux-pro-max) on 2026-10-11 drove the above. Left on
+  purpose: the engineered look stays all-mono on case pages too.
 
 How the clips were made: Content Insights was recorded with Playwright from the repo running
 locally with the Fieldline demo data, in dark mode, with a drawn cursor. Eventide and Strata are

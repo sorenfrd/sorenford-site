@@ -109,19 +109,19 @@ if bg and tok and pal:
     rows=''
     for c in CASES:
         lt=' light' if c.get('light') else ''
-        rec=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in c['record'][:2])
+        rec=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in c['record'])
         rows+=(f'\n      <li class="work-item"><div class="frame{lt}"><video muted loop playsinline preload="none" poster="/media/work/{c["poster"]}" aria-label="{c["cliplabel"]}">'
-               f'<source src="/media/work/{c["clip"]}" type="video/mp4"></video><button class="play" type="button" aria-pressed="false" hidden>Pause</button></div>'
-               f'<div class="work-copy"><h2><a href="/work/{c["slug"]}/">{c["title"]}</a></h2><p>{c["deck"]} {c["more"]}</p><dl class="rec">{rec}</dl>'
-               f'<a class="work-go" href="/work/{c["slug"]}/" aria-hidden="true" tabindex="-1">Read the case study{ARR}</a></div></li>')
-    main=('<main id="top" tabindex="-1" data-mark="screens">\n    <section class="case-top wrap">\n      <h1>Work</h1>\n'
-          '      <p class="deck">Three things I built, start to finish.</p>\n'
-          '      <p class="deck sub">An event platform, a content dashboard and a WordPress plugin. All three are working software, and each case study says what I decided and why.</p>\n'
+               f'<source src="/media/work/{c["clip"]}" type="video/mp4"></video><a class="frame-link" href="/work/{c["slug"]}/" aria-hidden="true" tabindex="-1"></a>'
+               f'<button class="play" type="button" aria-pressed="false" hidden>Pause</button></div>'
+               f'<div class="work-copy"><div><h2><a href="/work/{c["slug"]}/">{c["title"]}</a></h2><p>{c["deck"]} {c["more"]}</p></div>'
+               f'<div><dl class="rec">{rec}</dl><a class="work-go" href="/work/{c["slug"]}/">Read the case study<span class="sr">: {c["title"]}</span>{ARR}</a></div></div></li>')
+    main=('<main id="top" tabindex="-1" data-mark="screens">\n    <section class="case-top work-top wrap">\n      <h1>Work</h1>\n'
+          '      <p class="deck">An event platform, a content dashboard and a WordPress plugin, each built start to finish. Every case study says what I decided and why.</p>\n'
           '    </section>\n    <ol class="work-list wrap">'+rows+'\n    </ol>\n'
           '    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
           '      <span><a href="/">Home</a> &middot; <a href="/#contact">Say hello</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a></span>\n    </footer>\n  </main>')
     idx=re.sub(r'<main id="top".*?</main>', lambda m: main, tpl, flags=re.S)
-    idx=idx.replace('<a class="nav-back" href="/work/" aria-label="All work">','<a class="nav-back" href="/" aria-label="Home">').replace('<span>All work</span>','<span>Home</span>',1)
+    idx=idx.replace('<a class="nav-back" href="/work/" aria-label="All work">','<a class="nav-back" href="/" aria-label="Home">').replace('<span>Work</span>','<span>Home</span>',1)
     for k,v in dict(TITLE='Work',DESC='Case studies by Soren Ford: Eventide, an event platform; Content Insights, a content dashboard; and Strata Site Audit, a WordPress plugin.',
                     SLUG='',POSTER=CASES[0]['poster']).items():
         idx=idx.replace('%%'+k+'%%', v)

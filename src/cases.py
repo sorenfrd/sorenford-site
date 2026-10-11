@@ -9,8 +9,9 @@ def fig(src, w, h, alt, cap, cls='', light=False):
     return (f'<figure{c}><div class="frame{lt}"><img src="/media/work/{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></div>'
             f'<figcaption>{cap}</figcaption></figure>')
 
-def clip(src, poster, w, h, label, cap, cls='wide'):
-    return (f'<figure class="{cls}"><div class="frame"><video muted loop playsinline preload="none" width="{w}" height="{h}" poster="/media/work/{poster}" aria-label="{label}">'
+def clip(src, poster, w, h, label, cap, cls='wide', light=False):
+    lt = ' light' if light else ''
+    return (f'<figure class="{cls}"><div class="frame{lt}"><video muted loop playsinline preload="none" width="{w}" height="{h}" poster="/media/work/{poster}" aria-label="{label}">'
             f'<source src="/media/work/{src}" type="video/mp4"></video><button class="play" type="button" aria-pressed="false" hidden>Pause</button></div>'
             f'<figcaption>{cap}</figcaption></figure>')
 
@@ -35,14 +36,14 @@ CASES = [
       '<h2>Where it started</h2>',
       '<p>Eventide started as a working prototype in a dark, neon look: stat cards with bright borders, spaced capital labels, sample data written into the page and every demo password printed on the sign-in screen. The redesign kept every feature, every screen and every piece of data, and changed how they read.</p>',
       '<div class="pair">' + fig('ev-before.webp', 1600, 1000, 'The original Eventide dashboard: neon stat cards and coloured badges.', 'Before: the original dashboard, showing the same live event.')
-        + fig('ev-after.webp', 1600, 1000, 'The redesigned Eventide dashboard, led by the room timeline.', 'After: the room timeline leads, and colour only marks tracks and states.', light=True) + '</div>',
+        + fig('ev-after.webp', 1600, 1000, 'The redesigned Eventide dashboard in dark mode, led by the room timeline.', 'After, also in dark mode: the room timeline leads, and colour only marks tracks and states.') + '</div>',
       facts(('Colour carries meaning.', 'The interface is neutral, so colour only marks tracks, session types and states such as “near capacity”.'),
             ('Calmer type.', 'One typeface in sentence case with tabular figures, instead of a display font and spaced capitals.'),
             ('No passwords on the sign-in screen.', 'An “Explore the demo” panel signs a visitor in as any of the four roles.')),
       '<h2>The room timeline</h2>',
       '<p>This is the one deliberate signature. Each room is a row across the day and every session is a block as wide as it is long, so overlaps and gaps show at a glance. It appears on the dashboard, as the timeline view of the sessions list, and as the “By room” layout of the public agenda.</p>',
       '<p>Because I’ve run days with dozens of rooms, I asked what happens at 30 or more. The timeline gained track filters, room search and natural ordering, so Room 2 comes before Room 10. Past ten rooms it switches to compact rows with a sticky time axis. It was tested against a mock 31-room day before I saw it.</p>',
-      fig('ev-large.webp', 1600, 937, 'The room timeline with 31 parallel rooms, showing the first eight with track filters and room search.', 'The 31-room stress test: the first eight rooms, with track filters and room search. Mock data.', cls='wide', light=True),
+      fig('ev-large.webp', 1600, 937, 'The room timeline with 31 parallel rooms, showing the first eight with track filters and room search.', 'The 31-room stress test: the first eight rooms, with track filters and room search. Mock data.', light=True),
       '<div class="pair phones">' + fig('ev-phone-before.webp', 780, 1688, 'The original attendee schedule on a phone.', 'Phone, before.')
         + fig('ev-phone-after.webp', 780, 1688, 'The redesigned attendee schedule on a phone.', 'Phone, after.', light=True) + '</div>',
       '<h2>Underneath</h2>',
@@ -53,7 +54,7 @@ CASES = [
       '<h2>Try it</h2>',
       '<p>The demo runs a two-day sample event, TechForward Summit 2026. Pick a role on the sign-in screen and change whatever you like; it all resets overnight. <a href="https://eventide-amber.vercel.app" target="_blank" rel="noopener">Open the live demo</a>.</p>',
       clip('eventide-demo.mp4', 'eventide-demo.webp', 960, 600, 'Eventide walkthrough: signing in as the organizer, the room timeline, the sessions timeline and the public agenda.',
-           'The walkthrough: signing in as the organizer, then the room timeline, the sessions timeline and the public agenda.'),
+           'The walkthrough: signing in as the organizer, then the room timeline, the sessions timeline and the public agenda.', light=True),
     ]),
   dict(
     slug='content-insights', more='It pulls the blog, YouTube and social numbers every night.', title='Content Insights', mark='bars',
@@ -71,7 +72,7 @@ CASES = [
       '<p>It reads the blog (WordPress, Google Analytics and Search Console), YouTube, and social (LinkedIn, Facebook and Instagram). Every number arrives on its own, so the meeting starts with decisions instead of copying figures into a spreadsheet.</p>',
       '<h2>Fair comparisons</h2>',
       '<p>Posts are ranked on views per month live, so a three-year-old post doesn’t win just for being old, and every “typical” is a stated median. Search Console queries roll up into topics sorted by missed clicks, each with a plain action: write, update, or leave it alone.</p>',
-      fig('ci-overview.webp', 1600, 1000, 'The Content Insights overview in dark mode, with the top move from each channel.', 'The overview: the top move from each channel, then the numbers behind them.', cls='wide'),
+      fig('ci-search.webp', 1600, 801, 'Search demand on the Blog tab: four topics with their impressions, clicks, position and a Write or Update action.', 'Search demand: each topic with its search numbers and one action, write or update.', cls='wide'),
       '<h2>A list that learns</h2>',
       '<p>The blog keeps a running list of three things to write next. The team marks one done, or dismisses it with a reason, and a new idea takes its place. When a new post matches an open idea, the next sync closes it. Claude writes the ideas when there’s an API key; without one, rules do it.</p>',
       fig('ci-blog.webp', 1600, 1000, 'The Write next list on the Blog tab, with the evidence behind each idea.', 'Write next, with the evidence for each idea.', cls='wide'),
@@ -100,7 +101,7 @@ CASES = [
       '<h2>Built for cheap hosting</h2>',
       '<p>It has to run on cheap shared hosting, so scans run in the background in short steps and the link checker pauses between requests. A busy or slow server is reported as “could not check”, never as a broken link.</p>',
       '<p>The suite has 522 unit tests and 2,098 integration tests, plus browser tests for both the free and Pro versions.</p>',
-      fig('st-wp.webp', 1440, 900, 'Strata inside the WordPress admin, with scores for content, code, CSS, links and conflicts.', 'Strata in the WordPress admin: a score for each layer, and the fixes first.', cls='wide', light=True),
+      fig('st-wp.webp', 1440, 900, 'Strata inside the WordPress admin, with scores for content, code, CSS, links and conflicts.', 'Strata in the WordPress admin: a score for each layer, and the fixes first.', light=True),
       '<h2>The product site</h2>',
       '<p>I also built its product site: static pages with no build step, and a check script that fails on an em dash, a colour outside the tokens, a broken link or a missing alt text.</p>',
       '<p class="note">Strata hasn’t launched yet. These screens come from its test site.</p>',
