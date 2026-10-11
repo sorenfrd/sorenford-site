@@ -772,8 +772,13 @@ captures threw the page off. So the home page stays as it was, and the work live
 
 Home page changes (kept small on purpose):
 
-- Nav: **Work** first, linking to `/work/`; **Projects** renamed **Planning** (desktop and phone
-  menu). Below 1080px the desktop nav drops "Working together" so the links stay on one line.
+- Nav, restructured because Work read as just another anchor: two controls only.
+  **Work** (with an arrow, full-strength type) is a link to the `/work/` page; **What I do** is a
+  click-to-open disclosure (`#more-btn`, `#more`) listing the seven sections with a line each. It
+  closes on Escape, an outside click, focus leaving it, or a pick. The section you are in is marked
+  in the list. The phone menu leads with a large Work link, then the sections under a "What I do"
+  label. **Projects** is renamed **Planning**.
+- Hero button: **See the work**, linking to `/work/` (a link, no screenshots on the home page).
 - Proof blocks link to the matching case: Build to Eventide, Product to Content Insights,
   Automation to Strata. Text links only, no screenshots.
 - The chosen look is kept for the visit in `sessionStorage` (`sf-look`), so the work pages open in
