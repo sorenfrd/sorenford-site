@@ -32,7 +32,7 @@ CASES = [
     body=[
       '<p class="lead">I’ve run events with more than 30 parallel breakouts, and most event tools still show the day as a list. Eventide shows it as a timeline.</p>',
       '<p>It manages sessions, speakers, attendees, tickets and announcements, then publishes an agenda that any event site can embed. Organizers, editors, speakers and attendees each get their own view, and each client account runs its own events and team.</p>',
-      '<h2>A prototype that worked, and looked it</h2>',
+      '<h2>Where it started</h2>',
       '<p>Eventide started as a working prototype in a dark, neon look: stat cards with bright borders, spaced capital labels, sample data written into the page and every demo password printed on the sign-in screen. The redesign kept every feature, every screen and every piece of data, and changed how they read.</p>',
       '<div class="pair">' + fig('ev-before.webp', 1600, 1000, 'The original Eventide dashboard: neon stat cards and coloured badges.', 'Before: the original dashboard, showing the same live event.')
         + fig('ev-after.webp', 1600, 1000, 'The redesigned Eventide dashboard, led by the room timeline.', 'After: the room timeline leads, and colour only marks tracks and states.', light=True) + '</div>',
