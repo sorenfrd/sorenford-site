@@ -27,7 +27,7 @@ A static single page plus a 404 and, from this change, three case study pages un
 - Hard rules live in `HANDOFF.md` (no em dashes, typeset apostrophes, never invent numbers, no scrims or holes in the particles, two pinned headlines, minifier limits on source syntax, verification matrix).
 - EOS work never appears: not EOS Content Insights, not the Wally redesign, not Organizational Checkup. Content Insights is shown only as the unbranded product with its fictional demo client, Fieldline.
 - The project repositories are private, so case studies link to live demos only, never to GitHub repositories.
-- Decided 2026-10-11: Strata Site Audit is public before launch (its page says it is in final testing). Undecided: how Content Insights' origin is framed (default: "a product I built").
+- Decided 2026-10-11: Strata Site Audit is public, with no pre-launch or testing wording anywhere on the site (Soren, twice). Undecided: how Content Insights' origin is framed (default: "a product I built").
 
 ## Brand Commitments
 

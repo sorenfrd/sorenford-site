@@ -802,7 +802,7 @@ The work pages (`src/work.html` frame, `src/cases.py` words, written by `build.p
 - Strata's case study goes into the engineering (parsing PHP without running it, batching on
   shared hosting, the score, undo, testing). Every fact comes from the Strata repo's code and
   docs/HANDOFF.md; keep its pricing, host names and repo name out. Soren approved publishing it
-  before launch (2026-10-11) and asked for the "hasn't launched" note to go.
+  before launch (2026-10-11); no launch, status or test-site wording appears anywhere on the site.
 - Clips play only on screen and each has a Pause button. Under reduced motion they wait on the
   poster with a Play button (no native controls). Light screens get `.light` (brightness .74,
   contrast 1.04) and stay at reading width so they don’t out-shout the night ground.
