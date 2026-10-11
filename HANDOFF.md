@@ -816,9 +816,14 @@ The work pages (`src/work.html` frame, `src/cases.py` words, written by `build.p
   record labels and notes use `--soft`; the phone menu scrolls when it is taller than the screen
   (320x568). Left: the Next case study label stays off (impeccable flagged it as an eyebrow).
 
-How the clips were made: Content Insights was recorded with Playwright from the repo running
-locally with the Fieldline demo data, in dark mode, with a drawn cursor. Strata is a slow pan
-over its own screenshots. Eventide (2026-10-11) is recorded from the live demo as the Organizer:
+How the clips were made: every clip is recorded from the real app in use, never panned stills.
+Content Insights and Strata (2026-10-11) were captured one screenshot per frame with Playwright
+at 1280x800, device scale 2: Content Insights from the repo running locally with the Fieldline
+demo data (marking an idea done, the blog views chart, social platform filters), Strata from the
+plugin running in WordPress (Links score to a broken link, Disable snippet on a duplicate
+function, then undone off camera, media duplicates and a file panel). Both go through the same
+compositor as Eventide below. eventide-demo.mp4 (960x600) adds a sign-in shot as the Organizer
+in front of the three Eventide shots. Eventide (2026-10-11) is recorded from the live demo as the Organizer:
 Playwright at 2560x1600 (the page at CSS zoom 2, so the camera can push in without blur), frames
 from the CDP screencast, then composited in Python with a drawn cursor (motion blur, click ring),
 eased push-ins on the live footage, short dissolves on UI state changes and crossfades between
