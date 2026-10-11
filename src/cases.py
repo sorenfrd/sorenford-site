@@ -53,8 +53,8 @@ CASES = [
             ('Checked on every push.', 'Lint and a production build run on every change.')),
       '<h2>Try it</h2>',
       '<p>The demo runs a two-day sample event, TechForward Summit 2026. Pick a role on the sign-in screen and change whatever you like; it all resets overnight. <a href="https://eventide-amber.vercel.app" target="_blank" rel="noopener">Open the live demo</a>.</p>',
-      clip('eventide-demo.mp4', 'eventide-demo.webp', 960, 600, 'Eventide walkthrough: signing in as the organizer, the room timeline, the sessions timeline and the public agenda.',
-           'The walkthrough: signing in as the organizer, then the room timeline, the sessions timeline and the public agenda.', light=True),
+      clip('eventide-demo.mp4', 'eventide-demo.webp', 960, 600, 'Eventide walkthrough: signing in as the organizer, the dashboard room timeline switching days, the sessions timeline filtered by track, then the public agenda laid out by room and filtered by topic.',
+           'The walkthrough: signing in as the organizer, then the room timeline, the sessions timeline and the public agenda. Recorded from the live demo.', light=True),
     ]),
   dict(
     slug='content-insights', more='It pulls the blog, YouTube and social numbers every night.', title='Content Insights', mark='bars',
@@ -65,8 +65,8 @@ CASES = [
             ('Shown with', 'Fieldline, a made-up company, so no real numbers appear')],
     cta=None,
     clip='ci-work.mp4', poster='ci-work.webp',
-    cliplabel='Content Insights with its demo company, Fieldline: the overview, then a blog idea marked done and replaced.',
-    clipcap='The overview, then a blog idea marked done and replaced by the next one. Recorded from the app running with its demo company, Fieldline.',
+    cliplabel='Content Insights with its demo company, Fieldline: a blog idea marked done and replaced, the blog views chart read month by month, then the social overview filtered to Instagram and LinkedIn.',
+    clipcap='A blog idea marked done and replaced by the next one, the monthly blog views chart, then social filtered by platform. Recorded from the app running with its demo company, Fieldline.',
     body=[
       '<p class="lead">Plenty of marketing teams still build their weekly content report by hand. Content Insights pulls the numbers every night and answers two questions for each channel: what’s working, and what should we make next?</p>',
       '<p>It reads the blog (WordPress, Google Analytics and Search Console), YouTube, and social (LinkedIn, Facebook and Instagram). Every number arrives on its own, so the meeting starts with decisions instead of copying figures into a spreadsheet.</p>',
@@ -89,8 +89,8 @@ CASES = [
             ('Runs on', 'WordPress 6.5 and up, on PHP 7.4 and up')],
     cta=None,
     clip='strata-work.mp4', light=True, poster='strata-work.webp',
-    cliplabel='Strata Site Audit: the overview with its health score, the issues list, then the conflicts list.',
-    clipcap='The overview with its health score, the issues list, then conflicts. Captured from a sample site.',
+    cliplabel="Strata Site Audit: the Links score opened to its issues and a broken link opened in a panel, a function defined twice fixed with Disable snippet, then the media library's duplicates and one file's details.",
+    clipcap='A broken link opened from the Links score, a duplicate function fixed in one click, then the media library. Recorded from the plugin running in WordPress.',
     body=[
       '<p class="lead">Inherited WordPress sites are archaeology: Elementor templates nobody uses, two snippets fighting over one filter, a tracking tag loaded twice, redirects that chain into a 404.</p>',
       '<p>Strata reads every layer (builder content, theme files, custom CSS, snippet plugins, four redirect plugins and the whole media library) and ranks what to fix first. You get one health score, a plain sentence about it, and the five things to do next.</p>',
