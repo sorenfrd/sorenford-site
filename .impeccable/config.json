@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-10-11T19:26:37.668Z",
+        "reason": "Existing site identity: Instrument Serif is the Editorial look's display face on the live home page (PRODUCT.md Brand Commitments: the three looks are the identity)"
+      }
+    ]
+  }
+}
