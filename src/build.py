@@ -90,6 +90,12 @@ tok=re.search(r'(@property --night\{.*?)\nhtml\{transition', s, re.S)
 pal=re.search(r'var PALETTE = (\{.*?\n  \});', s, re.S)
 if bg and tok and pal:
     tpl=(HERE/'work.html').read_text().replace('/*TOKENS*/', tok.group(1)).replace('/*BG_FS*/', bg.group(1)).replace('/*PALETTE*/', pal.group(1))
+    # the look switch at the foot of every work page (the nav one lives in work.html)
+    LOOKS=('    <div class="looks foot-looks wrap" role="group" aria-labelledby="looks-label"><span class="looks-label" id="looks-label">Restyle this whole site</span>'
+           '<div class="look-track"><button class="look" type="button" data-dir="expressive" aria-pressed="true">Expressive</button>'
+           '<button class="look" type="button" data-dir="editorial" aria-pressed="false">Editorial</button>'
+           '<button class="look" type="button" data-dir="engineered" aria-pressed="false">Engineered</button></div></div>')
+    tpl=tpl.replace('%%LOOKS%%', LOOKS)
     for i,c in enumerate(CASES):
         nx=CASES[(i+1)%len(CASES)]
         rec=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in c['record'])
@@ -118,9 +124,10 @@ if bg and tok and pal:
     main=('<main id="top" tabindex="-1" data-mark="screens">\n    <section class="case-top work-top wrap">\n      <h1>Work</h1>\n'
           '      <p class="deck">An event platform, a content dashboard and a WordPress plugin, each built start to finish. Every case study says what I decided and why.</p>\n'
           '    </section>\n    <ol class="work-list wrap">'+rows+'\n    </ol>\n'
-          '    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
+          '%%LOOKS%%\n    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
           '      <span><a href="/">Home</a> &middot; <a href="/#contact">Say hello</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a></span>\n    </footer>\n  </main>')
     idx=re.sub(r'<main id="top".*?</main>', lambda m: main, tpl, flags=re.S)
+    idx=idx.replace('%%LOOKS%%', LOOKS)
     idx=idx.replace('<a class="nav-back" href="/work/">','<a class="nav-back" href="/">').replace('<span>Work</span>','<span>Home</span>',1)
     for k,v in dict(TITLE='Work',DESC='Case studies by Soren Ford: Eventide, an event platform; Content Insights, a content dashboard; and Strata Site Audit, a WordPress plugin.',
                     SLUG='',POSTER=CASES[0]['poster']).items():

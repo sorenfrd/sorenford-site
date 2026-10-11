@@ -795,6 +795,10 @@ The work pages (`src/work.html` frame, `src/cases.py` words, written by `build.p
   ground and aurora at reading strength (gain .7 falling to .42 as you scroll), the project's mark
   in 2D particles (timeline, bars, strata) that lets go and fades as reading starts, a framed hero
   clip, a 68ch reading column with wide and paired figures, and the next case as the closing link.
+- The look switch is on every work page too: a compact track in the nav from 1080px, and a
+  "Restyle this whole site" track above the footer on every width. It swaps the tokens, the
+  aurora palette and the particle colours in place (the particles scatter and re-form), and
+  writes `sf-look` like the home page does.
 - Clips play only on screen and each has a Pause button. Under reduced motion they wait on the
   poster with a Play button (no native controls). Light screens get `.light` (brightness .74,
   contrast 1.04) and stay at reading width so they don’t out-shout the night ground.
