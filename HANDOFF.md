@@ -60,10 +60,10 @@ the one place the readable source and this handoff are still visible.
 | `.vercelignore` | Files kept in the repo but never deployed: `src`, `HANDOFF.md`, itself. |
 | `vercel.json` | Response headers. Noindex on the resume PDF and on the `.vercel.app` host. |
 | `robots.txt` | Allows everything except the resume PDF. Points at the sitemap. |
-| `sitemap.xml` | The apex and the three case studies, each with a `lastmod`. Bump the dates when content changes. |
+| `sitemap.xml` | The apex, `/work/` and the three case studies, each with a `lastmod`. Bump the dates when content changes. |
 | `src/work.html`, `src/cases.py` | The case study frame and its content. `build.py` copies the colour worlds, palettes and aurora shader in from the home source, so the pages never drift from it. |
-| `work/*/index.html` | Generated case studies at `/work/eventide/`, `/work/content-insights/`, `/work/strata/`. Never edit. |
-| `media/work/` | The three Work clips (`*-work.mp4` + poster `.webp`), the Eventide walkthrough and the case study stills. |
+| `work/index.html`, `work/*/index.html` | Generated: the Work index at `/work/` and the case studies at `/work/eventide/`, `/work/content-insights/`, `/work/strata/`. Never edit. |
+| `media/work/` | The three project clips (`*-work.mp4` + poster `.webp`), the Eventide walkthrough and the case study stills. |
 | `llms.txt` | Plain-text summary for AI crawlers. |
 | `.well-known/security.txt` | RFC 9116 contact for security reports. `Expires` is 2027-10-10; bump it yearly or Cloudflare flags it again. |
 | `Soren_Ford_Resume.pdf` | Linked from the contact block. Blocked from indexing. |
@@ -765,29 +765,31 @@ With the same hand error: cubes 99 to 100%, pyramids 93 to 100%, cans 98%, cones
 Every non-solid drawing in the test set (hearts, stars, letters, house, envelope, face, flower, etc.)
 still extrudes flat.
 
-## Work section and case studies (2026-10-11)
+## Work page and case studies (2026-10-11)
 
-What changed:
+Soren tried a Work section on the home page with the project clips in it and turned it down: the
+captures threw the page off. So the home page stays as it was, and the work lives on its own pages.
 
-- Nav: **Work** first; **Projects** renamed **Planning** (desktop and phone menu). Below 1080px the
-  desktop nav drops "Working together" so the links stay on one line.
-- Hero button is now **See the work** and goes to `#work`.
-- New `#work` section straight after the hero: centred heading, then three rows (clip in a dark
-  frame, name, one line, Role and Stack, link). Rows alternate sides. Shape 9 is three screens
-  stepping forward. `data-calm` on the section dims the sky (`calm` in the frame loop, gain x0.58)
-  while it is on screen, so the product screens never fight the lights.
-- Clips play only on screen, never under reduced motion, and each has a Pause button. Strata's
-  light screens get `.light` (brightness .86).
+Home page changes (kept small on purpose):
+
+- Nav: **Work** first, linking to `/work/`; **Projects** renamed **Planning** (desktop and phone
+  menu). Below 1080px the desktop nav drops "Working together" so the links stay on one line.
 - Proof blocks link to the matching case: Build to Eventide, Product to Content Insights,
-  Automation to Strata.
-- The chosen look is kept for the visit in `sessionStorage` (`sf-look`), so case pages open in the
-  same look and the home page keeps it when you come back. Wrapped in try/catch.
+  Automation to Strata. Text links only, no screenshots.
+- The chosen look is kept for the visit in `sessionStorage` (`sf-look`), so the work pages open in
+  the same look and the home page keeps it when you come back. Wrapped in try/catch.
 - 320px: the two contact buttons stack, so LinkedIn is no longer clipped.
 
-Case study pages (`src/work.html` + `src/cases.py`): the same night ground and aurora at reading
-strength (gain .7 falling to .42 as you scroll), the project's mark formed in 2D particles
-(timeline, bars, strata) that lets go and fades as reading starts, a framed hero clip, a 68ch
-reading column with wide and paired figures, and the next case as the closing link.
+The work pages (`src/work.html` frame, `src/cases.py` words, written by `build.py`):
+
+- `/work/`: the index. "Work" with the screens mark in particles, then one row per project
+  (clip in a dark frame, name, two lines, Role and Stack, link), alternating sides.
+- `/work/eventide/`, `/work/content-insights/`, `/work/strata/`: the case studies. Same night
+  ground and aurora at reading strength (gain .7 falling to .42 as you scroll), the project's mark
+  in 2D particles (timeline, bars, strata) that lets go and fades as reading starts, a framed hero
+  clip, a 68ch reading column with wide and paired figures, and the next case as the closing link.
+- Clips play only on screen, never under reduced motion, and each has a Pause button. Strata's
+  light screens get `.light` (brightness .86).
 
 How the clips were made: Content Insights was recorded with Playwright from the repo running
 locally with the Fieldline demo data, in dark mode, with a drawn cursor. Eventide and Strata are

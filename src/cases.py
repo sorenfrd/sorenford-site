@@ -19,7 +19,7 @@ def facts(*items):
 
 CASES = [
   dict(
-    slug='eventide', title='Eventide', mark='timeline',
+    slug='eventide', more='Every room is a row across the day, so clashes and gaps show at a glance.', title='Eventide', mark='timeline',
     deck='An event platform where the schedule is the dashboard.',
     desc='Eventide, an event platform by Soren Ford: sessions, speakers, attendees and tickets, with a room timeline that shows the whole day at a glance.',
     record=[('Role', 'Product direction and design, built with a coding agent'),
@@ -56,7 +56,7 @@ CASES = [
            'The walkthrough: signing in as the organizer, then the room timeline, the sessions timeline and the public agenda.'),
     ]),
   dict(
-    slug='content-insights', title='Content Insights', mark='bars',
+    slug='content-insights', more='It pulls the blog, YouTube and social numbers every night.', title='Content Insights', mark='bars',
     deck='A content dashboard that tells a marketing team what to make next.',
     desc='Content Insights, a dashboard by Soren Ford that pulls blog, YouTube and social numbers every night and turns them into a short list of what to make next.',
     record=[('Role', 'Design and build, end to end'),
@@ -80,7 +80,7 @@ CASES = [
       '<p class="note">Every number on this page belongs to Fieldline, the fictional company the app ships with for demos.</p>',
     ]),
   dict(
-    slug='strata', title='Strata Site Audit', mark='strata',
+    slug='strata', more='One health score, and the next five things to fix.', title='Strata Site Audit', mark='strata',
     deck='A WordPress plugin for people who look after sites they didn’t build.',
     desc='Strata Site Audit, a WordPress plugin by Soren Ford that reads every layer of an inherited site and ranks what to fix first.',
     record=[('Role', 'Product, design and the product website, built with a coding agent'),
