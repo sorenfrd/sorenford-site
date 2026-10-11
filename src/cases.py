@@ -86,11 +86,11 @@ CASES = [
     desc='Strata Site Audit, a WordPress plugin by Soren Ford that reads every layer of an inherited site and ranks what to fix first.',
     record=[('Role', 'Product, design and the product website, built with a coding agent'),
             ('Stack', 'PHP 7.4+, WordPress, Action Scheduler, PHP-Parser, WP-CLI and Freemius; static HTML for the site'),
-            ('Status', 'In final testing before launch')],
+            ('Runs on', 'WordPress 6.5 and up, on PHP 7.4 and up')],
     cta=None,
     clip='strata-work.mp4', light=True, poster='strata-work.webp',
     cliplabel='Strata Site Audit: the overview with its health score, the issues list, then the conflicts list.',
-    clipcap='The overview with its health score, the issues list, then conflicts. Captured from the plugin’s test site.',
+    clipcap='The overview with its health score, the issues list, then conflicts. Captured from a sample site.',
     body=[
       '<p class="lead">Inherited WordPress sites are archaeology: Elementor templates nobody uses, two snippets fighting over one filter, a tracking tag loaded twice, redirects that chain into a 404.</p>',
       '<p>Strata reads every layer (builder content, theme files, custom CSS, snippet plugins, four redirect plugins and the whole media library) and ranks what to fix first. You get one health score, a plain sentence about it, and the five things to do next.</p>',
