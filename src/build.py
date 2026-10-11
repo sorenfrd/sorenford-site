@@ -60,7 +60,7 @@ html=f'''<!doctype html>
 {{"@context":"https://schema.org","@graph":[
 {{"@type":"Person","@id":"https://sorenford.com/#person","name":"Soren Ford","url":"https://sorenford.com/","image":"https://sorenford.com/og.png","email":"mailto:sorenfrd@gmail.com","jobTitle":"Web Operations Lead","description":"Web operations lead who designs and builds websites, web apps and WordPress plugins and runs the projects, processes and platforms around them.","address":{{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"}},"knowsAbout":["Web operations","Project management","Web design","Front-end development","Web application development","WordPress","WordPress plugin development","React","Product management","Process design","Vendor management","Event operations","AI-assisted development"],"sameAs":["https://www.linkedin.com/in/soren-w-ford/","https://github.com/sorenfrd"]}},
 {{"@type":"WebSite","@id":"https://sorenford.com/#website","url":"https://sorenford.com/","name":"Soren Ford","inLanguage":"en-US","publisher":{{"@id":"https://sorenford.com/#person"}}}},
-{{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{{"@id":"https://sorenford.com/#website"}},"mainEntity":{{"@id":"https://sorenford.com/#person"}},"dateModified":"2026-10-06T10:00:00-06:00"}}
+{{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{{"@id":"https://sorenford.com/#website"}},"mainEntity":{{"@id":"https://sorenford.com/#person"}},"dateModified":"2026-10-11T10:00:00-06:00"}}
 ]}}
 </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -83,4 +83,25 @@ if bg:
     page=(HERE/'404.html').read_text().replace('/*BG_FS*/', bg.group(1))
     (OUT.parent/'404.html').write_text(minify(page))
     print('wrote', OUT.parent/'404.html')
+
+# the case study pages: work.html is the frame, cases.py the words. Same tokens, palettes and shader as the home page.
+from cases import CASES
+tok=re.search(r'(@property --night\{.*?)\nhtml\{transition', s, re.S)
+pal=re.search(r'var PALETTE = (\{.*?\n  \});', s, re.S)
+if bg and tok and pal:
+    tpl=(HERE/'work.html').read_text().replace('/*TOKENS*/', tok.group(1)).replace('/*BG_FS*/', bg.group(1)).replace('/*PALETTE*/', pal.group(1))
+    for i,c in enumerate(CASES):
+        nx=CASES[(i+1)%len(CASES)]
+        rec=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in c['record'])
+        cta=(f'\n      <div class="case-cta"><a class="btn btn-glow" href="{c["cta"][1]}" target="_blank" rel="noopener">{c["cta"][0]}'
+             '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div>') if c['cta'] else ''
+        page=tpl
+        for k,v in dict(TITLE=c['title'],DESC=c['desc'],SLUG=c['slug'],POSTER=c['poster'],MARK=c['mark'],DECK=c['deck'],RECORD=rec,CTA=cta,
+                        CLIP=c['clip'],HEROLIGHT=' light' if c.get('light') else '',CLIPLABEL=c['cliplabel'],CLIPCAPTION=c['clipcap'],BODY='\n'.join('      '+b for b in c['body']),
+                        NEXTSLUG=nx['slug'],NEXTTITLE=nx['title'],NEXTDECK=nx['deck']).items():
+            page=page.replace('%%'+k+'%%', v)
+        assert '%%' not in page, c['slug']
+        d=OUT.parent/'work'/c['slug']; d.mkdir(parents=True, exist_ok=True)
+        (d/'index.html').write_text(minify(page))
+        print('wrote', d/'index.html')
 print('wrote', OUT)
