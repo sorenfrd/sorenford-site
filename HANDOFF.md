@@ -817,8 +817,15 @@ The work pages (`src/work.html` frame, `src/cases.py` words, written by `build.p
   (320x568). Left: the Next case study label stays off (impeccable flagged it as an eyebrow).
 
 How the clips were made: Content Insights was recorded with Playwright from the repo running
-locally with the Fieldline demo data, in dark mode, with a drawn cursor. Eventide and Strata are
-slow pans over their own screenshots (they need live backends this environment can't reach).
+locally with the Fieldline demo data, in dark mode, with a drawn cursor. Strata is a slow pan
+over its own screenshots. Eventide (2026-10-11) is recorded from the live demo as the Organizer:
+Playwright at 2560x1600 (the page at CSS zoom 2, so the camera can push in without blur), frames
+from the CDP screencast, then composited in Python with a drawn cursor (motion blur, click ring),
+eased push-ins on the live footage, short dissolves on UI state changes and crossfades between
+shots, the last one wrapping into the first for a clean loop. Three shots: dashboard day switch,
+sessions timeline track filters, Agenda Builder preview switched to By room and filtered. Nothing
+was saved in the demo (Agenda Builder changes stay unsaved). Encoded h264 CRF 27, 30fps, faststart;
+the poster is a frame from the sessions shot.
 
 Still unverified: real devices (only Chromium with SwiftShader was used), Safari's handling of
 the autoplaying clips, and how the pages look on the live domain with Vercel analytics loaded.
