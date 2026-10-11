@@ -60,7 +60,7 @@ html=f'''<!doctype html>
 {{"@context":"https://schema.org","@graph":[
 {{"@type":"Person","@id":"https://sorenford.com/#person","name":"Soren Ford","url":"https://sorenford.com/","image":"https://sorenford.com/og.png","email":"mailto:sorenfrd@gmail.com","jobTitle":"Web Operations Lead","description":"Web operations lead who designs and builds websites, web apps and WordPress plugins and runs the projects, processes and platforms around them.","address":{{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"}},"knowsAbout":["Web operations","Project management","Web design","Front-end development","Web application development","WordPress","WordPress plugin development","React","Product management","Process design","Vendor management","Event operations","AI-assisted development"],"sameAs":["https://www.linkedin.com/in/soren-w-ford/","https://github.com/sorenfrd"]}},
 {{"@type":"WebSite","@id":"https://sorenford.com/#website","url":"https://sorenford.com/","name":"Soren Ford","inLanguage":"en-US","publisher":{{"@id":"https://sorenford.com/#person"}}}},
-{{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{{"@id":"https://sorenford.com/#website"}},"mainEntity":{{"@id":"https://sorenford.com/#person"}},"dateModified":"2026-10-06T10:00:00-06:00"}}
+{{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{{"@id":"https://sorenford.com/#website"}},"mainEntity":{{"@id":"https://sorenford.com/#person"}},"dateModified":"2026-10-11T10:00:00-06:00"}}
 ]}}
 </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -83,4 +83,58 @@ if bg:
     page=(HERE/'404.html').read_text().replace('/*BG_FS*/', bg.group(1))
     (OUT.parent/'404.html').write_text(minify(page))
     print('wrote', OUT.parent/'404.html')
+
+# the case study pages: work.html is the frame, cases.py the words. Same tokens, palettes and shader as the home page.
+from cases import CASES
+tok=re.search(r'(@property --night\{.*?)\nhtml\{transition', s, re.S)
+pal=re.search(r'var PALETTE = (\{.*?\n  \});', s, re.S)
+if bg and tok and pal:
+    tpl=(HERE/'work.html').read_text().replace('/*TOKENS*/', tok.group(1)).replace('/*BG_FS*/', bg.group(1)).replace('/*PALETTE*/', pal.group(1))
+    # the look switch at the foot of every work page (the nav one lives in work.html)
+    LOOKS=('    <div class="looks foot-looks wrap" role="group" aria-labelledby="looks-label"><span class="looks-label" id="looks-label">Restyle this whole site</span>'
+           '<div class="look-track"><button class="look" type="button" data-dir="expressive" aria-pressed="true">Expressive</button>'
+           '<button class="look" type="button" data-dir="editorial" aria-pressed="false">Editorial</button>'
+           '<button class="look" type="button" data-dir="engineered" aria-pressed="false">Engineered</button></div></div>')
+    tpl=tpl.replace('%%LOOKS%%', LOOKS)
+    for i,c in enumerate(CASES):
+        nx=CASES[(i+1)%len(CASES)]
+        rec=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in c['record'])
+        cta=(f'\n      <div class="case-cta"><a class="btn btn-glow" href="{c["cta"][1]}" target="_blank" rel="noopener">{c["cta"][0]}'
+             '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div>') if c['cta'] else ''
+        page=tpl
+        for k,v in dict(TITLE=c['title'],DESC=c['desc'],SLUG=c['slug'],POSTER=c['poster'],MARK=c['mark'],DECK=c['deck'],RECORD=rec,CTA=cta,
+                        CLIP=c['clip'],HEROLIGHT=' light' if c.get('light') else '',CLIPLABEL=c['cliplabel'],CLIPCAPTION=c['clipcap'],BODY='\n'.join('      '+b for b in c['body']),
+                        NEXTSLUG=nx['slug'],NEXTTITLE=nx['title'],NEXTDECK=nx['deck']).items():
+            page=page.replace('%%'+k+'%%', v)
+        assert '%%' not in page, c['slug']
+        d=OUT.parent/'work'/c['slug']; d.mkdir(parents=True, exist_ok=True)
+        (d/'index.html').write_text(minify(page))
+        print('wrote', d/'index.html')
+    # the work index: the same frame, with one row per case in place of a case body
+    ARR='<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg>'
+    rows=''
+    for c in CASES:
+        lt=' light' if c.get('light') else ''
+        rec=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in c['record'])
+        rows+=(f'\n      <li class="work-item"><div class="frame{lt}"><video muted loop playsinline preload="none" poster="/media/work/{c["poster"]}" aria-label="{c["cliplabel"]}">'
+               f'<source src="/media/work/{c["clip"]}" type="video/mp4"></video><a class="frame-link" href="/work/{c["slug"]}/" aria-hidden="true" tabindex="-1"></a>'
+               f'<button class="play" type="button" hidden>Pause</button></div>'
+               f'<div class="work-copy"><div><h2><a href="/work/{c["slug"]}/">{c["title"]}</a></h2><p>{c["deck"]} {c["more"]}</p></div>'
+               f'<div><dl class="rec">{rec}</dl><a class="work-go" href="/work/{c["slug"]}/">Read the case study<span class="sr">: {c["title"]}</span>{ARR}</a></div></div></li>')
+    main=('<main id="top" tabindex="-1" data-mark="screens">\n    <section class="case-top work-top wrap">\n      <h1>Work</h1>\n'
+          '      <p class="deck">An event platform, a content dashboard and a WordPress plugin, each built start to finish. Every case study says what I decided and why.</p>\n'
+          '    </section>\n    <ol class="work-list wrap">'+rows+'\n    </ol>\n'
+          '%%LOOKS%%\n    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
+          '      <span><a href="/">Home</a> &middot; <a href="/#contact">Say hello</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a></span>\n    </footer>\n  </main>')
+    idx=re.sub(r'<main id="top".*?</main>', lambda m: main, tpl, flags=re.S)
+    idx=idx.replace('%%LOOKS%%', LOOKS)
+    idx=idx.replace('<a class="nav-back" href="/work/">','<a class="nav-back" href="/">').replace('<span>Work</span>','<span>Home</span>',1)
+    for k,v in dict(TITLE='Work',DESC='Case studies by Soren Ford: Eventide, an event platform; Content Insights, a content dashboard; and Strata Site Audit, a WordPress plugin.',
+                    SLUG='',POSTER=CASES[0]['poster']).items():
+        idx=idx.replace('%%'+k+'%%', v)
+    idx=idx.replace('<meta property="og:title" content="Work, a case study by Soren Ford">','<meta property="og:title" content="Work by Soren Ford">')
+    idx=idx.replace('https://sorenford.com/work//','https://sorenford.com/work/')
+    assert '%%' not in idx
+    (OUT.parent/'work'/'index.html').write_text(minify(idx))
+    print('wrote', OUT.parent/'work'/'index.html')
 print('wrote', OUT)
