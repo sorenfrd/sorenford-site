@@ -28,8 +28,8 @@ CASES = [
             ('Status', 'Live demo with four roles, reset every night')],
     cta=('Try the live demo', 'https://eventide-amber.vercel.app'),
     clip='eventide-work.mp4', poster='eventide-work.webp',
-    cliplabel='Eventide dashboard in dark mode: the room timeline, then top sessions and tickets.',
-    clipcap='The dashboard in dark mode: the room timeline for day one of the sample event, then top sessions and tickets.',
+    cliplabel='Eventide in dark mode: the dashboard room timeline switching days, the sessions timeline filtered by track, then the public agenda laid out by room.',
+    clipcap='The room timeline switching days, the sessions timeline filtered by track, then the public agenda switched to its By room layout. Recorded from the live demo.',
     body=[
       '<p class="lead">I’ve run events with more than 30 parallel breakouts, and most event tools still show the day as a list. Eventide shows it as a timeline.</p>',
       '<p>It manages sessions, speakers, attendees, tickets and announcements, then publishes an agenda that any event site can embed. Organizers, editors, speakers and attendees each get their own view, and each client account runs its own events and team.</p>',
