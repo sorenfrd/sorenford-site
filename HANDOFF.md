@@ -802,6 +802,11 @@ The work pages (`src/work.html` frame, `src/cases.py` words, written by `build.p
   added by JS so nothing is hidden without it.
 - Design review (impeccable, design-taste, ui-ux-pro-max) on 2026-10-11 drove the above. Left on
   purpose: the engineered look stays all-mono on case pages too.
+- Accessibility pass (ui-ux-pro-max): picking a section in What I do or the phone menu moves focus
+  to that section; the Pause button is always visible (opacity .8) and uses `data-held` with a
+  changing label instead of `aria-pressed`; 44px targets for the back link, Play and Read links;
+  record labels and notes use `--soft`; the phone menu scrolls when it is taller than the screen
+  (320x568). Left: the Next case study label stays off (impeccable flagged it as an eyebrow).
 
 How the clips were made: Content Insights was recorded with Playwright from the repo running
 locally with the Fieldline demo data, in dark mode, with a drawn cursor. Eventide and Strata are

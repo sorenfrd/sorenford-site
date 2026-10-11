@@ -12,7 +12,7 @@ def fig(src, w, h, alt, cap, cls='', light=False):
 def clip(src, poster, w, h, label, cap, cls='wide', light=False):
     lt = ' light' if light else ''
     return (f'<figure class="{cls}"><div class="frame{lt}"><video muted loop playsinline preload="none" width="{w}" height="{h}" poster="/media/work/{poster}" aria-label="{label}">'
-            f'<source src="/media/work/{src}" type="video/mp4"></video><button class="play" type="button" aria-pressed="false" hidden>Pause</button></div>'
+            f'<source src="/media/work/{src}" type="video/mp4"></video><button class="play" type="button" hidden>Pause</button></div>'
             f'<figcaption>{cap}</figcaption></figure>')
 
 def facts(*items):

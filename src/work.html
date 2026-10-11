@@ -67,7 +67,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;poi
 .nav-in{display:flex;align-items:center;gap:clamp(16px,3vw,40px);height:68px}
 .brand{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none;margin-right:auto;white-space:nowrap;transition:color .2s}
 .brand:hover{color:var(--glow)}
-.nav-back{display:inline-flex;align-items:center;gap:.45em;font-size:.95rem;color:var(--soft);text-decoration:none;padding:8px 0;transition:color .2s}
+.nav-back{display:inline-flex;align-items:center;gap:.45em;font-size:.95rem;color:var(--soft);text-decoration:none;min-height:44px;padding:0 6px;transition:color .2s}
 .nav-back .arr{transform:scaleX(-1)}
 .nav-back:hover{color:var(--text)}
 .nav-sentinel{position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none}
@@ -78,7 +78,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;poi
 .deck{color:var(--soft);font-size:clamp(1.15rem,1.6vw,1.5rem);max-width:34ch;line-height:1.4}
 .deck.sub{font-size:clamp(1.02rem,1.2vw,1.15rem);max-width:var(--measure);line-height:var(--lead)}
 .rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,3vw,48px);max-width:1040px;margin-top:clamp(10px,1.4vw,20px);border-top:1px solid var(--panel-line);padding-top:18px}
-.rec dt{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--faint);margin-bottom:6px}
+.rec dt{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--soft);margin-bottom:6px}
 .rec dd{font-size:1rem;color:var(--text);line-height:1.45}
 .case-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 
@@ -91,10 +91,12 @@ figcaption{margin-top:14px;font-family:var(--mono);font-size:12.5px;font-weight:
 .case-hero{max-width:1320px}
 .play{position:absolute;right:14px;bottom:14px;appearance:none;cursor:pointer;min-height:34px;padding:0 13px;border-radius:var(--pill);
   font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.03em;color:#EEF2FF;background:rgba(4,6,13,.72);border:1px solid rgba(255,255,255,.18);
-  opacity:0;transition:opacity .3s,background-color .2s}
-.frame:hover .play,.play:focus-visible,.play[aria-pressed="true"]{opacity:1}
+  opacity:.8;transition:opacity .3s,background-color .2s}
+.frame:hover .play,.play:focus-visible,.play[data-held]{opacity:1}
 .play:hover{background:rgba(4,6,13,.92)}
-@media (hover:none){.play{opacity:1}}
+@media (hover:none){.play{opacity:1;min-height:44px;padding:0 16px}}
+.case-hero video{aspect-ratio:16/10;object-fit:cover}
+.foot a{display:inline-block;padding-block:12px}
 
 /* the reading column */
 .case-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,68ch) minmax(0,1fr);row-gap:0;padding-block:clamp(72px,9vw,140px) clamp(40px,5vw,80px)}
@@ -114,7 +116,7 @@ figcaption{margin-top:14px;font-family:var(--mono);font-size:12.5px;font-weight:
 .facts li{padding:16px 0;border-bottom:1px solid var(--panel-line);color:var(--soft);font-size:1.03rem;line-height:1.55}
 .facts b{font-family:var(--display);font-weight:700;letter-spacing:-.015em;color:var(--text)}
 html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
-.note{font-family:var(--mono);font-size:13px !important;color:var(--faint) !important;line-height:1.7}
+.note{font-family:var(--mono);font-size:13px !important;color:var(--soft) !important;line-height:1.7}
 
 /* the close: the next case is the biggest link on the page */
 .case-next{padding-block:clamp(48px,6vw,96px) clamp(40px,5vw,72px);border-top:1px solid var(--panel-line);margin-top:clamp(24px,3vw,48px)}
@@ -150,7 +152,7 @@ html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
 .work-copy .rec div{display:grid;grid-template-columns:10.5ch 1fr;gap:12px;align-items:baseline}
 .work-copy .rec dt{margin:0}
 .work-copy .rec dd{font-size:.98rem}
-.work-go{display:inline-flex;align-items:center;gap:.5em;font-family:var(--display);font-weight:700;letter-spacing:-.01em;font-size:1.04rem;margin-top:4px;
+.work-go{display:inline-flex;align-items:center;gap:.5em;font-family:var(--display);font-weight:700;letter-spacing:-.01em;font-size:1.04rem;margin-top:4px;min-height:44px;
   text-decoration:underline;text-decoration-color:var(--glow);text-decoration-thickness:2px;text-underline-offset:.32em;transition:color .2s,gap .35s cubic-bezier(.16,1,.3,1)}
 .work-go:hover{color:var(--glow);gap:.75em}
 @media (min-width:821px) and (prefers-reduced-motion:no-preference){
@@ -177,7 +179,7 @@ html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
   .case-body .lead{font-size:1.15rem}
   .pair{grid-template-columns:1fr;gap:28px}
   .pair.phones{grid-template-columns:1fr 1fr;gap:14px}
-  .pair.phones figcaption{font-size:11.5px}
+  .pair.phones figcaption{font-size:12.5px}
   .case-next a{font-size:calc(clamp(2.2rem,11vw,3.4rem)*var(--h-scale))}
   .work-list{gap:64px;padding-block:24px 72px}
   .work-list{grid-template-columns:minmax(0,1fr)}
@@ -197,7 +199,7 @@ html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
   <header class="nav">
     <div class="wrap nav-in">
       <a class="brand" href="/">Soren Ford</a>
-      <a class="nav-back" href="/work/" aria-label="All work"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg><span>Work</span></a>
+      <a class="nav-back" href="/work/"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg><span>Work</span></a>
       <a class="btn btn-glow btn-sm" href="/#contact">Say hello</a>
     </div>
   </header>
@@ -212,7 +214,7 @@ html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
     <figure class="case-hero wrap">
       <div class="frame%%HEROLIGHT%%">
         <video muted loop playsinline preload="metadata" poster="/media/work/%%POSTER%%" aria-label="%%CLIPLABEL%%"><source src="/media/work/%%CLIP%%" type="video/mp4"></video>
-        <button class="play" type="button" aria-pressed="false" hidden>Pause</button>
+        <button class="play" type="button" hidden>Pause</button>
       </div>
       <figcaption>%%CLIPCAPTION%%</figcaption>
     </figure>
@@ -247,13 +249,13 @@ html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
     if (!b) { v.setAttribute("controls", ""); return; }
     /* with reduced motion, or no observer, a clip waits on its poster until someone presses Play */
     var wait = reduce || !("IntersectionObserver" in window);
-    if (wait){ b.setAttribute("aria-pressed", "true"); b.textContent = "Play"; }
+    if (wait){ b.setAttribute("data-held", ""); b.textContent = "Play"; }
     b.hidden = false;
-    b.addEventListener("click", function(){ var held = b.getAttribute("aria-pressed") !== "true";
-      b.setAttribute("aria-pressed", held ? "true" : "false"); b.textContent = held ? "Play" : "Pause";
+    b.addEventListener("click", function(){ var held = !b.hasAttribute("data-held");
+      if (held) b.setAttribute("data-held", ""); else b.removeAttribute("data-held"); b.textContent = held ? "Play" : "Pause";
       if (held) v.pause(); else { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } });
     if (!wait) new IntersectionObserver(function(en){
-      if (en[0].isIntersecting && b.getAttribute("aria-pressed") !== "true"){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+      if (en[0].isIntersecting && !b.hasAttribute("data-held")){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
       else v.pause(); }, { threshold:.3 }).observe(v);
   });
 
