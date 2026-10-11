@@ -239,6 +239,13 @@ html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
   var root = document.documentElement, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var look = root.getAttribute("data-theme") || "expressive";
 
+  /* a new page opens at its top. Some hosts carry the last page's scroll position over; back and forward still restore theirs */
+  var navEntry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  if (!location.hash && (!navEntry || navEntry.type !== "back_forward")){
+    var toTop = function(){ window.scrollTo({ top:0, left:0, behavior:"instant" }); };
+    toTop(); addEventListener("load", toTop);
+  }
+
   var navEl = document.querySelector(".nav");
   if ("IntersectionObserver" in window) new IntersectionObserver(function(en){ navEl.classList.toggle("stuck", !en[0].isIntersecting); }).observe(document.getElementById("nav-sentinel"));
   else navEl.classList.add("stuck");
