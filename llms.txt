@@ -11,6 +11,14 @@
 - Product: oversaw a self-service microsite platform for roughly 1,000 users, including its rules, documentation, migration and support playbook.
 - Tools: internal checks and automations, some shipped as WordPress plugins and small web apps; daily use of coding agents and reusable instruction sets for production work.
 
+## Case studies
+
+All work: https://sorenford.com/work/
+
+- [Eventide](https://sorenford.com/work/eventide/): an event platform where the schedule is the dashboard. Next.js, React, Supabase. Live demo at https://eventide-amber.vercel.app.
+- [Content Insights](https://sorenford.com/work/content-insights/): a content dashboard that tells a marketing team what to make next, from blog, YouTube and social numbers pulled nightly.
+- [Strata Site Audit](https://sorenford.com/work/strata/): a WordPress plugin that reads every layer of an inherited site and ranks what to fix first. Pre-launch.
+
 ## Contact
 
 - Website: https://sorenford.com/

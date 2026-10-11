@@ -27,7 +27,12 @@ would make the copy a lie.
 ├── index.html              generated, deployed
 ├── src/
 │   ├── soren-ford.html     SOURCE OF TRUTH, edit this
-│   └── build.py            generates ../index.html
+│   ├── work.html           case study page frame
+│   ├── cases.py            case study words and figures
+│   └── build.py            generates ../index.html, 404.html and work/*/index.html
+├── work/<slug>/index.html  generated case study pages
+├── media/work/             clips (mp4) and stills (webp) for the Work section and case studies
+├── PRODUCT.md              product context for design work, never deployed
 ├── .vercelignore           keeps src/ and this file off the live site
 ├── HANDOFF.md              this file, never deployed
 ├── vercel.json
@@ -55,7 +60,10 @@ the one place the readable source and this handoff are still visible.
 | `.vercelignore` | Files kept in the repo but never deployed: `src`, `HANDOFF.md`, itself. |
 | `vercel.json` | Response headers. Noindex on the resume PDF and on the `.vercel.app` host. |
 | `robots.txt` | Allows everything except the resume PDF. Points at the sitemap. |
-| `sitemap.xml` | One URL, the apex, with a `lastmod`. Bump the date when content changes. |
+| `sitemap.xml` | The apex, `/work/` and the three case studies, each with a `lastmod`. Bump the dates when content changes. |
+| `src/work.html`, `src/cases.py` | The case study frame and its content. `build.py` copies the colour worlds, palettes and aurora shader in from the home source, so the pages never drift from it. |
+| `work/index.html`, `work/*/index.html` | Generated: the Work index at `/work/` and the case studies at `/work/eventide/`, `/work/content-insights/`, `/work/strata/`. Never edit. |
+| `media/work/` | The three project clips (`*-work.mp4` + poster `.webp`), the Eventide walkthrough and the case study stills. |
 | `llms.txt` | Plain-text summary for AI crawlers. |
 | `.well-known/security.txt` | RFC 9116 contact for security reports. `Expires` is 2027-10-10; bump it yearly or Cloudflare flags it again. |
 | `Soren_Ford_Resume.pdf` | Linked from the contact block. Blocked from indexing. |
@@ -647,6 +655,13 @@ HTML rather than being drawn.
 
 ## 10. Open items
 
+- **Case studies (2026-10-11, draft PR).** Not yet confirmed by Soren: who the main reader is
+  (written for hiring managers and clients equally), whether Strata Site Audit may be public
+  before it launches (its page is built but should be held until Soren says yes), and the
+  Content Insights framing ("a product I built", never tied to the day job). Never add EOS
+  work (EOS Content Insights, Wally, Organizational Checkup). The repos are private, so case
+  studies link to live demos only.
+
 - **No photo of Soren anywhere.** For contract work this is the cheapest remaining trust
   signal. The plan if one is supplied: bottom of the contact block only, around 110px,
   desaturated and tinted toward the ground colour so it belongs to the palette rather
@@ -749,3 +764,57 @@ pyramids failed. Causes and fixes in `liftSketch()`:
 With the same hand error: cubes 99 to 100%, pyramids 93 to 100%, cans 98%, cones and balls 100%.
 Every non-solid drawing in the test set (hearts, stars, letters, house, envelope, face, flower, etc.)
 still extrudes flat.
+
+## Work page and case studies (2026-10-11)
+
+Soren tried a Work section on the home page with the project clips in it and turned it down: the
+captures threw the page off. So the home page stays as it was, and the work lives on its own pages.
+
+Home page changes (kept small on purpose):
+
+- Nav, restructured because Work read as just another anchor: two controls only.
+  **Work** (with an arrow, full-strength type) is a link to the `/work/` page; **What I do** is a
+  click-to-open disclosure (`#more-btn`, `#more`) listing the seven sections with a line each. It
+  closes on Escape, an outside click, focus leaving it, or a pick. The section you are in is marked
+  in the list. The phone menu leads with a large Work link, then the sections under a "What I do"
+  label. **Projects** is renamed **Planning**.
+- Hero button: **See the work**, linking to `/work/` (a link, no screenshots on the home page).
+- Proof blocks link to the matching case: Build to Eventide, Product to Content Insights,
+  Automation to Strata. Text links only, no screenshots. They read "Related case study: …" so a
+  reader doesn’t take Eventide for the conference system in the proof line above it.
+- The chosen look is kept for the visit in `sessionStorage` (`sf-look`), so the work pages open in
+  the same look and the home page keeps it when you come back. Wrapped in try/catch.
+- 320px: the two contact buttons stack, so LinkedIn is no longer clipped.
+
+The work pages (`src/work.html` frame, `src/cases.py` words, written by `build.py`):
+
+- `/work/`: the index. "Work" and one line, short enough that Eventide shows on the first screen,
+  then Eventide full width and Content Insights and Strata side by side. Each row: clip in a dark
+  frame (the frame links to the case), name, two lines, the full three-part record, a link.
+- `/work/eventide/`, `/work/content-insights/`, `/work/strata/`: the case studies. Same night
+  ground and aurora at reading strength (gain .7 falling to .42 as you scroll), the project's mark
+  in 2D particles (timeline, bars, strata) that lets go and fades as reading starts, a framed hero
+  clip, a 68ch reading column with wide and paired figures, and the next case as the closing link.
+- The look switch is on every work page too: a compact track in the nav from 1080px, and a
+  "Restyle this whole site" track above the footer on every width. It swaps the tokens, the
+  aurora palette and the particle colours in place (the particles scatter and re-form), and
+  writes `sf-look` like the home page does.
+- Clips play only on screen and each has a Pause button. Under reduced motion they wait on the
+  poster with a Play button (no native controls). Light screens get `.light` (brightness .74,
+  contrast 1.04) and stay at reading width so they don’t out-shout the night ground.
+- Body content, index rows and the next-case link fade in on scroll (desktop, motion allowed),
+  added by JS so nothing is hidden without it.
+- Design review (impeccable, design-taste, ui-ux-pro-max) on 2026-10-11 drove the above. Left on
+  purpose: the engineered look stays all-mono on case pages too.
+- Accessibility pass (ui-ux-pro-max): picking a section in What I do or the phone menu moves focus
+  to that section; the Pause button is always visible (opacity .8) and uses `data-held` with a
+  changing label instead of `aria-pressed`; 44px targets for the back link, Play and Read links;
+  record labels and notes use `--soft`; the phone menu scrolls when it is taller than the screen
+  (320x568). Left: the Next case study label stays off (impeccable flagged it as an eyebrow).
+
+How the clips were made: Content Insights was recorded with Playwright from the repo running
+locally with the Fieldline demo data, in dark mode, with a drawn cursor. Eventide and Strata are
+slow pans over their own screenshots (they need live backends this environment can't reach).
+
+Still unverified: real devices (only Chromium with SwiftShader was used), Safari's handling of
+the autoplaying clips, and how the pages look on the live domain with Vercel analytics loaded.
