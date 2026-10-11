@@ -799,6 +799,10 @@ The work pages (`src/work.html` frame, `src/cases.py` words, written by `build.p
   "Restyle this whole site" track above the footer on every width. It swaps the tokens, the
   aurora palette and the particle colours in place (the particles scatter and re-form), and
   writes `sf-look` like the home page does.
+- Strata's case study goes into the engineering (parsing PHP without running it, batching on
+  shared hosting, the score, undo, testing). Every fact comes from the Strata repo's code and
+  docs/HANDOFF.md; keep its pricing, host names and repo name out. Soren approved publishing it
+  before launch (2026-10-11) and asked for the "hasn't launched" note to go.
 - Clips play only on screen and each has a Pause button. Under reduced motion they wait on the
   poster with a Play button (no native controls). Light screens get `.light` (brightness .74,
   contrast 1.04) and stay at reading width so they don’t out-shout the night ground.
