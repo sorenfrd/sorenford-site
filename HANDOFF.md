@@ -683,7 +683,8 @@ HTML rather than being drawn.
   (section 4) so this cannot go stale again. Inbound links remain the lever for ranking:
   the LinkedIn profile website field and the GitHub profile are the two free ones.
 - **Meta descriptions** must stay between 25 and 160 characters. Bing's live test flags
-  anything longer as an error; the homepage one is 150.
+  anything longer as an error, and Semrush wants 100 to 130 so nothing is cut off on
+  mobile; the homepage one is 133.
 
 ---
 
