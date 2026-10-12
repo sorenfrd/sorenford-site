@@ -1,0 +1,25 @@
+name: IndexNow
+
+# After every push to the live branch, wait for Vercel to finish deploying, then tell
+# Bing and the other IndexNow engines which pages changed. Can also be run by hand from
+# the Actions tab to resubmit everything in sitemap.xml.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - '404.html'
+      - 'work/**'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - '*.txt'
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit sitemap URLs to IndexNow
+        run: python3 src/indexnow.py

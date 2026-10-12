@@ -29,7 +29,10 @@ would make the copy a lie.
 │   ├── soren-ford.html     SOURCE OF TRUTH, edit this
 │   ├── work.html           case study page frame
 │   ├── cases.py            case study words and figures
-│   └── build.py            generates ../index.html, 404.html and work/*/index.html
+│   ├── build.py            generates ../index.html, 404.html and work/*/index.html
+│   └── indexnow.py         submits sitemap URLs to IndexNow after a deploy
+├── .github/workflows/indexnow.yml   runs indexnow.py after each push to main
+├── <32 hex chars>.txt      IndexNow key, served from the site root, never rename
 ├── work/<slug>/index.html  generated case study pages
 ├── media/work/             clips (mp4) and stills (webp) for the Work section and case studies
 ├── PRODUCT.md              product context for design work, never deployed
@@ -134,6 +137,12 @@ Soren does this through the GitHub web UI, not the command line.
 If content changed, also bump `<lastmod>` in `sitemap.xml` and `dateModified` in the
 JSON-LD inside `build.py`. `dateModified` must be full ISO 8601 with a timezone offset
 (`2026-09-20T10:00:00-06:00`). A bare date fails Google's Profile Page validation.
+
+4. The IndexNow workflow runs on its own after the push: it waits for Vercel to serve the
+   key file, then submits every URL in `sitemap.xml` to `api.indexnow.org`, which feeds
+   Bing, DuckDuckGo, Yandex and the others. Check the Actions tab if a page is slow to
+   update in Bing; a `200` or `202` in the log means it was accepted. To resubmit by
+   hand, open the workflow in the Actions tab and use "Run workflow".
 
 ---
 
@@ -667,11 +676,14 @@ HTML rather than being drawn.
   desaturated and tinted toward the ground colour so it belongs to the palette rather
   than sitting on top of it. A studio portrait on white will fight the page. Something
   shot against a dark or ambient background will absorb into it.
-- **Bing indexing.** Verified clean through Bing's live URL test. It is queue time on a
-  new domain, not a defect. Inbound links are the only real lever. The LinkedIn profile
-  website field and the GitHub profile are the two free ones.
-- **IndexNow** is set up in Bing Webmaster Tools but not wired into the deploy. Would
-  speed up recrawls if it ever matters.
+- **Bing indexing.** Bing's only crawl of the apex (27 Sept 2026) recorded a redirect to
+  itself, most likely from the hour the Vercel domains were being set up, and it never
+  recrawled on its own. The live URL test passes and curl with bingbot's user agent gets
+  a `200`, so the site is fine; it needed a fresh crawl. IndexNow now runs on every deploy
+  (section 4) so this cannot go stale again. Inbound links remain the lever for ranking:
+  the LinkedIn profile website field and the GitHub profile are the two free ones.
+- **Meta descriptions** must stay between 25 and 160 characters. Bing's live test flags
+  anything longer as an error; the homepage one is 150.
 
 ---
 
@@ -687,6 +699,7 @@ LinkedIn      linkedin.com/in/soren-w-ford
 GitHub        github.com/sorenfrd
 Source        src/soren-ford.html  (edit this)
 Build         python3 src/build.py  (writes index.html)
+IndexNow      python3 src/indexnow.py  (auto after push; key file at repo root)
 Sections      hero, design, build, projects, operate, product, ai, how, contact
 Themes        expressive (default), editorial, engineered
 ```
