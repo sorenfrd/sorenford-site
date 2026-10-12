@@ -684,7 +684,7 @@ HTML rather than being drawn.
   the LinkedIn profile website field and the GitHub profile are the two free ones.
 - **Meta descriptions** must stay between 25 and 160 characters. Bing's live test flags
   anything longer as an error, and Semrush wants 100 to 130 so nothing is cut off on
-  mobile; the homepage one is 133.
+  mobile; the homepage one is 121.
 
 ---
 
