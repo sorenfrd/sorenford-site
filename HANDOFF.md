@@ -141,6 +141,11 @@ The JSON-LD is a `@graph` of `WebSite` and `ProfilePage`, with the `Person` embe
 inline as the page's `mainEntity`. Keep it inline: validators (Google's Rich Results
 Test, Semrush) do not follow `@id` references inside a graph, so a `mainEntity` that only
 points at `#person` reads as a Person with no name and fails as a critical error.
+The four `/work/` pages get their own JSON-LD from `case_ld()` in `build.py`, filled from
+`cases.py`: a `WebPage`, the work item (`CreativeWork` by default, or whatever a case's
+`schema=` says; Strata is `SoftwareApplication`), and a `BreadcrumbList`. The author is a
+short inline `Person` with the same `@id` as the homepage one. The work index gets a
+`CollectionPage` listing the three. Nothing to maintain by hand; it rebuilds with the pages.
 
 4. The IndexNow workflow runs on its own after the push: it waits for Vercel to serve the
    key file, then submits every URL in `sitemap.xml` to `api.indexnow.org`, which feeds

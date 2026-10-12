@@ -81,7 +81,7 @@ CASES = [
       '<p class="note">Every number on this page belongs to Fieldline, the fictional company the app ships with for demos.</p>',
     ]),
   dict(
-    slug='strata', more='One health score, and the next five things to fix.', title='Strata Site Audit', mark='strata',
+    slug='strata', schema='SoftwareApplication', more='One health score, and the next five things to fix.', title='Strata Site Audit', mark='strata',
     deck='A WordPress plugin for people who look after sites they didn’t build.',
     desc='Strata Site Audit, a WordPress plugin by Soren Ford that reads every layer of an inherited site and ranks what to fix first.',
     record=[('Role', 'Product, design and the product website, built with a coding agent'),
