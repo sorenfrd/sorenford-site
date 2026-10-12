@@ -137,6 +137,10 @@ Soren does this through the GitHub web UI, not the command line.
 If content changed, also bump `<lastmod>` in `sitemap.xml` and `dateModified` in the
 JSON-LD inside `build.py`. `dateModified` must be full ISO 8601 with a timezone offset
 (`2026-09-20T10:00:00-06:00`). A bare date fails Google's Profile Page validation.
+The JSON-LD is a `@graph` of `WebSite` and `ProfilePage`, with the `Person` embedded
+inline as the page's `mainEntity`. Keep it inline: validators (Google's Rich Results
+Test, Semrush) do not follow `@id` references inside a graph, so a `mainEntity` that only
+points at `#person` reads as a Person with no name and fails as a critical error.
 
 4. The IndexNow workflow runs on its own after the push: it waits for Vercel to serve the
    key file, then submits every URL in `sitemap.xml` to `api.indexnow.org`, which feeds
