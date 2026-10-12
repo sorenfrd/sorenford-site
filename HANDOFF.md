@@ -793,7 +793,9 @@ The work pages (`src/work.html` frame, `src/cases.py` words, written by `build.p
   frame (the frame links to the case), name, two lines, the full three-part record, a link.
 - `/work/eventide/`, `/work/content-insights/`, `/work/strata/`: the case studies. Same night
   ground and aurora at reading strength (gain .7 falling to .42 as you scroll), the project's mark
-  in 2D particles (timeline, bars, strata) that lets go and fades as reading starts, a framed hero
+  in 2D particles (Eventide: wavy rock layers; Content Insights: bars; Strata: its logo, the three
+  staggered bars from the plugin icon, drawn in greys so the dimmer lower bars stay dimmer) that
+  lets go and fades as reading starts, a framed hero
   clip, a 68ch reading column with wide and paired figures, and the next case as the closing link.
 - The look switch is on every work page too: a compact track in the nav from 1080px, and a
   "Restyle this whole site" track above the footer on every width. It swaps the tokens, the

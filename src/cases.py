@@ -20,7 +20,7 @@ def facts(*items):
 
 CASES = [
   dict(
-    slug='eventide', more='Every room is a row across the day, so clashes and gaps show at a glance.', title='Eventide', mark='timeline',
+    slug='eventide', more='Every room is a row across the day, so clashes and gaps show at a glance.', title='Eventide', mark='layers',
     deck='An event platform where the schedule is the dashboard.',
     desc='Eventide, an event platform by Soren Ford: sessions, speakers, attendees and tickets, with a room timeline that shows the whole day at a glance.',
     record=[('Role', 'Product direction and design, built with a coding agent'),
