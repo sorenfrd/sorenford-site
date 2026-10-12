@@ -95,13 +95,29 @@ if bg and tok and pal:
            '<button class="look" type="button" data-dir="editorial" aria-pressed="false">Editorial</button>'
            '<button class="look" type="button" data-dir="engineered" aria-pressed="false">Engineered</button></div></div>')
     tpl=tpl.replace('%%LOOKS%%', LOOKS)
+    import json
+    PERSON={"@type":"Person","@id":"https://sorenford.com/#person","name":"Soren Ford","url":"https://sorenford.com/"}
+    def crumbs(*items):
+        return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]}
+    def jsonld(graph):
+        return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False,separators=(',',':'))+'</script>'
+    def case_ld(c):
+        url=f'https://sorenford.com/work/{c["slug"]}/'
+        rec=dict(c['record'])
+        item={"@type":c.get('schema','CreativeWork'),"@id":url+'#work',"name":c['title'],"url":url,"description":c['desc'],
+              "image":f'https://sorenford.com/media/work/{c["poster"]}',"author":PERSON,"creator":PERSON,"inLanguage":"en-US"}
+        if item["@type"]=="SoftwareApplication":
+            item.update({"applicationCategory":"DeveloperApplication","operatingSystem":rec.get('Runs on',''),"softwareRequirements":rec.get('Runs on','')})
+        if c['cta']: item["sameAs"]=c['cta'][1]
+        page={"@type":"WebPage","@id":url,"url":url,"name":f'{c["title"]} | Soren Ford',"description":c['desc'],"isPartOf":{"@id":"https://sorenford.com/#website"},"mainEntity":{"@id":url+'#work'}}
+        return jsonld([page,item,crumbs(('Home','https://sorenford.com/'),('Work','https://sorenford.com/work/'),(c['title'],url))])
     for i,c in enumerate(CASES):
         nx=CASES[(i+1)%len(CASES)]
         rec=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in c['record'])
         cta=(f'\n      <div class="case-cta"><a class="btn btn-glow" href="{c["cta"][1]}" target="_blank" rel="noopener">{c["cta"][0]}'
              '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div>') if c['cta'] else ''
         page=tpl
-        for k,v in dict(TITLE=c['title'],DESC=c['desc'],SLUG=c['slug'],POSTER=c['poster'],MARK=c['mark'],DECK=c['deck'],RECORD=rec,CTA=cta,
+        for k,v in dict(TITLE=c['title'],DESC=c['desc'],SLUG=c['slug'],JSONLD=case_ld(c),POSTER=c['poster'],MARK=c['mark'],DECK=c['deck'],RECORD=rec,CTA=cta,
                         CLIP=c['clip'],HEROLIGHT=' light' if c.get('light') else '',CLIPLABEL=c['cliplabel'],CLIPCAPTION=c['clipcap'],BODY='\n'.join('      '+b for b in c['body']),
                         NEXTSLUG=nx['slug'],NEXTTITLE=nx['title'],NEXTDECK=nx['deck']).items():
             page=page.replace('%%'+k+'%%', v)
@@ -129,7 +145,11 @@ if bg and tok and pal:
     idx=idx.replace('%%LOOKS%%', LOOKS)
     idx=idx.replace('<a class="nav-back" href="/work/">','<a class="nav-back" href="/">').replace('<span>Work</span>','<span>Home</span>',1)
     for k,v in dict(TITLE='Work',DESC='Case studies by Soren Ford: Eventide, an event platform; Content Insights, a content dashboard; and Strata Site Audit, a WordPress plugin.',
-                    SLUG='',POSTER=CASES[0]['poster']).items():
+                    SLUG='',POSTER=CASES[0]['poster'],
+                    JSONLD=jsonld([{"@type":"CollectionPage","@id":"https://sorenford.com/work/","url":"https://sorenford.com/work/","name":"Work | Soren Ford",
+                                    "isPartOf":{"@id":"https://sorenford.com/#website"},"author":PERSON,
+                                    "hasPart":[{"@id":f'https://sorenford.com/work/{c["slug"]}/#work'} for c in CASES]},
+                                   crumbs(('Home','https://sorenford.com/'),('Work','https://sorenford.com/work/'))])).items():
         idx=idx.replace('%%'+k+'%%', v)
     idx=idx.replace('<meta property="og:title" content="Work, a case study by Soren Ford">','<meta property="og:title" content="Work by Soren Ford">')
     idx=idx.replace('https://sorenford.com/work//','https://sorenford.com/work/')
