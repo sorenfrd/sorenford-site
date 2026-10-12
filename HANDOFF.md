@@ -691,6 +691,16 @@ HTML rather than being drawn.
   a `200`, so the site is fine; it needed a fresh crawl. IndexNow now runs on every deploy
   (section 4) so this cannot go stale again. Inbound links remain the lever for ranking:
   the LinkedIn profile website field and the GitHub profile are the two free ones.
+- **Lighthouse and the sky.** Headless Chromium has no GPU, so WebGL runs on SwiftShader and
+  every frame of the sky costs about 100ms; the first PageSpeed run scored 67 on desktop
+  (TBT 4.9s) and timed out on mobile. The sky now checks `WEBGL_debug_renderer_info` and
+  takes the `nogl` still-sky path on a software renderer, and as a backstop (the renderer
+  string can be masked) the frame loop watches its own cost: frames averaging over 50ms
+  once the page is 2.5s old also switch to the still sky. Local Lighthouse after the change:
+  desktop 100, mobile 99, TBT 0ms. Nothing changes on a machine with a GPU. The Google
+  Fonts stylesheet is also loaded non-blocking (preload, then `media="print"` swapped to
+  `all` on load, with a `<noscript>` link), which `build.py` writes from the one plain link
+  in the source.
 - **Meta descriptions** must stay between 25 and 160 characters. Bing's live test flags
   anything longer as an error, and Semrush wants 100 to 130 so nothing is cut off on
   mobile; the homepage one is 121.

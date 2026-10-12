@@ -1153,6 +1153,11 @@ html[data-theme="editorial"] .nav-links .nav-work{font-weight:400;font-size:1.12
   var canvas = document.getElementById("sky"), gl = null;
   try { gl = canvas.getContext("webgl2", { alpha:false, antialias:false, powerPreference:"high-performance", desynchronized:true }); } catch(e){}
   if (!gl) { canvas.style.display = "none"; hint.hidden = true; root.classList.add("nogl"); return; }
+  /* No GPU (Lighthouse, some VMs, remote desktops) means the sky is drawn on the CPU, where a frame costs about
+     100ms and the page stalls. Those machines get the still sky, the same one a browser without WebGL gets. */
+  function stillSky(){ running = false; canvas.style.display = "none"; hint.hidden = true; root.classList.add("nogl"); }
+  try { var dbg = gl.getExtension("WEBGL_debug_renderer_info"), rend = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
+    if (/swiftshader|llvmpipe|softpipe|software|mesa offscreen/i.test(rend)) { stillSky(); return; } } catch(e){}
 
   var small = innerWidth < 821;
   /* phones get a budget by capability rather than one flat number */
@@ -1732,10 +1737,10 @@ html[data-theme="editorial"] .nav-links .nav-work{font-weight:400;font-size:1.12
   };
   var col = PALETTE.expressive.slice();
   var t0 = performance.now(), last = t0, brk2 = 0, off = { x:0, y:.33, s:.5 }, firstFrame = true;
-  var burst = 0, lastBurst = 0, offRide = 0, sSm = scrollY, lastSm = scrollY, vel = 0, spin = 0, spin3 = 0, loose = 0, cur = -1, ema = .016, slow = 0, running = true;
+  var burst = 0, lastBurst = 0, offRide = 0, sSm = scrollY, lastSm = scrollY, vel = 0, spin = 0, spin3 = 0, loose = 0, cur = -1, ema = .016, slow = 0, cost = 16, running = true;
 
   function frame(now){
-    var dt = Math.min(.05, (now - last)/1000); last = now;
+    var raw = now - last, dt = Math.min(.05, raw/1000); last = now;
     var time = reduce ? 12 : (now - t0)/1000;
     var syRaw = scrollY, mix, k = firstFrame ? 1 : 1 - Math.exp(-dt*5.5);
     /* A phone scrolls on the compositor, often at 120Hz, while this loop sees whole-pixel scroll positions at 60Hz or less.
@@ -1843,6 +1848,9 @@ html[data-theme="editorial"] .nav-links .nav-work{font-weight:400;font-size:1.12
     /* a phone that cannot hold the frame rate gets fewer pixels, not a stutter */
     if (small && intro >= 1 && dprCap > 1.1){ ema += (dt - ema)*.06; slow = ema > .0205 ? slow + 1 : Math.max(0, slow - 2);
       if (slow > 40){ slow = 0; ema = .016; dprCap = Math.max(1, dprCap - .35); resize(); } }
+    /* The renderer string can be masked. If frames still average over 50ms once the intro has had two and a half
+       seconds, this machine cannot run the sky either, and it gets the still one. A real GPU never comes close. */
+    if (raw < 1000){ cost += (raw - cost)*.1; if (now - t0 > 2500 && cost > 50){ stillSky(); return; } }
     if (running) requestAnimationFrame(frame);
   }
   /* nothing to draw for a tab nobody is looking at */

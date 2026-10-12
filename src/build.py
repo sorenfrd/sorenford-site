@@ -33,7 +33,10 @@ def minify(doc):
 s = SRC.read_text()
 m=re.match(r'(<title>.*?</title>\n<script>.*?</script>\n<link[^>]+>\n<style>.*?</style>\n)(.*)',s,re.S)
 head,body=m.group(1),m.group(2)
-head=head.replace('<link rel="stylesheet"','<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet"').replace("<title>Soren Ford Portfolio</title>","<title>Soren Ford | Web, Operations and Project Management</title>")
+# the font stylesheet loads without blocking first paint: preload it, apply it on load, and keep a plain link for no-JS
+fontm=re.search(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]+)">', head); FONT=fontm.group(0); FONT_URL=fontm.group(1)
+head=head.replace(FONT,'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+                  f'<link rel="preload" as="style" href="{FONT_URL}">\n<link rel="stylesheet" href="{FONT_URL}" media="print" onload="this.media=\'all\'">\n<noscript>{FONT}</noscript>').replace("<title>Soren Ford Portfolio</title>","<title>Soren Ford | Web, Operations and Project Management</title>")
 html=f'''<!doctype html>
 <html lang="en">
 <head>
