@@ -28,8 +28,8 @@ CASES = [
             ('Status', 'Live demo with four roles, reset every night')],
     cta=('Try the live demo', 'https://eventide-amber.vercel.app'),
     clip='eventide-work.mp4', poster='eventide-work.webp',
-    cliplabel='Eventide in dark mode: the dashboard room timeline switching days, the sessions timeline filtered by track, then the public agenda laid out by room.',
-    clipcap='The room timeline switching days, the sessions timeline filtered by track, then the public agenda switched to its By room layout. Recorded from the live demo.',
+    cliplabel='Eventide in dark mode: the dashboard room timeline, a session opened for editing, the Agenda Builder restyling the public agenda and copying its embed code, then an attendee registering for a session.',
+    clipcap='The room timeline, a session in the editor, the Agenda Builder restyling the public agenda and copying its embed code, then an attendee registering for a session. Recorded from the app with the demo data.',
     body=[
       '<p class="lead">I’ve run events with more than 30 parallel breakouts, and most event tools still show the day as a list. Eventide shows it as a timeline.</p>',
       '<p>It manages sessions, speakers, attendees, tickets and announcements, then publishes an agenda that any event site can embed. Organizers, editors, speakers and attendees each get their own view, and each client account runs its own events and team.</p>',
@@ -53,8 +53,8 @@ CASES = [
             ('Checked on every push.', 'Lint and a production build run on every change.')),
       '<h2>Try it</h2>',
       '<p>The demo runs a two-day sample event, TechForward Summit 2026. Pick a role on the sign-in screen and change whatever you like; it all resets overnight. <a href="https://eventide-amber.vercel.app" target="_blank" rel="noopener">Open the live demo</a>.</p>',
-      clip('eventide-demo.mp4', 'eventide-demo.webp', 960, 600, 'Eventide walkthrough: signing in as the organizer, the dashboard room timeline switching days, the sessions timeline filtered by track, then the public agenda laid out by room and filtered by topic.',
-           'The walkthrough: signing in as the organizer, then the room timeline, the sessions timeline and the public agenda. Recorded from the live demo.', light=True),
+      clip('eventide-demo.mp4', 'eventide-demo.webp', 960, 600, 'Eventide walkthrough: the dashboard room timeline switching days, a session opened for editing, the Agenda Builder switching colour presets, card style, corners and density, its feature toggles and live embed code, then signing in as an attendee, registering for a session and seeing it on the personal schedule.',
+           'The walkthrough: the room timeline, the session editor, the Agenda Builder’s presets, layout and embed code, then an attendee registering for a session. Recorded from the app with the demo data.', light=True),
     ]),
   dict(
     slug='content-insights', more='It pulls the blog, YouTube and social numbers every night.', title='Content Insights', mark='bars',
