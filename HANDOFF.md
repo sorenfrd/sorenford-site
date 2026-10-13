@@ -857,15 +857,18 @@ at 1280x800, device scale 2: Content Insights from the repo running locally with
 demo data (marking an idea done, the blog views chart, social platform filters), Strata from the
 plugin running in WordPress (Links score to a broken link, Disable snippet on a duplicate
 function, then undone off camera, media duplicates and a file panel). Both go through the same
-compositor as Eventide below. eventide-demo.mp4 (960x600) adds a sign-in shot as the Organizer
-in front of the three Eventide shots. Eventide (2026-10-11) is recorded from the live demo as the Organizer:
-Playwright at 2560x1600 (the page at CSS zoom 2, so the camera can push in without blur), frames
-from the CDP screencast, then composited in Python with a drawn cursor (motion blur, click ring),
-eased push-ins on the live footage, short dissolves on UI state changes and crossfades between
-shots, the last one wrapping into the first for a clean loop. Three shots: dashboard day switch,
-sessions timeline track filters, Agenda Builder preview switched to By room and filtered. Nothing
-was saved in the demo (Agenda Builder changes stay unsaved). Encoded h264 CRF 27, 30fps, faststart;
-the poster is a frame from the sessions shot.
+compositor as Eventide below. Eventide (2026-10-13) is recorded by `scripts/walkthrough/` in the
+eventide repo: the app runs locally against a browser-side fake Supabase filled from the demo
+rows, Playwright at 2560x1600 (the page at CSS zoom 2, so the camera can push in without blur),
+frames from the CDP screencast, then composited in Python with a drawn cursor (sharp, with a
+click ring; motion blur read as a vibrating cursor and was dropped), push-ins that move only
+while the cursor travels and keep every click target in frame, short dissolves on UI state
+changes and crossfades between shots, the last one wrapping into the first for a clean loop.
+Six shots: dashboard day switch, a session opened in the editor, Agenda Builder colour presets
+(Midnight, Eventide, Night), its layout (Glass, Sharp, Compact, Spacious), the feature toggles
+and the live embed code copied, then the attendee signing in, registering for a session and
+seeing it on their schedule. eventide-demo.mp4 is the same cut scaled to 960x600. Encoded h264
+CRF 27, 30fps, faststart; the poster is a frame from the Agenda Builder layout shot.
 
 Still unverified: real devices (only Chromium with SwiftShader was used), Safari's handling of
 the autoplaying clips, and how the pages look on the live domain with Vercel analytics loaded.

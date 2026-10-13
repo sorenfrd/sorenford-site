@@ -50,10 +50,10 @@ if (d === "editorial" || d === "engineered") document.documentElement.setAttribu
 </section>
 <figure class="case-hero wrap">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="/media/work/eventide-work.webp" aria-label="Eventide in dark mode: the dashboard room timeline switching days, the sessions timeline filtered by track, then the public agenda laid out by room."><source src="/media/work/eventide-work.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="metadata" poster="/media/work/eventide-work.webp" aria-label="Eventide in dark mode: the dashboard room timeline, a session opened for editing, the Agenda Builder restyling the public agenda and copying its embed code, then an attendee registering for a session."><source src="/media/work/eventide-work.mp4" type="video/mp4"></video>
 <button class="play" type="button" hidden>Pause</button>
 </div>
-<figcaption>The room timeline switching days, the sessions timeline filtered by track, then the public agenda switched to its By room layout. Recorded from the live demo.</figcaption>
+<figcaption>The room timeline, a session in the editor, the Agenda Builder restyling the public agenda and copying its embed code, then an attendee registering for a session. Recorded from the app with the demo data.</figcaption>
 </figure>
 <article class="case-body wrap">
 <p class="lead">I’ve run events with more than 30 parallel breakouts, and most event tools still show the day as a list. Eventide shows it as a timeline.</p>
@@ -71,7 +71,7 @@ if (d === "editorial" || d === "engineered") document.documentElement.setAttribu
 <ul class="facts"><li><b>All data comes from the database.</b> Supabase Auth handles sign-in, and row-level security covers every table: anonymous requests read nothing, and each client account sees only its own data.</li><li><b>Saves can’t overwrite each other.</b> An event saves as one transaction with a version number, so if two people edit at once, the later save is refused instead of quietly replacing the other person’s work.</li><li><b>The demo looks after itself.</b> One-click role sign-in, and a nightly job that rebuilds the sample event, so visitors can edit freely.</li><li><b>Checked on every push.</b> Lint and a production build run on every change.</li></ul>
 <h2>Try it</h2>
 <p>The demo runs a two-day sample event, TechForward Summit 2026. Pick a role on the sign-in screen and change whatever you like; it all resets overnight. <a href="https://eventide-amber.vercel.app" target="_blank" rel="noopener">Open the live demo</a>.</p>
-<figure class="wide"><div class="frame light"><video muted loop playsinline preload="none" width="960" height="600" poster="/media/work/eventide-demo.webp" aria-label="Eventide walkthrough: signing in as the organizer, the dashboard room timeline switching days, the sessions timeline filtered by track, then the public agenda laid out by room and filtered by topic."><source src="/media/work/eventide-demo.mp4" type="video/mp4"></video><button class="play" type="button" hidden>Pause</button></div><figcaption>The walkthrough: signing in as the organizer, then the room timeline, the sessions timeline and the public agenda. Recorded from the live demo.</figcaption></figure>
+<figure class="wide"><div class="frame light"><video muted loop playsinline preload="none" width="960" height="600" poster="/media/work/eventide-demo.webp" aria-label="Eventide walkthrough: the dashboard room timeline switching days, a session opened for editing, the Agenda Builder switching colour presets, card style, corners and density, its feature toggles and live embed code, then signing in as an attendee, registering for a session and seeing it on the personal schedule."><source src="/media/work/eventide-demo.mp4" type="video/mp4"></video><button class="play" type="button" hidden>Pause</button></div><figcaption>The walkthrough: the room timeline, the session editor, the Agenda Builder’s presets, layout and embed code, then an attendee registering for a session. Recorded from the app with the demo data.</figcaption></figure>
 </article>
 <nav class="case-next wrap" aria-label="Next case study">
 <a href="/work/content-insights/">Content Insights<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
