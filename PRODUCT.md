@@ -39,7 +39,7 @@ A static single page plus a 404 and, from this change, three case study pages un
 
 - Eventide: live demo at https://eventide-amber.vercel.app, README and `docs/PROCESS.md`, screenshots including dark mode and a 31-room stress test, a walkthrough recording.
 - Content Insights: runs locally with the Fieldline demo data; screen recordings and dark-mode captures in `/mnt/project-files/portfolio-assets`.
-- Strata Site Audit: pre-launch WordPress plugin; product-site screenshots; test counts from its handoff (unit 522, integration 2098 at the 2026-10-10 gate).
+- Strata Site Audit: live WordPress plugin, version 1.1.0, free edition submitted to WordPress.org and Pro sold through Freemius at stratasiteaudit.com; product-site screenshots; test counts from its handoff (unit 599, integration 2637, browser 163 at the 2026-10-13 gate); weekly compatibility check on GitHub Actions.
 - No testimonials, client logos or traffic numbers exist. Do not invent them.
 
 ## Product Principles
