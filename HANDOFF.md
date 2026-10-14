@@ -73,7 +73,7 @@ the one place the readable source and this handoff are still visible.
 | `og.png` | Social share image, 1200x630. Rendered from the site's own aurora shader, particle type and fonts. The meta tags point at `og.png?v=2`; bump the number when the image changes so LinkedIn and others refetch it. |
 | `favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icons. |
 
-Only external request the page makes is one Google Fonts stylesheet.
+The page makes no external requests. The four typefaces are self-hosted from `fonts/` (latin WOFF2 subsets from Fontsource, licensed under the SIL OFL, licences alongside them). `vercel.json` serves `/fonts/*` as immutable for a year, so a changed font file needs a new filename.
 
 ---
 
@@ -100,7 +100,7 @@ a Claude artifact for preview, and the artifact host supplies the page skeleton.
 
 `build.py` wraps it into a real document and injects everything that only matters in
 production: the long `<title>`, meta description, canonical, Open Graph and Twitter
-tags, `rel=me` links, the JSON-LD block, favicon links, font preconnects, and the two
+tags, `rel=me` links, the JSON-LD block, favicon links, and the two
 Vercel Analytics script tags before `</body>`.
 
 **Edit `src/soren-ford.html`, then run `src/build.py`. Never edit `index.html` by hand.**
@@ -697,10 +697,10 @@ HTML rather than being drawn.
   takes the `nogl` still-sky path on a software renderer, and as a backstop (the renderer
   string can be masked) the frame loop watches its own cost: frames averaging over 50ms
   once the page is 2.5s old also switch to the still sky. Local Lighthouse after the change:
-  desktop 100, mobile 99, TBT 0ms. Nothing changes on a machine with a GPU. The Google
-  Fonts stylesheet is also loaded non-blocking (preload, then `media="print"` swapped to
-  `all` on load, with a `<noscript>` link), which `build.py` writes from the one plain link
-  in the source.
+  desktop 100, mobile 99, TBT 0ms. Nothing changes on a machine with a GPU. The type is
+  self-hosted: `@font-face` rules in the source, Instrument Sans 400 and Bricolage Grotesque (the default
+  look) preloaded, and the Editorial and Engineered faces fetched with `document.fonts.load()` the
+  moment a pointer reaches a look switch.
 - **Meta descriptions** must stay between 25 and 160 characters. Bing's live test flags
   anything longer as an error, and Semrush wants 100 to 130 so nothing is cut off on
   mobile; the homepage one is 121.
