@@ -51,8 +51,23 @@ PRELOAD = ["instrument-sans-latin-400-normal", "bricolage-grotesque-latin-opsz-n
 FONT_HEAD = ''.join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in PRELOAD) + '<style>\n' + ''.join(
     f'@font-face{{font-family:"{fam}";src:url("/fonts/{f}.woff2") format("woff2");font-weight:{w};font-style:{st};font-display:swap;unicode-range:{LATIN}}}\n'
     for fam, f, w, st in FONTS) + '</style>'
+# Google Analytics 4. Loaded only on the production host so preview deployments (sorenford-site.vercel.app) and
+# local files never count as visits. Goes into every generated page right after the fonts.
+GA_ID = "G-0TXPWJR306"
+GA_HEAD = ('<script>\n'
+           'if (location.hostname === "sorenford.com") {\n'
+           '  window.dataLayer = window.dataLayer || [];\n'
+           '  function gtag(){ dataLayer.push(arguments); }\n'
+           '  gtag("js", new Date());\n'
+           f'  gtag("config", "{GA_ID}");\n'
+           '  var ga = document.createElement("script"); ga.async = true;\n'
+           f'  ga.src = "https://www.googletagmanager.com/gtag/js?id={GA_ID}";\n'
+           '  document.head.appendChild(ga);\n'
+           '}\n'
+           '</script>')
+HEAD_EXTRA = FONT_HEAD + '\n' + GA_HEAD
 fontm=re.search(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]+">', head); FONT=fontm.group(0)
-head=head.replace(FONT, FONT_HEAD).replace("<title>Soren Ford Portfolio</title>","<title>Soren Ford | Web, Operations and Project Management</title>")
+head=head.replace(FONT, HEAD_EXTRA).replace("<title>Soren Ford Portfolio</title>","<title>Soren Ford | Web, Operations and Project Management</title>")
 html=f'''<!doctype html>
 <html lang="en">
 <head>
@@ -98,7 +113,7 @@ OUT.write_text(minify(html))
 # the 404 page: standalone, but it borrows the site's aurora shader so the two never drift apart
 bg=re.search(r'var BG_FS = (\[.*?\]\.join\("\\n"\));', s, re.S)
 if bg:
-    page=(HERE/'404.html').read_text().replace('/*BG_FS*/', bg.group(1)).replace('<!--FONTS-->', FONT_HEAD)
+    page=(HERE/'404.html').read_text().replace('/*BG_FS*/', bg.group(1)).replace('<!--FONTS-->', HEAD_EXTRA)
     (OUT.parent/'404.html').write_text(minify(page))
     print('wrote', OUT.parent/'404.html')
 
@@ -107,7 +122,7 @@ from cases import CASES
 tok=re.search(r'(@property --night\{.*?)\nhtml\{transition', s, re.S)
 pal=re.search(r'var PALETTE = (\{.*?\n  \});', s, re.S)
 if bg and tok and pal:
-    tpl=(HERE/'work.html').read_text().replace('<!--FONTS-->', FONT_HEAD).replace('/*TOKENS*/', tok.group(1)).replace('/*BG_FS*/', bg.group(1)).replace('/*PALETTE*/', pal.group(1))
+    tpl=(HERE/'work.html').read_text().replace('<!--FONTS-->', HEAD_EXTRA).replace('/*TOKENS*/', tok.group(1)).replace('/*BG_FS*/', bg.group(1)).replace('/*PALETTE*/', pal.group(1))
     # the look switch at the foot of every work page (the nav one lives in work.html)
     LOOKS=('    <div class="looks foot-looks wrap" role="group" aria-labelledby="looks-label"><span class="looks-label" id="looks-label">Restyle this whole site</span>'
            '<div class="look-track"><button class="look" type="button" data-dir="expressive" aria-pressed="true">Expressive</button>'
