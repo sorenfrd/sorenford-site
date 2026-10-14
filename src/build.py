@@ -31,12 +31,10 @@ def minify(doc):
     return '\n'.join(l.strip() for l in doc.split('\n') if l.strip()) + '\n'
 
 s = SRC.read_text()
-m=re.match(r'(<title>.*?</title>\n<script>.*?</script>\n<link[^>]+>\n<style>.*?</style>\n)(.*)',s,re.S)
+m=re.match(r'(<title>.*?</title>\n<script>.*?</script>\n(?:<link[^>]+>\n)+<style>.*?</style>\n)(.*)',s,re.S)
 head,body=m.group(1),m.group(2)
-# the font stylesheet loads without blocking first paint: preload it, apply it on load, and keep a plain link for no-JS
-fontm=re.search(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]+)">', head); FONT=fontm.group(0); FONT_URL=fontm.group(1)
-head=head.replace(FONT,'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-                  f'<link rel="preload" as="style" href="{FONT_URL}">\n<link rel="stylesheet" href="{FONT_URL}" media="print" onload="this.media=\'all\'">\n<noscript>{FONT}</noscript>').replace("<title>Soren Ford Portfolio</title>","<title>Soren Ford | Web, Operations and Project Management</title>")
+# the type is self-hosted: the @font-face rules and the two preloads come through in the head as written
+head=head.replace("<title>Soren Ford Portfolio</title>","<title>Soren Ford | Web, Operations and Project Management</title>")
 html=f'''<!doctype html>
 <html lang="en">
 <head>
@@ -79,10 +77,12 @@ html=f'''<!doctype html>
 '''
 OUT.write_text(minify(html))
 
+# the self-hosted @font-face block, written once in soren-ford.html and copied into every other page
+fonts=re.search(r'<style>\n(/\* Self-hosted type.*?)\n/\* Three colour worlds', s, re.S)
 # the 404 page: standalone, but it borrows the site's aurora shader so the two never drift apart
 bg=re.search(r'var BG_FS = (\[.*?\]\.join\("\\n"\));', s, re.S)
-if bg:
-    page=(HERE/'404.html').read_text().replace('/*BG_FS*/', bg.group(1))
+if bg and fonts:
+    page=(HERE/'404.html').read_text().replace('/*FONTS*/', fonts.group(1)).replace('/*BG_FS*/', bg.group(1))
     (OUT.parent/'404.html').write_text(minify(page))
     print('wrote', OUT.parent/'404.html')
 
@@ -90,8 +90,8 @@ if bg:
 from cases import CASES
 tok=re.search(r'(@property --night\{.*?)\nhtml\{transition', s, re.S)
 pal=re.search(r'var PALETTE = (\{.*?\n  \});', s, re.S)
-if bg and tok and pal:
-    tpl=(HERE/'work.html').read_text().replace('/*TOKENS*/', tok.group(1)).replace('/*BG_FS*/', bg.group(1)).replace('/*PALETTE*/', pal.group(1))
+if bg and fonts and tok and pal:
+    tpl=(HERE/'work.html').read_text().replace('/*FONTS*/', fonts.group(1)).replace('/*TOKENS*/', tok.group(1)).replace('/*BG_FS*/', bg.group(1)).replace('/*PALETTE*/', pal.group(1))
     # the look switch at the foot of every work page (the nav one lives in work.html)
     LOOKS=('    <div class="looks foot-looks wrap" role="group" aria-labelledby="looks-label"><span class="looks-label" id="looks-label">Restyle this whole site</span>'
            '<div class="look-track"><button class="look" type="button" data-dir="expressive" aria-pressed="true">Expressive</button>'
