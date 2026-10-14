@@ -31,10 +31,28 @@ def minify(doc):
     return '\n'.join(l.strip() for l in doc.split('\n') if l.strip()) + '\n'
 
 s = SRC.read_text()
-m=re.match(r'(<title>.*?</title>\n<script>.*?</script>\n(?:<link[^>]+>\n)+<style>.*?</style>\n)(.*)',s,re.S)
+m=re.match(r'(<title>.*?</title>\n<script>.*?</script>\n<link[^>]+>\n<style>.*?</style>\n)(.*)',s,re.S)
 head,body=m.group(1),m.group(2)
-# the type is self-hosted: the @font-face rules and the two preloads come through in the head as written
-head=head.replace("<title>Soren Ford Portfolio</title>","<title>Soren Ford | Web, Operations and Project Management</title>")
+# the fonts are self-hosted from /fonts (latin subsets, same files Google served). The two the first paint needs are
+# preloaded; the rest arrive with the @font-face rules below, and the Editorial and Engineered faces are warmed with
+# document.fonts.load() when a pointer reaches a look switch. FONT_HEAD also goes into 404.html and the work pages.
+FONTS = [  # family, file, weight, style
+    ("Bricolage Grotesque", "bricolage-grotesque-latin-opsz-normal", "200 800", "normal"),
+    ("Instrument Sans", "instrument-sans-latin-400-normal", "400", "normal"),
+    ("Instrument Sans", "instrument-sans-latin-500-normal", "500", "normal"),
+    ("Instrument Sans", "instrument-sans-latin-600-normal", "600", "normal"),
+    ("Instrument Serif", "instrument-serif-latin-400-normal", "400", "normal"),
+    ("Instrument Serif", "instrument-serif-latin-400-italic", "400", "italic"),
+    ("DM Mono", "dm-mono-latin-400-normal", "400", "normal"),
+    ("DM Mono", "dm-mono-latin-500-normal", "500", "normal"),
+]
+LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+PRELOAD = ["instrument-sans-latin-400-normal", "bricolage-grotesque-latin-opsz-normal"]
+FONT_HEAD = ''.join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in PRELOAD) + '<style>\n' + ''.join(
+    f'@font-face{{font-family:"{fam}";src:url("/fonts/{f}.woff2") format("woff2");font-weight:{w};font-style:{st};font-display:swap;unicode-range:{LATIN}}}\n'
+    for fam, f, w, st in FONTS) + '</style>'
+fontm=re.search(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]+">', head); FONT=fontm.group(0)
+head=head.replace(FONT, FONT_HEAD).replace("<title>Soren Ford Portfolio</title>","<title>Soren Ford | Web, Operations and Project Management</title>")
 html=f'''<!doctype html>
 <html lang="en">
 <head>
@@ -77,12 +95,10 @@ html=f'''<!doctype html>
 '''
 OUT.write_text(minify(html))
 
-# the self-hosted @font-face block, written once in soren-ford.html and copied into every other page
-fonts=re.search(r'<style>\n(/\* Self-hosted type.*?)\n/\* Three colour worlds', s, re.S)
 # the 404 page: standalone, but it borrows the site's aurora shader so the two never drift apart
 bg=re.search(r'var BG_FS = (\[.*?\]\.join\("\\n"\));', s, re.S)
-if bg and fonts:
-    page=(HERE/'404.html').read_text().replace('/*FONTS*/', fonts.group(1)).replace('/*BG_FS*/', bg.group(1))
+if bg:
+    page=(HERE/'404.html').read_text().replace('/*BG_FS*/', bg.group(1)).replace('<!--FONTS-->', FONT_HEAD)
     (OUT.parent/'404.html').write_text(minify(page))
     print('wrote', OUT.parent/'404.html')
 
@@ -90,8 +106,8 @@ if bg and fonts:
 from cases import CASES
 tok=re.search(r'(@property --night\{.*?)\nhtml\{transition', s, re.S)
 pal=re.search(r'var PALETTE = (\{.*?\n  \});', s, re.S)
-if bg and fonts and tok and pal:
-    tpl=(HERE/'work.html').read_text().replace('/*FONTS*/', fonts.group(1)).replace('/*TOKENS*/', tok.group(1)).replace('/*BG_FS*/', bg.group(1)).replace('/*PALETTE*/', pal.group(1))
+if bg and tok and pal:
+    tpl=(HERE/'work.html').read_text().replace('<!--FONTS-->', FONT_HEAD).replace('/*TOKENS*/', tok.group(1)).replace('/*BG_FS*/', bg.group(1)).replace('/*PALETTE*/', pal.group(1))
     # the look switch at the foot of every work page (the nav one lives in work.html)
     LOOKS=('    <div class="looks foot-looks wrap" role="group" aria-labelledby="looks-label"><span class="looks-label" id="looks-label">Restyle this whole site</span>'
            '<div class="look-track"><button class="look" type="button" data-dir="expressive" aria-pressed="true">Expressive</button>'

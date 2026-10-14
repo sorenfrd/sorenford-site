@@ -35,6 +35,7 @@ would make the copy a lie.
 ├── <32 hex chars>.txt      IndexNow key, served from the site root, never rename
 ├── work/<slug>/index.html  generated case study pages
 ├── media/work/             clips (mp4) and stills (webp) for the Work section and case studies
+├── fonts/                  the four typefaces, self-hosted (latin woff2 subsets)
 ├── PRODUCT.md              product context for design work, never deployed
 ├── .vercelignore           keeps src/ and this file off the live site
 ├── HANDOFF.md              this file, never deployed
@@ -66,6 +67,7 @@ the one place the readable source and this handoff are still visible.
 | `sitemap.xml` | The apex, `/work/` and the three case studies, each with a `lastmod`. Bump the dates when content changes. |
 | `src/work.html`, `src/cases.py` | The case study frame and its content. `build.py` copies the colour worlds, palettes and aurora shader in from the home source, so the pages never drift from it. |
 | `work/index.html`, `work/*/index.html` | Generated: the Work index at `/work/` and the case studies at `/work/eventide/`, `/work/content-insights/`, `/work/strata/`. Never edit. |
+| `fonts/` | Bricolage Grotesque (variable, with the optical-size axis), Instrument Sans 400/500/600, Instrument Serif regular and italic, DM Mono 400/500. Latin subsets from Fontsource, the same files Google Fonts served, SIL OFL licences alongside. `build.py` writes the `@font-face` rules and two preloads into every page's head from its `FONTS` list; `vercel.json` caches them for a year. `LICENSE.md` in the folder has the OFL notices. |
 | `media/work/` | The three project clips (`*-work.mp4` + poster `.webp`), the Eventide walkthrough and the case study stills. |
 | `llms.txt` | Plain-text summary for AI crawlers. |
 | `.well-known/security.txt` | RFC 9116 contact for security reports. `Expires` is 2027-10-10; bump it yearly or Cloudflare flags it again. |
@@ -73,7 +75,7 @@ the one place the readable source and this handoff are still visible.
 | `og.png` | Social share image, 1200x630. Rendered from the site's own aurora shader, particle type and fonts. The meta tags point at `og.png?v=2`; bump the number when the image changes so LinkedIn and others refetch it. |
 | `favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icons. |
 
-The page makes no external requests. The four typefaces are self-hosted from `fonts/` (latin WOFF2 subsets from Fontsource, licensed under the SIL OFL, licences alongside them). `vercel.json` serves `/fonts/*` as immutable for a year, so a changed font file needs a new filename.
+The page makes no external requests on load. Fonts are served from `/fonts`; the only third-party calls are the form submit and Vercel Analytics.
 
 ---
 
@@ -93,15 +95,18 @@ python3 src/build.py          # writes index.html
 `build.py` resolves its own paths, so it works from any working directory. Pass an
 output path as the first argument if you want it written somewhere else.
 
-`src/soren-ford.html` is the body: `<title>`, a one-line script, the font link, the
+`src/soren-ford.html` is the body: `<title>`, a one-line script, a Google Fonts link, the
 `<style>` block, then the markup and the main `<script>`. It has no doctype, no
 `<head>`, no `<body>`. That is deliberate, because it is also published directly as
 a Claude artifact for preview, and the artifact host supplies the page skeleton.
 
 `build.py` wraps it into a real document and injects everything that only matters in
 production: the long `<title>`, meta description, canonical, Open Graph and Twitter
-tags, `rel=me` links, the JSON-LD block, favicon links, and the two
-Vercel Analytics script tags before `</body>`.
+tags, `rel=me` links, the JSON-LD block, favicon links, and the two Vercel Analytics script
+tags before `</body>`. It also swaps the source's Google Fonts link for the self-hosted
+`@font-face` block and preloads (`FONT_HEAD`), which `src/work.html` and `src/404.html`
+receive through a `<!--FONTS-->` placeholder. The Google link stays in the source only so
+the artifact preview renders in the right faces.
 
 **Edit `src/soren-ford.html`, then run `src/build.py`. Never edit `index.html` by hand.**
 It is generated output and your changes will be overwritten on the next build. If you
@@ -698,9 +703,9 @@ HTML rather than being drawn.
   string can be masked) the frame loop watches its own cost: frames averaging over 50ms
   once the page is 2.5s old also switch to the still sky. Local Lighthouse after the change:
   desktop 100, mobile 99, TBT 0ms. Nothing changes on a machine with a GPU. The type is
-  self-hosted: `@font-face` rules in the source, Instrument Sans 400 and Bricolage Grotesque (the default
-  look) preloaded, and the Editorial and Engineered faces fetched with `document.fonts.load()` the
-  moment a pointer reaches a look switch.
+  self-hosted from `/fonts` (immutable for a year via `vercel.json`, so a changed file needs a new name):
+  Instrument Sans 400 and Bricolage Grotesque preloaded, the Editorial and Engineered faces fetched with
+  `document.fonts.load()` the moment a pointer reaches a look switch.
 - **Meta descriptions** must stay between 25 and 160 characters. Bing's live test flags
   anything longer as an error, and Semrush wants 100 to 130 so nothing is cut off on
   mobile; the homepage one is 121.
