@@ -1,11 +1,11 @@
 # Soren Ford
 
-> Web operations lead in Salt Lake City, Utah. Soren designs and builds websites, web apps and WordPress plugins and runs the projects, processes and platforms around them.
+> Web operations lead in Salt Lake City, Utah. Soren designs and builds websites, web apps, WordPress plugins and custom software and runs the projects, processes and platforms around them.
 
 ## What Soren does
 
 - Design: marketing sites, landing pages, event campaigns and small-business rebrands.
-- Build: websites, web apps and WordPress plugins in WordPress, Elementor, React, PHP and JavaScript, integrated with HubSpot, Salesforce, ticketing and payments.
+- Build: websites, web apps, WordPress plugins and custom software (integrations and internal tools) in WordPress, Elementor, React, PHP and JavaScript, integrated with HubSpot, Salesforce, ticketing and payments.
 - Projects: takes work from an undefined request through scope, timeline, vendors, launch and reporting.
 - Operations: release processes, written ownership, incident response, vendor and agency management, cost audits and cross-system data checks.
 - Product: oversaw a self-service microsite platform for roughly 1,000 users, including its rules, documentation, migration and support playbook.
