@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capability scales. Accountability doesn’t. | Soren Ford</title>
+<meta name="description" content="An operations lead on AI agents, release processes and ownership, and why capability scales while accountability doesn’t.">
+<meta name="author" content="Soren Ford">
+<meta name="theme-color" content="#060A18">
+<meta property="og:title" content="Capability scales. Accountability doesn’t.">
+<meta property="og:site_name" content="Soren Ford">
+<meta property="og:description" content="An operations lead on AI agents, release processes and ownership, and why capability scales while accountability doesn’t.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-10-15T09:00:00-06:00">
+<meta property="article:author" content="https://sorenford.com/">
+<meta property="og:url" content="https://sorenford.com/writing/accountability-does-not-scale/">
+<meta property="og:image" content="https://sorenford.com/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="alternate" type="application/rss+xml" title="Writing by Soren Ford" href="https://sorenford.com/writing/feed.xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sorenford.com/writing/accountability-does-not-scale/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://sorenford.com/writing/accountability-does-not-scale/#article","headline":"Capability scales. Accountability doesn’t.","description":"An operations lead on AI agents, release processes and ownership, and why capability scales while accountability doesn’t.","url":"https://sorenford.com/writing/accountability-does-not-scale/","mainEntityOfPage":"https://sorenford.com/writing/accountability-does-not-scale/","datePublished":"2026-10-15T09:00:00-06:00","dateModified":"2026-10-15T09:00:00-06:00","author":{"@type":"Person","@id":"https://sorenford.com/#person","name":"Soren Ford","url":"https://sorenford.com/"},"publisher":{"@type":"Person","@id":"https://sorenford.com/#person","name":"Soren Ford","url":"https://sorenford.com/"},"image":"https://sorenford.com/og.png","wordCount":2880,"inLanguage":"en-US","isPartOf":{"@id":"https://sorenford.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sorenford.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://sorenford.com/writing/"},{"@type":"ListItem","position":3,"name":"Capability scales. Accountability doesn’t.","item":"https://sorenford.com/writing/accountability-does-not-scale/"}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Serif";src:url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Serif";src:url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Mono";src:url("/fonts/dm-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Mono";src:url("/fonts/dm-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script>if (location.hostname === "sorenford.com") {
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag("js", new Date());
+gtag("config", "G-0TXPWJR306");
+var ga = document.createElement("script"); ga.async = true;
+ga.src = "https://www.googletagmanager.com/gtag/js?id=G-0TXPWJR306";
+document.head.appendChild(ga);
+}</script>
+<script>(function(){ var d = null; try { d = sessionStorage.getItem("sf-look"); } catch(e){}
+if (d === "editorial" || d === "engineered") document.documentElement.setAttribute("data-theme", d); })();</script>
+<style>@property --night{syntax:"<color>";inherits:true;initial-value:#060A18}@property --night-2{syntax:"<color>";inherits:true;initial-value:#0B1332}@property --text{syntax:"<color>";inherits:true;initial-value:#EEF2FF}@property --soft{syntax:"<color>";inherits:true;initial-value:#BAC4E2}@property --faint{syntax:"<color>";inherits:true;initial-value:#6F7BA3}@property --glow{syntax:"<color>";inherits:true;initial-value:#4DFFC3}@property --on-glow{syntax:"<color>";inherits:true;initial-value:#04120D}@property --scrim{syntax:"<color>";inherits:true;initial-value:#060A18}:root{--night:#060A18;--night-2:#0B1332;--text:#EEF2FF;--soft:#BAC4E2;--faint:#6F7BA3;--glow:#4DFFC3;--on-glow:#04120D;--sky:#46C8FF;--violet:#A07BFF;--scrim:#060A18;--wash-a:rgba(77,255,195,.13);--wash-b:rgba(160,123,255,.14);--panel:rgba(255,255,255,.045);--panel-line:rgba(255,255,255,.12);--display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--body:"Instrument Sans","Helvetica Neue",Arial,system-ui,sans-serif;--mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;--gutter:clamp(16px,4.6vw,80px);--radius:18px;--pill:999px;--h-weight:800;--h-track:-.035em;--h-scale:1;--h-lead:1;--measure:46ch;--lead:1.55;--space:1;--base:13px;--s1:clamp(3rem,6.4vw,5.6rem);--s2:clamp(1.9rem,3.7vw,3.2rem);--s3:clamp(1.3rem,2.2vw,1.9rem);--s4:clamp(1rem,1.25vw,1.15rem);--s5:.82rem;--sw:800;--st:-.04em;--sl:.95}html[data-theme="editorial"]{--night:#140A16;--night-2:#1E1746;--text:#F8EFE6;--soft:#DCC5C1;--faint:#9A8196;--glow:#FF8FA3;--on-glow:#2B0713;--sky:#FFB07A;--violet:#8F8CFF;--scrim:#140A16;--wash-a:rgba(255,143,163,.15);--wash-b:rgba(143,140,255,.15);--display:"Instrument Serif",Georgia,"Times New Roman",serif;--radius:5px;--pill:5px;--h-weight:400;--h-track:-.012em;--h-scale:1.1;--h-lead:1.02;--measure:40ch;--lead:1.72;--space:1.08;--base:17px;--s1:clamp(3.4rem,7.4vw,6.6rem);--s2:clamp(2.1rem,4.2vw,3.7rem);--s3:clamp(1.35rem,2.4vw,2.1rem);--s4:clamp(1rem,1.25vw,1.18rem);--s5:.8rem;--sw:400;--st:-.012em;--sl:1.02}html[data-theme="engineered"]{--night:#0F0A07;--night-2:#0C2A2E;--text:#F6F1E6;--soft:#D3C8B3;--faint:#8C8672;--glow:#FFB347;--on-glow:#241200;--sky:#3FD9C4;--violet:#FF6B3D;--scrim:#0F0A07;--wash-a:rgba(255,179,71,.14);--wash-b:rgba(63,217,196,.11);--display:var(--mono);--body:var(--mono);--radius:2px;--pill:3px;--h-weight:500;--h-track:-.005em;--h-scale:.62;--h-lead:1.22;--measure:58ch;--lead:1.5;--space:.94;--base:10px;--s1:clamp(2rem,3.9vw,3.4rem);--s2:clamp(1.5rem,2.7vw,2.3rem);--s3:clamp(1.15rem,1.8vw,1.55rem);--s4:clamp(.98rem,1.2vw,1.1rem);--s5:.84rem;--sw:500;--st:0em;--sl:1.22}*,*::before,*::after{box-sizing:border-box}a,button{touch-action:manipulation}html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;color-scheme:dark;overflow-x:clip;scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}body{margin:0;color:var(--text);font-family:var(--body);font-size:17px;line-height:var(--lead);overflow-x:clip;-webkit-font-smoothing:antialiased;background:var(--night)}::selection{background:color-mix(in srgb,var(--glow) 32%,transparent);color:var(--text)}h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}h1,h2{font-family:var(--display);font-weight:var(--h-weight);letter-spacing:var(--h-track);line-height:var(--h-lead);text-wrap:balance}:focus-visible{outline:3px solid var(--glow);outline-offset:4px;border-radius:6px}.skip{position:fixed;left:16px;top:12px;z-index:30;padding:.7em 1.1em;border-radius:var(--pill);background:var(--text);color:var(--night);font-family:var(--display);font-weight:700;text-decoration:none;transform:translateY(-160%);transition:transform .2s ease}.skip:focus-visible{transform:none}main:focus,main:focus-visible{outline:none}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}.page{position:relative;z-index:1}.wrap{padding-inline:var(--gutter);max-width:1500px;margin-inline:auto}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;white-space:nowrap;cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;border-radius:var(--pill);padding:.95em 1.7em;border:1.5px solid transparent;transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .25s,color .25s,border-color .25s}.btn:active{transform:scale(.97)}.btn-glow{background:var(--glow);color:var(--on-glow)}.btn-glow:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn-line{background:transparent;color:var(--text);border-color:rgba(238,242,255,.55)}.btn-line:hover{background:var(--text);color:var(--night);border-color:var(--text)}.btn-sm{font-size:.95rem;padding:.7em 1.35em}.arr{width:1em;height:1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav{position:fixed;left:0;right:0;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)}.nav::before{content:"";position:absolute;left:0;right:0;top:-200px;bottom:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--scrim) 74%,transparent);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid var(--panel-line);opacity:0;transition:opacity .35s ease}.nav.stuck::before{opacity:1}.nav-in{display:flex;align-items:center;gap:clamp(16px,3vw,40px);height:68px}.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none;margin-right:auto;white-space:nowrap;transition:color .2s}.brand:hover{color:var(--glow)}.nav-back{display:inline-flex;align-items:center;gap:.45em;font-size:.95rem;color:var(--soft);text-decoration:none;min-height:44px;padding:0 6px;transition:color .2s}.nav-back .arr{transform:scaleX(-1)}.nav-back:hover{color:var(--text)}.nav-sentinel{position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none}.case-top{min-height:92vh;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(clamp(16px,1.6vw,24px)*var(--space));padding-block:120px clamp(40px,6vh,72px)}.case-top h1{font-size:calc(clamp(3rem,7.4vw,7.2rem)*var(--h-scale));letter-spacing:calc(var(--h-track) - .01em);line-height:.96}.deck{color:var(--soft);font-size:clamp(1.15rem,1.6vw,1.5rem);max-width:34ch;line-height:1.4}.deck.sub{font-size:clamp(1.02rem,1.2vw,1.15rem);max-width:var(--measure);line-height:var(--lead)}.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,3vw,48px);max-width:1040px;margin-top:clamp(10px,1.4vw,20px);border-top:1px solid var(--panel-line);padding-top:18px}.rec dt{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--soft);margin-bottom:6px}.rec dd{font-size:1rem;color:var(--text);line-height:1.45}.case-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.frame{position:relative;border-radius:var(--radius);overflow:hidden;background:#04060D;border:1px solid var(--panel-line);box-shadow:0 40px 90px -40px rgba(0,0,0,.85),0 12px 30px -18px rgba(0,0,0,.6)}.frame img,.frame video{display:block;width:100%;height:auto}.frame.light img,.frame.light video{filter:brightness(.88) contrast(1.04)}figcaption{margin-top:14px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--soft);line-height:1.6;max-width:72ch}.case-hero{max-width:1320px}.play{position:absolute;right:14px;bottom:14px;appearance:none;cursor:pointer;min-height:34px;padding:0 13px;border-radius:var(--pill);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.03em;color:#EEF2FF;background:rgba(4,6,13,.72);border:1px solid rgba(255,255,255,.18);opacity:.8;transition:opacity .3s,background-color .2s}.frame:hover .play,.play:focus-visible,.play[data-held]{opacity:1}.play:hover{background:rgba(4,6,13,.92)}@media (hover:none){.play{opacity:1;min-height:44px;padding:0 16px}}.case-hero video{aspect-ratio:16/10;object-fit:cover}.foot a{display:inline-block;padding-block:12px}.case-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,68ch) minmax(0,1fr);row-gap:0;padding-block:clamp(72px,9vw,140px) clamp(40px,5vw,80px)}.case-body > *{grid-column:2}.case-body h2{font-size:calc(clamp(1.7rem,2.7vw,2.6rem)*var(--h-scale));margin:clamp(56px,6vw,88px) 0 18px}.case-body h2:first-child{margin-top:0}.case-body p{color:var(--soft);font-size:clamp(1.05rem,1.2vw,1.16rem);margin-bottom:1.1em;max-width:68ch}.case-body p strong{color:var(--text);font-weight:600}.case-body code{font-family:var(--mono);font-size:.9em;color:var(--text)}.case-body .lead{color:var(--text);font-size:clamp(1.2rem,1.6vw,1.45rem);line-height:1.5}.case-body figure{margin:clamp(36px,4vw,56px) 0}.case-body figure.wide{grid-column:1 / -1;width:min(100%,1180px);justify-self:center}.pair{grid-column:1 / -1 !important;width:min(100%,1180px);justify-self:center;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);margin:clamp(36px,4vw,56px) 0}.pair figure{margin:0}.pair.phones{width:min(100%,720px)}.pair.phones .frame{border-radius:calc(var(--radius) + 10px)}.facts{display:grid;gap:0;margin:8px 0 1.4em;border-top:1px solid var(--panel-line)}.facts li{padding:16px 0;border-bottom:1px solid var(--panel-line);color:var(--soft);font-size:1.03rem;line-height:1.55}.facts b{font-family:var(--display);font-weight:700;letter-spacing:-.015em;color:var(--text)}html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}.note{font-family:var(--mono);font-size:13px !important;color:var(--soft) !important;line-height:1.7}.case-next{padding-block:clamp(48px,6vw,96px) clamp(40px,5vw,72px);border-top:1px solid var(--panel-line);margin-top:clamp(24px,3vw,48px)}.case-next a{display:inline-flex;align-items:baseline;gap:.3em;font-family:var(--display);font-weight:var(--h-weight);letter-spacing:var(--h-track);line-height:1;font-size:calc(clamp(2.6rem,7vw,6.4rem)*var(--h-scale));text-decoration:none;transition:color .25s,gap .45s cubic-bezier(.16,1,.3,1)}.case-next a .arr{width:.6em;height:.6em;stroke-width:1.6}.case-next a:hover{color:var(--glow);gap:.45em}.case-next p{margin-top:16px;color:var(--soft);max-width:var(--measure)}.looks{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.looks-label{font-family:var(--body);font-size:.95rem;font-weight:500;color:var(--soft)}.look-track{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:var(--pill);border:1px solid var(--panel-line);background:color-mix(in srgb,var(--night) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.look{appearance:none;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:0 1.05em;border:0;border-radius:var(--pill);background:transparent;line-height:1.1;color:var(--soft);transition:color .25s,background-color .25s,transform .3s cubic-bezier(.16,1,.3,1)}.look[data-dir="expressive"]{font-family:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:-.02em}.look[data-dir="editorial"]{font-family:"Instrument Serif",Georgia,serif;font-size:1.22rem}.look[data-dir="engineered"]{font-family:"DM Mono",ui-monospace,Menlo,monospace;font-weight:500;font-size:.94rem}.look:hover{color:var(--text);background:color-mix(in srgb,var(--text) 9%,transparent)}.look:active{transform:scale(.97)}.look[aria-pressed="true"]{color:var(--night);background:var(--text)}.look:focus-visible{outline:2px solid var(--glow);outline-offset:2px}.nav-looks{display:none}.nav-looks .look{min-height:36px;padding:0 .85em}.nav-looks .look[data-dir="expressive"]{font-size:.92rem}.nav-looks .look[data-dir="editorial"]{font-size:1.1rem}.nav-looks .look[data-dir="engineered"]{font-size:.84rem}@media (min-width:1080px){.nav-looks{display:flex}}.foot-looks{padding-block:clamp(36px,4vw,56px) 4px;border-top:1px solid var(--panel-line)}@media (prefers-reduced-motion:reduce){.look{transition:none}}@media (max-width:820px){.looks{align-items:stretch;width:100%}.look-track{display:grid;grid-template-columns:auto auto auto;justify-content:stretch}.look{min-height:44px;justify-content:center;padding:0 .55em}}@media (max-width:380px){.look{padding:0 .4em}.look[data-dir="expressive"]{font-size:.95rem}.look[data-dir="editorial"]{font-size:1.12rem}.look[data-dir="engineered"]{font-size:.86rem}}.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding-block:28px max(36px,env(safe-area-inset-bottom,0px));color:var(--faint);font-size:.95rem}.foot a{color:var(--soft);text-underline-offset:.25em;text-decoration-color:var(--glow)}.foot a:hover{color:var(--text)}.work-list{display:grid;gap:clamp(80px,10vw,150px);padding-block:clamp(40px,5vw,72px) clamp(72px,9vw,140px)}.work-top{min-height:0;padding-top:clamp(240px,34vh,360px)}.work-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3.4vw,56px)}.work-item{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(22px,2.4vw,32px);align-items:start}.work-item:first-child{grid-column:1 / -1}.work-item:first-child .frame{width:100%;max-width:min(1200px,calc((100vh - 170px) * 1.6));margin-inline:auto}.work-item .frame video{aspect-ratio:16/10;object-fit:cover}.frame-link{position:absolute;inset:0;z-index:1}.frame .play{z-index:2}.work-copy{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(16px*var(--space))}.work-copy > div{display:flex;flex-direction:column;align-items:flex-start;gap:calc(14px*var(--space))}.work-item:first-child .work-copy{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,3.4vw,56px)}.work-item:first-child .rec{margin-top:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.work-copy h2{font-size:calc(clamp(1.7rem,2.4vw,2.4rem)*var(--h-scale))}.work-item:first-child .work-copy h2{font-size:calc(clamp(2rem,3.2vw,3.2rem)*var(--h-scale))}.work-copy h2 a{text-decoration:none;transition:color .2s}.work-copy h2 a:hover{color:var(--glow)}.work-copy p{color:var(--soft);font-size:clamp(1rem,1.15vw,1.12rem);max-width:var(--measure)}.work-copy .rec{grid-template-columns:1fr;gap:10px;margin-top:2px;padding-top:14px;width:100%}.work-copy .rec div{display:grid;grid-template-columns:10.5ch 1fr;gap:12px;align-items:baseline}.work-copy .rec dt{margin:0}.work-copy .rec dd{font-size:.98rem}.work-go{display:inline-flex;align-items:center;gap:.5em;font-family:var(--display);font-weight:700;letter-spacing:-.01em;font-size:1.04rem;margin-top:4px;min-height:44px;text-decoration:underline;text-decoration-color:var(--glow);text-decoration-thickness:2px;text-underline-offset:.32em;transition:color .2s,gap .35s cubic-bezier(.16,1,.3,1)}.work-go:hover{color:var(--glow);gap:.75em}.essay-top h1{max-width:13ch;font-size:calc(clamp(2.8rem,5.2vw,5.8rem)*var(--h-scale))}.essay-top .deck{max-width:46ch}.byline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:clamp(6px,1vw,14px);padding-top:18px;border-top:1px solid var(--panel-line);max-width:1040px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--soft)}.byline b{font-weight:500;color:var(--text)}.essay-body{grid-template-columns:minmax(0,1fr) minmax(0,64ch) minmax(0,1fr)}.essay-body p{color:color-mix(in srgb,var(--text) 72%,var(--soft));font-size:clamp(1.1rem,1.3vw,1.24rem);line-height:calc(var(--lead) + .08);margin-bottom:1.15em;max-width:64ch}.essay-body .lead{color:var(--text);font-family:var(--display);font-weight:var(--h-weight);letter-spacing:var(--h-track);line-height:1.2;font-size:calc(clamp(1.6rem,2.5vw,2.3rem)*var(--h-scale));margin-bottom:.9em;text-wrap:balance}.essay-body h2{margin-top:clamp(64px,7vw,104px)}.essay-body a{text-decoration-color:var(--glow);text-decoration-thickness:1.5px;text-underline-offset:.22em;transition:color .2s}.essay-body a:hover{color:var(--text)}.essay-list{display:grid;padding-block:clamp(24px,3vw,48px) clamp(72px,9vw,140px)}.essay-item{border-top:1px solid var(--panel-line)}.essay-item:last-child{border-bottom:1px solid var(--panel-line)}.essay-item a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26ch);gap:14px clamp(24px,4vw,72px);align-items:start;padding-block:clamp(28px,3.4vw,48px);text-decoration:none}.essay-item h2{font-size:calc(clamp(1.9rem,3.6vw,3.6rem)*var(--h-scale));max-width:18ch;transition:color .25s}.essay-item a:hover h2{color:var(--glow)}.essay-item p{color:var(--soft);font-size:clamp(1rem,1.15vw,1.12rem);max-width:var(--measure);margin-top:14px}.essay-item .byline{flex-direction:column;border:0;padding:0;margin:4px 0 0;gap:6px;font-size:12.5px;max-width:none}@media (max-width:820px){.essay-body, .essay-body p{font-size:1.06rem}.essay-body .lead{font-size:calc(1.5rem*var(--h-scale))}.essay-item a{grid-template-columns:minmax(0,1fr)}.essay-item .byline{flex-direction:row;gap:6px 18px}}@media (min-width:821px) and (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--ri,0)*80ms)}.rv.in{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.btn,.nav::before,.play,.case-next a,.work-go{transition:none}}@media (max-width:820px){:root{--stage:max(40svh,240px)}html[data-theme="engineered"]{--h-scale:.8}.nav::before{background:color-mix(in srgb,var(--scrim) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.nav-in{height:64px;gap:14px}.nav .btn-sm{min-height:40px;padding:0 16px;font-size:.84rem}.case-top{min-height:0;justify-content:flex-start;padding-block:calc(var(--stage) + 24px) 36px;gap:18px}.case-top h1{font-size:calc(clamp(2.6rem,13vw,4rem)*var(--h-scale))}.deck{font-size:1.1rem}.rec{grid-template-columns:1fr;gap:14px}.case-cta .btn{flex:1 1 auto}.frame{border-radius:min(var(--radius),12px)}.case-body{grid-template-columns:minmax(0,1fr);padding-block:64px 32px}.case-body > *,.case-body figure.wide,.pair{grid-column:1 !important;width:100%}.case-body p{font-size:1.02rem}.case-body .lead{font-size:1.15rem}.pair{grid-template-columns:1fr;gap:28px}.pair.phones{grid-template-columns:1fr 1fr;gap:14px}.pair.phones figcaption{font-size:12.5px}.case-next a{font-size:calc(clamp(2.2rem,11vw,3.4rem)*var(--h-scale))}.work-list{gap:64px;padding-block:24px 72px}.work-list{grid-template-columns:minmax(0,1fr)}.work-item{row-gap:22px}.work-item:first-child .work-copy{grid-template-columns:minmax(0,1fr)}.work-copy h2{font-size:calc(clamp(1.5rem,6.4vw,2.1rem)*var(--h-scale))}.work-copy p{font-size:1rem}}@media (max-width:380px){.nav .btn-sm{padding:0 12px}}</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="pts" aria-hidden="true"></canvas>
+<div class="page">
+<a class="skip" href="#top">Skip to content</a>
+<span class="nav-sentinel" id="nav-sentinel" aria-hidden="true"></span>
+<header class="nav">
+<div class="wrap nav-in">
+<a class="brand" href="/">Soren Ford</a>
+<a class="nav-back" href="/writing/"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg><span>Writing</span></a>
+<div class="looks nav-looks" role="group" aria-label="Restyle this whole site"><div class="look-track"><button class="look" type="button" data-dir="expressive" aria-pressed="true">Expressive</button><button class="look" type="button" data-dir="editorial" aria-pressed="false">Editorial</button><button class="look" type="button" data-dir="engineered" aria-pressed="false">Engineered</button></div></div>
+<a class="btn btn-glow btn-sm" href="/#contact">Say hello</a>
+</div>
+</header>
+<main id="top" tabindex="-1" data-mark="table">
+<section class="case-top essay-top wrap">
+<h1>Capability scales. Accountability doesn’t.</h1>
+<p class="deck">We spend a lot of time measuring what these systems can do and much less time deciding who’s allowed to let them do it.</p>
+<p class="byline"><b>Soren Ford</b><time datetime="2026-10-15">October 15, 2026</time><span>13 minute read</span></p>
+</section>
+<article class="case-body essay-body wrap">
+<p class="lead">It’s 4:52 on a Friday, and a page is down.</p>
+<p>Not the homepage. One operator’s page, on a platform of about a thousand sites running on a shared template. The operator has a prospect arriving Monday who was sent the link. They don’t know what a template is. They know their page is broken and that it worked on Wednesday.</p>
+<p>I’ve been the person whose phone rings at that moment. The questions aren’t the ones you’d expect. Nobody is wondering whether the problem is technically solvable. On a platform like this, the fix is usually small, and someone can almost always work it out. The questions are harder: Who’s allowed to touch production at 4:52 on a Friday? Was the change that broke the page approved, and by whom? Will fixing this page affect the other thousand? Who tells the operator what happened, and what can they promise? If the fix causes another problem, who answers for it on Monday morning?</p>
+<p>I built the web operations function at a national organization from scratch. That meant writing the documents that answer those questions: a release process, a support playbook, and an accountability document specifying who may make each kind of change and who must approve it. I also build with coding agents every day, on my own products and at work. Doing both has made one gap hard to ignore: we spend a lot of time measuring what these systems can do and much less time deciding who’s allowed to let them do it.</p>
+<h2>Two conversations</h2>
+<p>The public conversation about AGI is largely a conversation about intelligence: how capable systems are, how quickly that capability is growing, and which tasks they will take on next. When the conversation turns to work, it often treats a job as a sequence of thinking tasks, each with an input and an output, that a sufficiently capable model could perform one by one.</p>
+<p>Inside an operations function, intelligence is rarely the bottleneck. I can’t remember an incident where nobody could work out what to do. Usually nobody knew whether they were allowed to act, or the person with authority couldn’t be reached, or the change hadn’t been approved and the approver had gone home, or two people each thought the other owned it. The fix was obvious. The authority to make it wasn’t.</p>
+<p>The word that connects these problems is ownership. The owner of a change is the person who agrees in advance to answer for it when it goes wrong. That sounds simple until you ask what exactly they’re agreeing to own: the change itself, the risk it creates, or the decision to let someone else make changes like it. The documents I wrote were meant to make those relationships explicit. Leave ownership implicit, and 4:52 on a Friday is when you find out everyone was working from a different assumption.</p>
+<h2>Three documents</h2>
+<p>The release process defines who may change production and under what conditions. In the version I wrote, a change moves through named stages, each with a condition that must be met and a person responsible for confirming it. The change has to be tested outside production and reviewed by someone other than its author. There are windows when changes may go out and windows when they may not; late Friday afternoon is one of the latter, for the reason this essay opens with. A change to the template shared by every site needs different approval from a change to one site because its blast radius is larger. And every change records who made it, so when a page breaks on Friday, someone can trace what went out on Thursday and ask the right person.</p>
+<p>Now put an agent in that process. It can make the change, run the tests, and review another agent’s work. In my experience that review can be better than a tired human’s. But the agent can’t be the person named in the process. Each stage is a gate where someone confirms that a condition has been met and accepts responsibility for that judgment. An agent can produce evidence that the condition is met; it can’t be the one who answers for accepting it. If an agent confirms its own gates, the process has no gates. I’ve seen people build exactly that and call it automation.</p>
+<p>The support playbook defines who gets called and what they may say. It routes problems to the right people and separates promises support can make from commitments reserved for whoever owns the system. Support could tell an operator their page would be fixed. It couldn’t say when, or how, or promise anything beyond the fix, because those are commitments someone has to be able to keep, and the person on the phone didn’t have that authority.</p>
+<p>An agent can be an excellent first responder. It’s patient, it has read the playbook, and it never forgets to log a ticket. It can also make a promise without understanding what that promise commits the organization to. The playbook exists to limit who may commit the organization to what, and an agent should be subject to the same limits. But it can’t be left to invent those limits in the moment. Someone has to decide in advance which commitments it may make, what evidence it needs, and when it has to stop and escalate.</p>
+<p>The accountability document is the one I’d keep if I could keep only one. It’s a table. Each row is a kind of change the platform can undergo: content on one site or all sites, templates, integrations, domains, access. For each row, it lists who may propose, make, and approve the change, and who must be notified. Writing it was the most useful thing I did in that role, for an embarrassing reason: before it existed, everyone believed they knew the answers. When I wrote them down and circulated the table, about a third were disputed. Two people each thought the other approved template changes. Nobody thought they owned domain changes. What the document actually did was show where accountability didn’t exist, and force someone to decide.</p>
+<p>An agent adds a new question to that table: may an agent make this kind of change, and if so, under whose authority? An agent making a content change to one site under the name of the person who requested it is an ordinary tool, like a text editor that types faster. The template row is harder. Suppose an agent is asked to fix a spacing problem on one operator’s page. It correctly traces the problem to the shared template and fixes it there. The spacing is now correct on a thousand sites, along with whatever else the edit changed. Nobody approved a template change, because nobody asked for one. The agent did better technical work than someone who patched the single page would have, but it also made a change that required a named approver, and that cell in the table is empty.</p>
+<h2>Consent and liability</h2>
+<p>That change skipped two questions and left a third for later. The first is authority to act: may this person or agent edit the template at all? That’s a permission, and permissions can be granted to almost anything; a deploy key has one. The second is authorization to accept risk on behalf of the people affected. The template effectively serves a thousand operators and the organization whose name is on the domain. Approval records that someone with standing to consent on their behalf has accepted the risk. That standing comes from a contract, an org chart, or an established working relationship, and it belongs to a person because the affected parties need someone they can hold to the decision. An agent can be given the permission in a minute. I don’t know of any process that gives it the relationship.</p>
+<p>The third question is who bears the cost if something goes wrong. An organization can delegate authority to act without delegating authority to accept risk, and it can delegate both without transferring liability. Where the financial cost lands is a matter for contracts, insurance, and lawyers. The operational question is simpler: someone has to decide what happens next and answer for that decision, and the documents should name who that is before it’s needed. In practice that’s often more than one person: someone who can authorize the risk, someone responsible for the system boundaries, and someone who responds when those boundaries fail.</p>
+<p>Here’s the case the table doesn’t settle. Suppose the rules are careful: an agent may make reversible content changes to individual sites and nothing else. It replaces an image on one operator’s page, within scope. But the image is also used by the shared template, a dependency nobody fully understood on an inherited platform. A thousand sites show a broken image for the twenty minutes it takes someone to notice and roll back the change. The rollback works, but nothing brings back those twenty minutes, or the screenshot a prospect took in minute twelve. Who owned that risk? It would be convenient to say the person who set the scope. But they believed a single-site change would affect only one site. The scope was only as reliable as the classification underneath it, and the classification was wrong. Blaming whoever wrote the rule wouldn’t solve anything; it would just give the failure a name. The organization needs to decide who is responsible for classifying changes, who maintains the map of shared dependencies, and who authorizes autonomous access on the strength of that map. If those are different people, the handoff between them has to be explicit before the agent is deployed. The agent did what it was allowed to do, and a more capable agent would have done exactly the same thing.</p>
+<h2>The objection</h2>
+<p>The obvious objection is that accountability has simply moved up the chain: the agent can’t own the change, so the person who deployed it does. That’s how tools have always worked; nobody holds a compiler accountable. I agree with all of that. My concern is the assumption that comes with it: that naming a person settles how much responsibility that person can meaningfully carry.</p>
+<p>Before agents, the number of production changes an organization could make was limited, in part, by the number of people able to make them. Those people could also own their work, so the number of changes and the number of people responsible for them stayed fairly close. Agents loosen that constraint. One person can now authorize a system that makes far more changes than they could ever review. The number of outputs grows; the number of people able to take responsibility for them doesn’t grow at the same rate. Capability scales. Accountability doesn’t.</p>
+<p>Suppose you do everything right. Every agent has a named owner, the table is complete, and scopes are tight. The owner of the single-site content scope may still be responsible for hundreds of changes a day across a thousand sites. In the old release process, approval meant someone had looked at the change. At that volume, nobody has looked at every change. So what does the owner actually own? I think the owner owns the conditions the agent operates under: the boundary of the scope, evidence that the boundary is holding, a clear point where the system must stop, and a recovery path for when it fails. The agent’s actions need to be bounded, reversible where possible, logged, and classified against the dependencies the platform really has, which aren’t always the ones anyone wrote down. That’s closer to running a system you can’t inspect one action at a time, which is a different job from the one the release process was written for. I’d say that plainly in the documents. Otherwise the organization keeps the old accountability model on paper while quietly removing the conditions that made it meaningful.</p>
+<p>A more sweeping objection is that a capable enough system will make the organization itself unnecessary: no release process because the system doesn’t make mistakes, no owner because there’s nobody left to answer to. I don’t find this persuasive, and my reason has nothing to do with how capable systems might become. The operator whose page is down is still there. So is the prospect, and so is the contract requiring the organization to keep the page up. Even if failures became vanishingly rare, someone would still have to decide what the organization promises, which risks it accepts, and what happens when a promise isn’t kept. Automating the work doesn’t make those obligations disappear, and they’re a separate question from intelligence.</p>
+<h2>What the redesign looks like</h2>
+<p>Running a platform that had to survive without its author forced me to think about these questions before any agent arrived. I’d start with three principles, written into the same documents that already govern production work.</p>
+<p>First, classify changes by blast radius and reversibility, regardless of who makes them. A change to one site’s content that preserves what it replaces may be safe for an agent to make under the name of whoever requested it. A change to the shared template is a different class and needs an identified owner and approver. The classification has to come from the platform’s real dependencies. The image swap in the earlier example looked like a one-site change. It wasn’t. If the system can’t reliably tell a local change from a shared one, it isn’t ready to grant autonomous permission for that class of change, and hoping the agent reasons its way through the problem won’t make it ready.</p>
+<p>Second, make changes reversible by default. Every fix in <a href="/work/strata/">a site-audit plugin I build</a> saves what it replaces, and I hold the platform to the same rule because it changes what approval means: approving a change that can be undone in a minute is different from approving one that can’t. Reversibility lets an owner authorize more low-risk changes without reviewing each one, provided the rollback is tested and someone can see when it’s needed. It has limits. The twenty minutes still happened, and some consequences can’t be rolled back. What it does is cap how long a failure lasts and give the owner a recovery path they can describe before anything breaks.</p>
+<p>The third principle is about scope. A common pattern is to let an agent do whatever its operator can do, under that person’s login, so every change carries the authority of whoever happened to be using it. That’s the compiler model from earlier, and it holds for a compiler because its behavior for a given input is narrow enough that the operator can fairly be said to intend the result. An agent chooses among actions across situations nobody listed in advance. That flexibility is the point, but it means the operator can’t be presumed to intend everything it does. The person who asked for a spacing fix didn’t ask for a template change, and the agent made one anyway. So every agent needs a defined scope with a named owner, and the scope has to be enforceable. It should block actions outside the permitted class and record what the agent did. It also has to say when uncertainty means stop and ask. Then it has to be tested. Before an agent gets autonomous permission for a class of change, someone should have watched it get blocked when it tried to step outside that class, and watched a rollback work on a realistic failure.</p>
+<p>None of this needs sophisticated documents. Mine were checklists. Their value was that they existed, that people argued over them, and that the arguments ended in an actual decision about who could do what. Filling in every cell for the sake of completeness misses the point; a name beside a permission isn’t a control if that person has no way to understand or limit the risk. When an agent arrives, these documents are among the few places an organization has written down who owns what. Without them, the agent gets deployed into the gaps, the same gaps that turn a small website problem into a Friday-afternoon crisis.</p>
+<p>This is human work. The people who write release processes almost never appear in the AGI conversation about the future of work. They should be at the center of it. If you want to know how quickly an organization can adopt AI, ask to see its release process. Then ask whether it knows which changes an agent can make, how those limits are enforced, and who has to act when they fail.</p>
+<h2>Friday</h2>
+<p>I’ll put the argument down and go back to the page.</p>
+<p>It got fixed. It usually does. Once I was looking at the right thing, the fix took a few minutes. What I remember is the ten minutes before that: working out whether I was the right person to intervene, whether I’d approved the change that broke it, and what I was allowed to tell the operator in the meantime. An agent could have made the fix in the time it took me to find my laptop. It couldn’t have shortened those ten minutes.</p>
+<p>Those ten minutes are the job, and there are about to be many more of them per person. The phone still rings at 4:52, and the person on the other end still wants a name.</p>
+</article>
+<nav class="case-next wrap" aria-label="Read next">
+<a href="/work/">Work<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+<p>An event platform, a content dashboard and a WordPress plugin, each built start to finish.</p>
+</nav>
+<div class="looks foot-looks wrap" role="group" aria-labelledby="looks-label"><span class="looks-label" id="looks-label">Restyle this whole site</span><div class="look-track"><button class="look" type="button" data-dir="expressive" aria-pressed="true">Expressive</button><button class="look" type="button" data-dir="editorial" aria-pressed="false">Editorial</button><button class="look" type="button" data-dir="engineered" aria-pressed="false">Engineered</button></div></div>
+<footer class="foot wrap">
+<span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>
+<span><a href="/writing/">All writing</a> &middot; <a href="/work/">Work</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a></span>
+</footer>
+</main>
+</div>
+<script>(function(){
+"use strict";
+var root = document.documentElement, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var look = root.getAttribute("data-theme") || "expressive";
+var navEntry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+if (!location.hash && (!navEntry || navEntry.type !== "back_forward")){
+var toTop = function(){ window.scrollTo({ top:0, left:0, behavior:"instant" }); };
+toTop(); addEventListener("load", toTop);
+}
+var navEl = document.querySelector(".nav");
+if ("IntersectionObserver" in window) new IntersectionObserver(function(en){ navEl.classList.toggle("stuck", !en[0].isIntersecting); }).observe(document.getElementById("nav-sentinel"));
+else navEl.classList.add("stuck");
+[].forEach.call(document.querySelectorAll(".frame video"), function(v){
+var b = v.parentNode.querySelector(".play");
+if (!b) { v.setAttribute("controls", ""); return; }
+var wait = reduce || !("IntersectionObserver" in window);
+if (wait){ b.setAttribute("data-held", ""); b.textContent = "Play"; }
+b.hidden = false;
+b.addEventListener("click", function(){ var held = !b.hasAttribute("data-held");
+if (held) b.setAttribute("data-held", ""); else b.removeAttribute("data-held"); b.textContent = held ? "Play" : "Pause";
+if (held) v.pause(); else { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } });
+if (!wait) new IntersectionObserver(function(en){
+if (en[0].isIntersecting && !b.hasAttribute("data-held")){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+else v.pause(); }, { threshold:.3 }).observe(v);
+});
+if (matchMedia("(min-width:821px)").matches && !reduce && "IntersectionObserver" in window){
+var io = new IntersectionObserver(function(entries){
+var inn = entries.filter(function(en){ return en.isIntersecting; })
+.sort(function(x, y){ return x.boundingClientRect.top - y.boundingClientRect.top; });
+inn.forEach(function(en, i){ en.target.style.setProperty("--ri", Math.min(i, 5)); en.target.classList.add("in"); io.unobserve(en.target); });
+}, { threshold:.01 });
+[].forEach.call(document.querySelectorAll(".case-body > *, .work-item, .essay-item, .case-next"), function(el){
+if (el.getBoundingClientRect().top > innerHeight){ el.classList.add("rv"); io.observe(el); } });
+}
+var BG_FS = [
+"#version 300 es", "precision highp float;",
+"uniform vec2 uRes; uniform float uTime; uniform float uScroll; uniform vec2 uM; uniform int uPass; uniform sampler2D uTex; uniform vec2 uAur; uniform float uGain;",
+"uniform vec3 uBg0,uBg1,uC1,uC2,uC3; out vec4 o;",
+"float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }",
+"float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }",
+"float fbm(vec2 p){ float a=0.5, s=0.0; for(int i=0;i<4;i++){ s+=a*noise(p); p*=2.03; a*=0.5; } return s; }",
+"void main(){",
+" vec2 uv=gl_FragCoord.xy/uRes; float x=uv.x*uRes.x/uRes.y;",
+" float vig=mix(0.62,1.0,smoothstep(0.0,0.55,uv.y));",
+" vec3 col=mix(uBg0,uBg1,smoothstep(0.0,1.0,uv.y));",
+" vec3 c1=uC1, c2=uC2, c3=uC3;",
+" if(uPass==2){ col=texture(uTex,uv).rgb; } else {",
+" for(int i=0;i<3;i++){ float fi=float(i);",
+"  float y0=0.50+0.11*fi+0.10*sin(x*1.25+uTime*0.06+fi*2.1+uScroll*3.0)+0.16*(fbm(vec2(x*0.7+fi*7.0,uTime*0.04+uScroll))-0.5)+uM.y*0.03;",
+"  float dy=uv.y-y0; float rays=fbm(vec2(x*9.0+fi*3.0+uM.x*0.4,uTime*0.10)); rays=pow(rays*1.35,2.2);",
+"  float curtain=smoothstep(-0.015,0.02,dy)*exp(-max(dy,0.0)*2.6)*(0.18+0.95*rays);",
+"  float band=exp(-dy*dy*60.0);",
+"  float w=fract(fi/3.0+uScroll*0.9); vec3 ac=w<0.333?mix(c1,c2,w*3.0):(w<0.666?mix(c2,c3,(w-0.333)*3.0):mix(c3,c1,(w-0.666)*3.0));",
+"  col+=ac*(curtain*uAur.x+band*uAur.y)*uGain; } }",
+" if(uPass==1){ o=vec4(col*vig,1.0); return; }",
+" vec2 sp=gl_FragCoord.xy/5.0; vec2 g=floor(sp); float h=hash(g); vec2 sc=fract(sp)-0.5-(vec2(hash(g+3.1),hash(g+7.7))-0.5)*0.6;",
+" float st=step(0.986,h)*smoothstep(0.28,0.0,length(sc))*(0.6+0.4*sin(uTime*1.3+h*90.0))*smoothstep(0.3,0.95,uv.y);",
+" vec3 star=vec3(0.85,0.92,1.0)*st*0.8;",
+" col=uPass==2?col+star*vig:(col+star)*vig;",
+" col+=(hash(gl_FragCoord.xy+uTime)-0.5)*0.012;",
+" o=vec4(col,1.0); }"
+].join("\n");
+var PALETTE = {
+expressive:[.020,.035,.090, .043,.075,.200, .30,1.00,.76, .27,.78,1.00, .63,.48,1.00, .30,.09],
+editorial: [.075,.035,.082, .105,.085,.270, 1.00,.58,.30, 1.00,.40,.58, .50,.52,1.00, .27,.15],
+engineered:[.052,.034,.022, .030,.130,.145, 1.00,.72,.26, 1.00,.40,.20, .22,.86,.76, .34,.06]
+};
+var col = PALETTE[look] || PALETTE.expressive;
+var sky = document.getElementById("sky"), gl = null, pr = null;
+try { gl = sky.getContext("webgl2", { alpha:false, antialias:false }); } catch(e){}
+if (gl){
+var sh = function(t, src){ var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, "#version 300 es\nvoid main(){ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); gl_Position=vec4(p*2.0-1.0,0.0,1.0); }"));
+gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, BG_FS)); gl.linkProgram(pr);
+if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) gl = null; else { gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray()); }
+}
+if (!gl) sky.style.display = "none";
+var U = function(n){ return gl.getUniformLocation(pr, n); };
+var MARKS = {
+bars: function(g){
+[[40,250],[150,200],[260,215],[370,130],[480,60]].forEach(function(b){
+g.beginPath(); if (g.roundRect) g.roundRect(b[0], b[1], 80, 380 - b[1], 12); else g.rect(b[0], b[1], 80, 380 - b[1]); g.fill(); });
+g.globalCompositeOperation = "destination-out"; g.lineWidth = 26; g.lineCap = "round"; g.lineJoin = "round";
+g.beginPath(); g.moveTo(80, 190); g.lineTo(190, 140); g.lineTo(300, 160); g.lineTo(410, 72); g.lineTo(560, 14); g.stroke();
+g.globalCompositeOperation = "source-over"; g.lineWidth = 9; g.stroke(); g.beginPath(); g.arc(560, 14, 13, 0, Math.PI*2); g.fill(); },
+screens: function(g){
+function win(x, y){ g.beginPath(); if (g.roundRect) g.roundRect(x, y, 330, 200, 20); else g.rect(x, y, 330, 200); }
+g.lineWidth = 11; [[36,40],[150,110]].forEach(function(o){ win(o[0], o[1]); g.stroke(); });
+win(264, 180); g.fill();
+g.globalCompositeOperation = "destination-out"; g.lineWidth = 8; g.beginPath(); g.moveTo(264, 224); g.lineTo(594, 224); g.stroke();
+[292, 316, 340].forEach(function(x){ g.beginPath(); g.arc(x, 202, 7, 0, Math.PI*2); g.fill(); });
+g.globalCompositeOperation = "source-over"; },
+layers: function(g){
+for (var i = 0; i < 5; i++){ var y = 40 + i*72, a = 16 + i*4;
+g.beginPath(); g.moveTo(20, y);
+for (var x = 20; x <= 620; x += 10) g.lineTo(x, y + Math.sin(x/95 + i*1.3)*a);
+for (var x2 = 620; x2 >= 20; x2 -= 10) g.lineTo(x2, y + 44 - i*3 + Math.sin(x2/95 + i*1.3 + .4)*a);
+g.closePath(); g.fill(); } },
+strata: function(g){
+[[114,39,382,"#fff"],[185,154,382,"#b8b8b8"],[75,267,384,"#808080"]].forEach(function(b){
+g.fillStyle = b[3]; g.beginPath(); if (g.roundRect) g.roundRect(b[0], b[1], b[2], 94, 14); else g.rect(b[0], b[1], b[2], 94); g.fill(); }); },
+table: function(g){
+for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++){ var x = 34 + c*214, y = 25 + r*100;
+g.beginPath(); if (g.roundRect) g.roundRect(x, y, 164, 60, 12); else g.rect(x, y, 164, 60);
+if (r === 2 && c === 1){ g.strokeStyle = "#fff"; g.lineWidth = 8; g.stroke(); }
+else { g.fillStyle = r === 0 ? "#fff" : "#8a8a8a"; g.fill(); } } },
+lines: function(g){
+g.fillStyle = "#fff"; g.beginPath(); if (g.roundRect) g.roundRect(50, 20, 400, 48, 14); else g.rect(50, 20, 400, 48); g.fill();
+g.fillStyle = "#a8a8a8";
+[540,480,0,520,360].forEach(function(w, i){ if (!w) return;
+g.beginPath(); if (g.roundRect) g.roundRect(50, 112 + i*66, w, 18, 9); else g.rect(50, 112 + i*66, w, 18); g.fill(); }); }
+};
+var pts = document.getElementById("pts"), g2 = pts.getContext("2d"), P = [], W, H, D = Math.min(devicePixelRatio || 1, 1.75), small;
+var mouse = { x:-9e3, y:-9e3 }, mark = MARKS[document.querySelector("main").getAttribute("data-mark")] || MARKS.strata;
+var C = [[col[6],col[7],col[8]],[col[9],col[10],col[11]],[col[12],col[13],col[14]]].map(function(c){ return c.map(function(v){ return Math.round(Math.min(1, v)*255); }); });
+function build(){
+W = innerWidth; H = innerHeight; small = W < 821;
+[sky, pts].forEach(function(c){ c.width = Math.round(W*D); c.height = Math.round(H*D); });
+var o = document.createElement("canvas"); o.width = 640; o.height = 400;
+var k = o.getContext("2d", { willReadFrequently:true }); k.fillStyle = "#fff"; k.strokeStyle = "#fff"; mark(k);
+var d = k.getImageData(0, 0, 640, 400).data, on = []; for (var i = 3; i < d.length; i += 8) if (d[i] > 128) on.push((i-3)/4);
+var stage = small ? Math.max(H*.40, 240) : 0;
+var span = small ? Math.min(W*.78, (stage - 40)*1.6) : Math.min(W*.36, H*.62*1.6);
+var cx = small ? W*.5 : W*.70, cy = small ? 64 + (stage - 64)/2 + 4 : H*.36, sc = span/640, n = Math.min(on.length, small ? 3600 : 9000);
+P = [];
+for (var j = 0; j < n; j++){ var id = on[(Math.random()*on.length)|0], x = id % 640 + Math.random()*2, y = ((id/640)|0) + Math.random();
+var hx = cx + (x - 320)*sc, hy = cy + (y - 200)*sc, a = Math.random()*Math.PI*2, r = 40 + Math.random()*160;
+P.push({ k:d[id*4]/255, hx:hx, hy:hy, x:reduce ? hx : Math.random()*W, y:reduce ? hy : Math.random()*H, vx:0, vy:0, s:.9 + Math.random()*1.3, h:Math.random(),
+lx:Math.cos(a)*r, ly:Math.sin(a)*r - 60 }); }
+}
+addEventListener("resize", function(){ if (Math.abs(innerWidth - W) > 1 || (!small && Math.abs(innerHeight - H) > 1)) build(); });
+addEventListener("pointermove", function(e){ if (e.pointerType === "touch") return; mouse.x = e.clientX; mouse.y = e.clientY; }, { passive:true });
+addEventListener("pointerleave", function(){ mouse.x = mouse.y = -9e3; });
+function ss(t){ t = t < 0 ? 0 : t > 1 ? 1 : t; return t*t*(3-2*t); }
+var t0 = performance.now(), running = true, mx = 0, my = 0;
+function frame(now){
+var t = (now - t0)/1000, sy = scrollY;
+var go = ss(sy/(H*.55)), pageH = Math.max(1, document.documentElement.scrollHeight - H);
+if (gl){
+if (mouse.x > -9e3){ mx += (mouse.x/W - .5 - mx)*.05; my += (mouse.y/H - .5 - my)*.05; }
+gl.viewport(0, 0, sky.width, sky.height); gl.uniform2f(U("uRes"), sky.width, sky.height); gl.uniform1f(U("uTime"), reduce ? 12 : t);
+gl.uniform1f(U("uScroll"), sy/pageH); gl.uniform2f(U("uM"), mx, my); gl.uniform1i(U("uPass"), 0);
+gl.uniform2f(U("uAur"), col[15], col[16]); gl.uniform1f(U("uGain"), (small ? .62 : .7) - .28*go);
+gl.uniform3f(U("uBg0"), col[0], col[1], col[2]); gl.uniform3f(U("uBg1"), col[3], col[4], col[5]);
+gl.uniform3f(U("uC1"), col[6], col[7], col[8]); gl.uniform3f(U("uC2"), col[9], col[10], col[11]); gl.uniform3f(U("uC3"), col[12], col[13], col[14]);
+gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+g2.setTransform(D, 0, 0, D, 0, 0); g2.clearRect(0, 0, W, H);
+var fade = 1 - .9*go;
+if (fade > .02){
+g2.globalCompositeOperation = "lighter";
+var lift = small ? sy : sy*.45;
+for (var i = 0; i < P.length; i++){ var p = P[i];
+var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx*dx + dy*dy;
+if (d2 < 12000){ var f = (1 - d2/12000)*1.5, dd = Math.sqrt(d2 + 1); p.vx += dx/dd*f; p.vy += dy/dd*f; }
+var tx = p.hx + p.lx*go + Math.sin(t*.8 + p.h*40)*1.4, ty = p.hy - lift + p.ly*go + Math.cos(t*.7 + p.h*40)*1.4;
+if (reduce){ p.x = tx; p.y = ty; }
+else { p.vx += (tx - p.x)*.02; p.vy += (ty - p.y)*.02; p.vx *= .85; p.vy *= .85; p.x += p.vx; p.y += p.vy; }
+var u = Math.min(1, Math.max(0, (p.hx - W*(small ? .1 : .5))/(W*(small ? .8 : .42)))), a = u < .5 ? C[0] : C[1], b = u < .5 ? C[1] : C[2], m = u < .5 ? u*2 : (u - .5)*2;
+g2.fillStyle = "rgba(" + Math.round(a[0] + (b[0] - a[0])*m) + "," + Math.round(a[1] + (b[1] - a[1])*m) + "," + Math.round(a[2] + (b[2] - a[2])*m) + "," + ((.45 + .5*p.h)*p.k*fade).toFixed(3) + ")";
+g2.fillRect(p.x - p.s/2, p.y - p.s/2, p.s, p.s); }
+}
+if (running && !reduce) requestAnimationFrame(frame);
+}
+if (reduce) addEventListener("scroll", function(){ requestAnimationFrame(frame); }, { passive:true });
+document.addEventListener("visibilitychange", function(){
+if (document.hidden) running = false; else if (!running){ running = true; if (!reduce) requestAnimationFrame(frame); } });
+var THEME_BAR = { expressive:"#060A18", editorial:"#140A16", engineered:"#0F0A07" };
+var lookBtns = [].slice.call(document.querySelectorAll("button[data-dir]"));
+(function(){ if (!document.fonts || !document.fonts.load) return; var warmed = false;
+function warm(){ if (warmed) return; warmed = true;
+['400 1em "Instrument Serif"', 'italic 400 1em "Instrument Serif"', '400 1em "DM Mono"', '500 1em "DM Mono"'].forEach(function(f){ document.fonts.load(f).catch(function(){}); }); }
+[].slice.call(document.querySelectorAll(".looks")).forEach(function(el){
+["pointerenter", "focusin", "touchstart"].forEach(function(t){ el.addEventListener(t, warm, { passive: true }); }); });
+})();
+function paint(d){
+col = PALETTE[d] || PALETTE.expressive;
+C = [[col[6],col[7],col[8]],[col[9],col[10],col[11]],[col[12],col[13],col[14]]].map(function(c){ return c.map(function(v){ return Math.round(Math.min(1, v)*255); }); });
+lookBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-dir") === d ? "true" : "false"); });
+var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", THEME_BAR[d] || THEME_BAR.expressive);
+}
+function setLook(d){
+if (!PALETTE[d] || d === look) return;
+look = d;
+if (d === "expressive") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", d);
+paint(d);
+if (!reduce) P.forEach(function(p){ var a = Math.random()*Math.PI*2, r = 30 + Math.random()*90; p.vx += Math.cos(a)*r*.12; p.vy += Math.sin(a)*r*.12; });
+else requestAnimationFrame(frame);
+try { sessionStorage.setItem("sf-look", d); } catch(e){}
+}
+document.addEventListener("click", function(e){
+var b = e.target.closest ? e.target.closest("button[data-dir]") : null; if (b) setLook(b.getAttribute("data-dir")); });
+paint(look);
+build(); requestAnimationFrame(frame);
+})();</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

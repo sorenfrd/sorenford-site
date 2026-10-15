@@ -20,7 +20,7 @@ A web operations lead who builds by hand and hands over: the site itself is hand
 
 ## Operating Context
 
-A static single page plus a 404 and, from this change, three case study pages under /work/. Source in `src/`; `src/build.py` generates the deployed files. Vercel deploys the default branch. Soren reviews changes as draft pull requests.
+A static single page plus a 404, three case study pages under /work/, and essays under /writing/. Source in `src/`; `src/build.py` generates the deployed files. Vercel deploys the default branch. Soren reviews changes as draft pull requests.
 
 ## Capabilities and Constraints
 

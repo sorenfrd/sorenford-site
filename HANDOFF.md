@@ -29,11 +29,13 @@ would make the copy a lie.
 │   ├── soren-ford.html     SOURCE OF TRUTH, edit this
 │   ├── work.html           case study page frame
 │   ├── cases.py            case study words and figures
+│   ├── writing/<slug>.md   the essays, one Markdown file each
 │   ├── build.py            generates ../index.html, 404.html and work/*/index.html
 │   └── indexnow.py         submits sitemap URLs to IndexNow after a deploy
 ├── .github/workflows/indexnow.yml   runs indexnow.py after each push to main
 ├── <32 hex chars>.txt      IndexNow key, served from the site root, never rename
 ├── work/<slug>/index.html  generated case study pages
+├── writing/                generated essays, the Writing index and feed.xml
 ├── media/work/             clips (mp4) and stills (webp) for the Work section and case studies
 ├── fonts/                  the four typefaces, self-hosted (latin woff2 subsets)
 ├── PRODUCT.md              product context for design work, never deployed
@@ -881,3 +883,44 @@ CRF 27, 30fps, faststart; the poster is a frame from the Agenda Builder layout s
 
 Still unverified: real devices (only Chromium with SwiftShader was used), Safari's handling of
 the autoplaying clips, and how the pages look on the live domain with Vercel analytics loaded.
+
+## Writing (2026-10-15)
+
+A small set of long essays, not a blog: a few substantial pieces for readers, search and AI answers. They live at
+`/writing/`, with one page per essay at `/writing/<slug>/` and an RSS feed at `/writing/feed.xml`.
+
+**Adding an essay.** Write `src/writing/<slug>.md`, run `python3 src/build.py`, commit. The slug is the URL. The file
+starts with a short header, then plain Markdown:
+
+```
+---
+title: Capability scales. Accountability doesn't.
+deck: One sentence under the title. Also the line on the Writing index.
+description: The meta description, 100 to 130 characters.
+date: 2026-10-15
+mark: table
+---
+
+The first paragraph becomes the large opening line, so keep it short.
+
+## A section heading
+
+Body text. *Italic*, **bold** and [links](/work/strata/) work. Nothing else is parsed.
+```
+
+- Straight quotes and apostrophes are typeset by the build, so the source can be typed anywhere. The build refuses any
+  em or en dash.
+- `mark` picks the particle shape at the top of the page (from `MARKS` in `src/work.html`). `table` is the
+  accountability table with one empty cell; `lines` is a page of text and the default. A new essay can get its own mark.
+- Optional `updated: YYYY-MM-DD` sets `dateModified` in the structured data when an essay is revised.
+- Reading time is the word count over 230, rounded. It is computed, never typed.
+- Add the essay to `sitemap.xml` and `llms.txt` by hand, like the case studies.
+
+**How the pages are made.** `build.py` reuses the case study frame (`src/work.html`): same tokens, aurora, looks, nav
+and footer. It swaps the main element and the head tags: canonical and Open Graph URLs under `/writing/`, the site's
+`og.png` as the share image, `article:published_time`, and a feed link. Each essay gets `Article` and `BreadcrumbList`
+JSON-LD with the inline author `Person`; the index gets a `CollectionPage`. The essay column is 64ch, a step larger and
+brighter than case study text, since the words are the whole page. The close links the next essay, or Work while there
+is only one.
+
+**Nav.** Writing is a page link beside Work on the home page (desktop) and the second large link in the phone menu.
