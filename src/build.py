@@ -190,4 +190,97 @@ if bg and tok and pal:
     assert '%%' not in idx
     (OUT.parent/'work'/'index.html').write_text(minify(idx))
     print('wrote', OUT.parent/'work'/'index.html')
+
+    # the essays: src/writing/<slug>.md, a short header and then plain Markdown (## headings, *italic*, **bold**,
+    # [links](url)). Straight quotes are typeset here, so the source can be typed anywhere. Same frame as the case studies.
+    import html as H, datetime as DT
+    def typeset(t):
+        t = re.sub(r'(^|[\s(\[])"', r'\1“', t).replace('"', '”')
+        t = re.sub(r"(^|[\s(\[])'", r'\1‘', t).replace("'", '’')
+        return t
+    def inline(t):
+        t = typeset(H.escape(t, quote=False))
+        t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', t)
+        t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+        return re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
+    ESSAYS = []
+    for f in sorted((HERE/'writing').glob('*.md')):
+        raw = f.read_text()
+        assert '—' not in raw and '–' not in raw, f'{f.name}: no em or en dashes (HANDOFF.md, content rules)'
+        fm, body = re.match(r'---\n(.*?)\n---\n(.*)', raw, re.S).groups()
+        e = dict(l.split(': ', 1) for l in fm.strip().split('\n'))
+        blocks = [b.strip() for b in re.split(r'\n\s*\n', body) if b.strip()]
+        out = []
+        for b in blocks:
+            if b.startswith('## '): out.append(f'<h2>{inline(b[3:])}</h2>')
+            else: out.append(('<p class="lead">' if not out else '<p>') + inline(' '.join(b.split())) + '</p>')
+        words = len(re.sub(r'[#*\[\]()]', ' ', body).split())
+        d = DT.date.fromisoformat(e['date'])
+        e.update(slug=f.stem, html=out, words=words, mins=max(1, round(words/230)), when=f'{d:%B} {d.day}, {d.year}',
+                 title=typeset(e['title']), deck=typeset(e['deck']), description=typeset(e['description']))
+        ESSAYS.append(e)
+    ESSAYS.sort(key=lambda e: e['date'], reverse=True)
+    WEB_PERSON = {"@id":"https://sorenford.com/#website"}
+    def byline(e, who=True):
+        return (f'<p class="byline">{"<b>Soren Ford</b>" if who else ""}<time datetime="{e["date"]}">{e["when"]}</time><span>{e["mins"]} minute read</span></p>')
+    def essay_frame(page, url, title, ogtitle, desc, ogtype='article'):
+        """turns the case study frame into a writing page: its own URLs, the site's share image, the feed, and Writing as the way back"""
+        page = page.replace('<meta property="og:title" content="%%TITLE%%, a case study by Soren Ford">', f'<meta property="og:title" content="{H.escape(ogtitle)}">')
+        page = page.replace('<meta property="og:type" content="article">', f'<meta property="og:type" content="{ogtype}">')
+        page = page.replace('https://sorenford.com/work/%%SLUG%%/', url)
+        page = page.replace('<meta property="og:image" content="https://sorenford.com/media/work/%%POSTER%%">',
+                            '<meta property="og:image" content="https://sorenford.com/og.png?v=2">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                            '<link rel="alternate" type="application/rss+xml" title="Writing by Soren Ford" href="https://sorenford.com/writing/feed.xml">')
+        page = page.replace('<a class="nav-back" href="/work/">', '<a class="nav-back" href="/writing/">').replace('<span>Work</span>', '<span>Writing</span>', 1)
+        page = page.replace('<a href="/work/">All work</a>', '<a href="/writing/">All writing</a> &middot; <a href="/work/">Work</a>')
+        return page.replace('%%TITLE%%', title).replace('%%DESC%%', desc)
+    for i, e in enumerate(ESSAYS):
+        url = f'https://sorenford.com/writing/{e["slug"]}/'
+        # the close: the next essay when there is one, otherwise the work
+        nx = ESSAYS[(i+1) % len(ESSAYS)] if len(ESSAYS) > 1 else None
+        nxt = (f'/writing/{nx["slug"]}/', nx['title'], nx['deck']) if nx else ('/work/', 'Work', 'An event platform, a content dashboard and a WordPress plugin, each built start to finish.')
+        art = {"@type":"Article","@id":url+'#article',"headline":H.unescape(e['title']),"description":e['description'],"url":url,"mainEntityOfPage":url,
+               "datePublished":e['date']+'T09:00:00-06:00',"dateModified":e.get('updated', e['date'])+'T09:00:00-06:00',"author":PERSON,"publisher":PERSON,
+               "image":"https://sorenford.com/og.png","wordCount":e['words'],"inLanguage":"en-US","isPartOf":WEB_PERSON}
+        ld = jsonld([art, crumbs(('Home','https://sorenford.com/'),('Writing','https://sorenford.com/writing/'),(H.unescape(e['title']),url))])
+        main = (f'<main id="top" tabindex="-1" data-mark="{e.get("mark","lines")}">\n    <section class="case-top essay-top wrap">\n      <h1>{e["title"]}</h1>\n'
+                f'      <p class="deck">{e["deck"]}</p>\n      {byline(e)}\n    </section>\n\n    <article class="case-body essay-body wrap">\n'
+                + '\n'.join('      '+b for b in e['html']) + '\n    </article>\n\n'
+                f'    <nav class="case-next wrap" aria-label="Read next">\n      <a href="{nxt[0]}">{nxt[1]}{ARR}</a>\n      <p>{nxt[2]}</p>\n    </nav>\n'
+                '%%LOOKS%%\n    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
+                '      <span><a href="/writing/">All writing</a> &middot; <a href="/work/">Work</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a></span>\n    </footer>\n  </main>')
+        page = re.sub(r'<main id="top".*?</main>', lambda m: main, essay_frame(tpl, url, e['title'], H.unescape(e['title']), e['description']), flags=re.S)
+        page = page.replace('%%LOOKS%%', LOOKS).replace('%%JSONLD%%', ld).replace('<meta property="og:type" content="article">',
+               f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{e["date"]}T09:00:00-06:00">\n<meta property="article:author" content="https://sorenford.com/">')
+        page = page.replace('%%SLUG%%', e['slug'])
+        assert '%%' not in page, e['slug']
+        d = OUT.parent/'writing'/e['slug']; d.mkdir(parents=True, exist_ok=True)
+        (d/'index.html').write_text(minify(page))
+        print('wrote', d/'index.html')
+    if ESSAYS:
+        rows = ''.join(f'\n      <li class="essay-item"><a href="/writing/{e["slug"]}/"><div><h2>{e["title"]}</h2><p>{e["deck"]}</p></div>{byline(e, False)}</a></li>' for e in ESSAYS)
+        main = ('<main id="top" tabindex="-1" data-mark="lines">\n    <section class="case-top work-top wrap">\n      <h1>Writing</h1>\n'
+                '      <p class="deck">Long essays on software, operations and the people who answer for both.</p>\n'
+                '    </section>\n    <ol class="essay-list wrap" reversed>' + rows + '\n    </ol>\n'
+                '%%LOOKS%%\n    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
+                '      <span><a href="/">Home</a> &middot; <a href="/work/">Work</a> &middot; <a href="/#contact">Say hello</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a></span>\n    </footer>\n  </main>')
+        url = 'https://sorenford.com/writing/'
+        ld = jsonld([{"@type":"CollectionPage","@id":url,"url":url,"name":"Writing | Soren Ford","isPartOf":WEB_PERSON,"author":PERSON,
+                      "hasPart":[{"@id":f'{url}{e["slug"]}/#article'} for e in ESSAYS]},
+                     crumbs(('Home','https://sorenford.com/'),('Writing',url))])
+        page = re.sub(r'<main id="top".*?</main>', lambda m: main, essay_frame(tpl, url, 'Writing', 'Writing by Soren Ford',
+                      'Essays by Soren Ford on building software, AI agents and running the operations around them.', 'website'), flags=re.S)
+        page = page.replace('<a class="nav-back" href="/writing/">', '<a class="nav-back" href="/">').replace('<span>Writing</span>', '<span>Home</span>', 1)
+        page = page.replace('%%LOOKS%%', LOOKS).replace('%%JSONLD%%', ld)
+        assert '%%' not in page
+        (OUT.parent/'writing'/'index.html').write_text(minify(page))
+        print('wrote', OUT.parent/'writing'/'index.html')
+        # the feed, for readers and for anything that indexes writing
+        items = ''.join(f'\n<item><title>{H.escape(H.unescape(e["title"]))}</title><link>https://sorenford.com/writing/{e["slug"]}/</link>'
+                        f'<guid>https://sorenford.com/writing/{e["slug"]}/</guid><pubDate>{DT.datetime.fromisoformat(e["date"]+"T09:00:00-06:00"):%a, %d %b %Y %H:%M:%S %z}</pubDate>'
+                        f'<description>{H.escape(e["description"])}</description></item>' for e in ESSAYS)
+        (OUT.parent/'writing'/'feed.xml').write_text('<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+            '<title>Writing by Soren Ford</title><link>https://sorenford.com/writing/</link><description>Long essays on software, operations and the people who answer for both.</description>'
+            '<language>en-us</language><atom:link href="https://sorenford.com/writing/feed.xml" rel="self" type="application/rss+xml"/>' + items + '\n</channel></rss>\n')
+        print('wrote', OUT.parent/'writing'/'feed.xml')
 print('wrote', OUT)

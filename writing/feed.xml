@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Writing by Soren Ford</title><link>https://sorenford.com/writing/</link><description>Long essays on software, operations and the people who answer for both.</description><language>en-us</language><atom:link href="https://sorenford.com/writing/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Capability scales. Accountability doesn’t.</title><link>https://sorenford.com/writing/accountability-does-not-scale/</link><guid>https://sorenford.com/writing/accountability-does-not-scale/</guid><pubDate>Thu, 15 Oct 2026 09:00:00 -0600</pubDate><description>An operations lead on AI agents, release processes and ownership, and why capability scales while accountability doesn’t.</description></item>
+</channel></rss>

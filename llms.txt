@@ -19,6 +19,12 @@ All work: https://sorenford.com/work/
 - [Content Insights](https://sorenford.com/work/content-insights/): a content dashboard that tells a marketing team what to make next, from blog, YouTube and social numbers pulled nightly.
 - [Strata Site Audit](https://sorenford.com/work/strata/): a WordPress plugin that reads every layer of an inherited site and ranks what to fix first.
 
+## Writing
+
+All writing: https://sorenford.com/writing/ (RSS: https://sorenford.com/writing/feed.xml)
+
+- [Capability scales. Accountability doesn’t.](https://sorenford.com/writing/accountability-does-not-scale/): an operations lead on AI agents, release processes and ownership. Agents raise how many changes an organization can make; the number of people who can answer for those changes does not grow at the same rate.
+
 ## Contact
 
 - Website: https://sorenford.com/

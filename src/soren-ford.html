@@ -114,8 +114,8 @@ section[id]{scroll-margin-top:84px}
 .nav-links a[aria-current="true"]::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.nav-links a::after{transition:none}}
 .nav-links a{white-space:nowrap}
-/* Two kinds of destination, two kinds of control. Work is a page, so it is a plain link in full-strength type with
-   an arrow. The sections are places on this page, so they sit together behind one "What I do" button. */
+/* Two kinds of destination, two kinds of control. Work and Writing are pages, so they are plain links in full-strength
+   type with an arrow. The sections are places on this page, so they sit together behind one "What I do" button. */
 .nav-links{align-items:center}
 .nav-links .nav-work{display:inline-flex;align-items:center;gap:.4em;color:var(--text);font-family:var(--display);font-weight:700;letter-spacing:-.01em;font-size:1rem}
 .nav-links .nav-work::after{display:none}
@@ -165,7 +165,7 @@ html[data-theme="editorial"] .nav-links .nav-work{font-weight:400;font-size:1.12
     opacity:0;transform:translateY(18px);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
   .menu.open a{opacity:1;transform:none;transition-delay:calc(60ms + var(--m,0)*45ms)}
   .menu a:hover,.menu a:active{color:var(--glow)}
-  /* Work leads the sheet as the one page link; the sections follow as a smaller list under their own label */
+  /* Work and Writing lead the sheet as the page links; the sections follow as a smaller list under their own label */
   .menu .menu-work{display:flex;flex-wrap:wrap;align-items:center;gap:0 .3em;font-size:calc(clamp(2.3rem,11vw,3.4rem)*var(--h-scale))}
   .menu-work .arr{width:.7em;height:.7em;stroke-width:1.6}
   .menu-work span{flex-basis:100%;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--soft);line-height:1.6}
@@ -574,6 +574,7 @@ html.nogl .skill[data-side="center"] .skill-body{padding-top:0}
       <a class="brand" href="#top">Soren Ford</a>
       <nav class="nav-links" aria-label="Main">
         <a class="nav-work" href="/work/">Work<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+        <a class="nav-work" href="/writing/">Writing<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
         <div class="nav-more">
           <button class="nav-more-btn" id="more-btn" type="button" aria-expanded="false" aria-controls="more">What I do<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5l4-4"/></svg></button>
           <div class="nav-pop" id="more" hidden>
@@ -594,6 +595,7 @@ html.nogl .skill[data-side="center"] .skill-body{padding-top:0}
 
   <nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">
     <a class="menu-work" href="/work/" style="--m:0">Work<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg><span>Three case studies</span></a>
+    <a class="menu-work" href="/writing/" style="--m:.5">Writing<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg><span>Essays</span></a>
     <div class="menu-secs" role="group" aria-labelledby="menu-secs-label">
       <span class="menu-label" id="menu-secs-label" style="--m:1">What I do</span>
       <a href="#design" style="--m:2">Design</a>
