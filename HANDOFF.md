@@ -662,7 +662,7 @@ What to check on any visual change:
    two that break first.
 3. Mobile at 390x844, 360x740 and 320x568, and assert `document.documentElement.scrollWidth <= innerWidth`.
    `html` has `overflow-x: clip`, which hides overflow from that assertion, so also check that no
-   element's right edge passes `innerWidth` (the `.ways` swipe row is the one allowed exception).
+   element's right edge passes `innerWidth`.
    Mono and the serif are both much wider than the default face and will overflow if
    a `max-width` was missed.
 4. Scroll through the Design section at several offsets, not just at rest. The
@@ -701,7 +701,11 @@ HTML rather than being drawn.
   (TBT 4.9s) and timed out on mobile. The sky now checks `WEBGL_debug_renderer_info` and
   takes the `nogl` still-sky path on a software renderer, and as a backstop (the renderer
   string can be masked) the frame loop watches its own cost: frames averaging over 50ms
-  once the page is 2.5s old also switch to the still sky. Local Lighthouse after the change:
+  once the page is 2.5s old also switch to the still sky, but only inside the first 12 seconds:
+  a laptop waking from sleep ran slow frames for a moment and the check used to switch the
+  lights off until a refresh. The canvas also listens for `webglcontextlost` and
+  `webglcontextrestored` (a backgrounded tab can lose its GPU context) and rebuilds the programs
+  and buffers through `buildPrograms()` and `buildBuffers()`. Local Lighthouse after the change:
   desktop 100, mobile 99, TBT 0ms. Nothing changes on a machine with a GPU. The type is
   self-hosted from `/fonts` (immutable for a year via `vercel.json`, so a changed file needs a new name):
   Instrument Sans 400 and Bricolage Grotesque preloaded, the Editorial and Engineered faces fetched with
