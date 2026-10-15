@@ -73,13 +73,13 @@ html=f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Soren Ford, web operations lead in Salt Lake City. Builds websites, web apps and WordPress plugins and runs the projects.">
+<meta name="description" content="Soren Ford, web operations lead in Salt Lake City. Builds websites, web apps, WordPress plugins and custom software and runs the projects.">
 <meta name="author" content="Soren Ford">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#060A18">
 <meta property="og:title" content="Soren Ford | Web, Operations and Project Management">
 <meta property="og:site_name" content="Soren Ford">
-<meta property="og:description" content="I build websites and run the operations around them.">
+<meta property="og:description" content="I build websites and software, then run the operations around them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sorenford.com/">
 <meta property="og:image" content="https://sorenford.com/og.png?v=2">
@@ -93,7 +93,7 @@ html=f'''<!doctype html>
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@graph":[
 {{"@type":"WebSite","@id":"https://sorenford.com/#website","url":"https://sorenford.com/","name":"Soren Ford","inLanguage":"en-US","publisher":{{"@id":"https://sorenford.com/#person"}}}},
-{{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{{"@id":"https://sorenford.com/#website"}},"mainEntity":{{"@type":"Person","@id":"https://sorenford.com/#person","name":"Soren Ford","url":"https://sorenford.com/","image":"https://sorenford.com/og.png","email":"mailto:sorenfrd@gmail.com","jobTitle":"Web Operations Lead","description":"Web operations lead who designs and builds websites, web apps and WordPress plugins and runs the projects, processes and platforms around them.","address":{{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"}},"knowsAbout":["Web operations","Project management","Web design","Front-end development","Web application development","WordPress","WordPress plugin development","React","Product management","Process design","Vendor management","Event operations","AI-assisted development"],"sameAs":["https://www.linkedin.com/in/soren-w-ford/","https://github.com/sorenfrd"]}},"dateCreated":"2026-09-19T10:00:00-06:00","dateModified":"2026-10-11T10:00:00-06:00"}}
+{{"@type":"ProfilePage","@id":"https://sorenford.com/#page","url":"https://sorenford.com/","name":"Soren Ford | Web, Operations and Project Management","isPartOf":{{"@id":"https://sorenford.com/#website"}},"mainEntity":{{"@type":"Person","@id":"https://sorenford.com/#person","name":"Soren Ford","url":"https://sorenford.com/","image":"https://sorenford.com/og.png","email":"mailto:sorenfrd@gmail.com","jobTitle":"Web Operations Lead","description":"Web operations lead who designs and builds websites, web apps, WordPress plugins and custom software and runs the projects, processes and platforms around them.","address":{{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"}},"knowsAbout":["Web operations","Project management","Web design","Front-end development","Web application development","Custom software development","WordPress","WordPress plugin development","React","Product management","Process design","Vendor management","Event operations","AI-assisted development"],"sameAs":["https://www.linkedin.com/in/soren-w-ford/","https://github.com/sorenfrd"]}},"dateCreated":"2026-09-19T10:00:00-06:00","dateModified":"2026-10-15T10:00:00-06:00"}}
 ]}}
 </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
