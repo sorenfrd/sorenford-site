@@ -174,7 +174,7 @@ if bg and tok and pal:
           '      <p class="deck">An event platform, a content dashboard and a WordPress plugin, each built start to finish. Every case study says what I decided and why.</p>\n'
           '    </section>\n    <ol class="work-list wrap">'+rows+'\n    </ol>\n'
           '%%LOOKS%%\n    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
-          '      <span><a href="/">Home</a> &middot; <a href="/#contact">Say hello</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a></span>\n    </footer>\n  </main>')
+          '      <span><a href="/">Home</a> &middot; <a href="/#contact">Say hello</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a> &middot; <a href="/privacy/">Privacy</a></span>\n    </footer>\n  </main>')
     idx=re.sub(r'<main id="top".*?</main>', lambda m: main, tpl, flags=re.S)
     idx=idx.replace('%%LOOKS%%', LOOKS)
     idx=idx.replace('<a class="nav-back" href="/work/">','<a class="nav-back" href="/">').replace('<span>Work</span>','<span>Home</span>',1)
@@ -248,7 +248,7 @@ if bg and tok and pal:
                 + '\n'.join('      '+b for b in e['html']) + '\n    </article>\n\n'
                 f'    <nav class="case-next wrap" aria-label="Read next">\n      <a href="{nxt[0]}">{nxt[1]}{ARR}</a>\n      <p>{nxt[2]}</p>\n    </nav>\n'
                 '%%LOOKS%%\n    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
-                '      <span><a href="/writing/">All writing</a> &middot; <a href="/work/">Work</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a></span>\n    </footer>\n  </main>')
+                '      <span><a href="/writing/">All writing</a> &middot; <a href="/work/">Work</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a> &middot; <a href="/privacy/">Privacy</a></span>\n    </footer>\n  </main>')
         page = re.sub(r'<main id="top".*?</main>', lambda m: main, essay_frame(tpl, url, e['title'], H.unescape(e['title']), e['description']), flags=re.S)
         page = page.replace('%%LOOKS%%', LOOKS).replace('%%JSONLD%%', ld).replace('<meta property="og:type" content="article">',
                f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{e["date"]}T09:00:00-06:00">\n<meta property="article:author" content="https://sorenford.com/">')
@@ -263,7 +263,7 @@ if bg and tok and pal:
                 '      <p class="deck">Long essays on software, operations and the people who answer for both.</p>\n'
                 '    </section>\n    <ol class="essay-list wrap" reversed>' + rows + '\n    </ol>\n'
                 '%%LOOKS%%\n    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
-                '      <span><a href="/">Home</a> &middot; <a href="/work/">Work</a> &middot; <a href="/#contact">Say hello</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a></span>\n    </footer>\n  </main>')
+                '      <span><a href="/">Home</a> &middot; <a href="/work/">Work</a> &middot; <a href="/#contact">Say hello</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a> &middot; <a href="/privacy/">Privacy</a></span>\n    </footer>\n  </main>')
         url = 'https://sorenford.com/writing/'
         ld = jsonld([{"@type":"CollectionPage","@id":url,"url":url,"name":"Writing | Soren Ford","isPartOf":WEB_PERSON,"author":PERSON,
                       "hasPart":[{"@id":f'{url}{e["slug"]}/#article'} for e in ESSAYS]},
@@ -283,4 +283,31 @@ if bg and tok and pal:
             '<title>Writing by Soren Ford</title><link>https://sorenford.com/writing/</link><description>Long essays on software, operations and the people who answer for both.</description>'
             '<language>en-us</language><atom:link href="https://sorenford.com/writing/feed.xml" rel="self" type="application/rss+xml"/>' + items + '\n</channel></rss>\n')
         print('wrote', OUT.parent/'writing'/'feed.xml')
+
+    # the privacy page: src/privacy.md, same header and Markdown as an essay, set in the essay frame
+    raw = (HERE/'privacy.md').read_text()
+    assert '—' not in raw and '–' not in raw, 'privacy.md: no em or en dashes (HANDOFF.md, content rules)'
+    fm, body = re.match(r'---\n(.*?)\n---\n(.*)', raw, re.S).groups()
+    p = dict(l.split(': ', 1) for l in fm.strip().split('\n'))
+    blocks = [b.strip() for b in re.split(r'\n\s*\n', body) if b.strip()]
+    out = [f'<h2>{inline(b[3:])}</h2>' if b.startswith('## ') else ('<p class="lead">' if i == 0 else '<p>') + inline(' '.join(b.split())) + '</p>'
+           for i, b in enumerate(blocks)]
+    d = DT.date.fromisoformat(p['updated'])
+    url = 'https://sorenford.com/privacy/'
+    ld = jsonld([{"@type":"WebPage","@id":url,"url":url,"name":"Privacy | Soren Ford","description":p['description'],
+                  "dateModified":p['updated']+'T09:00:00-06:00',"isPartOf":WEB_PERSON,"about":PERSON},
+                 crumbs(('Home','https://sorenford.com/'),('Privacy',url))])
+    main = ('<main id="top" tabindex="-1" data-mark="lines">\n    <section class="case-top essay-top wrap">\n      <h1>Privacy</h1>\n'
+            f'      <p class="byline"><span>Last updated <time datetime="{p["updated"]}">{d:%B} {d.day}, {d.year}</time></span></p>\n    </section>\n\n'
+            '    <article class="case-body essay-body wrap">\n' + '\n'.join('      '+b for b in out) + '\n    </article>\n'
+            '%%LOOKS%%\n    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
+            '      <span><a href="/">Home</a> &middot; <a href="/work/">Work</a> &middot; <a href="/writing/">Writing</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a></span>\n    </footer>\n  </main>')
+    page = re.sub(r'<main id="top".*?</main>', lambda m: main,
+                  essay_frame(tpl, url, 'Privacy', 'Privacy | Soren Ford', p['description'], ogtype='website'), flags=re.S)
+    page = page.replace('<a class="nav-back" href="/writing/">', '<a class="nav-back" href="/">').replace('<span>Writing</span>', '<span>Home</span>', 1)
+    page = page.replace('%%LOOKS%%', LOOKS).replace('%%JSONLD%%', ld).replace('%%SLUG%%', 'privacy')
+    assert '%%' not in page, 'privacy'
+    (OUT.parent/'privacy').mkdir(exist_ok=True)
+    (OUT.parent/'privacy'/'index.html').write_text(minify(page))
+    print('wrote', OUT.parent/'privacy'/'index.html')
 print('wrote', OUT)
