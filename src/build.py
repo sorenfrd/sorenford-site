@@ -82,11 +82,11 @@ html=f'''<!doctype html>
 <meta property="og:description" content="I build websites and software, then run the operations around them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sorenford.com/">
-<meta property="og:image" content="https://sorenford.com/og.png?v=2">
+<meta property="og:image" content="https://sorenford.com/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sorenford.com/og.png?v=2">
+<meta name="twitter:image" content="https://sorenford.com/og.png?v=3">
 <link rel="canonical" href="https://sorenford.com/">
 <link rel="me" href="https://www.linkedin.com/in/soren-w-ford/">
 <link rel="me" href="https://github.com/sorenfrd">
@@ -229,7 +229,7 @@ if bg and tok and pal:
         page = page.replace('<meta property="og:type" content="article">', f'<meta property="og:type" content="{ogtype}">')
         page = page.replace('https://sorenford.com/work/%%SLUG%%/', url)
         page = page.replace('<meta property="og:image" content="https://sorenford.com/media/work/%%POSTER%%">',
-                            '<meta property="og:image" content="https://sorenford.com/og.png?v=2">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                            '<meta property="og:image" content="https://sorenford.com/og.png?v=3">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                             '<link rel="alternate" type="application/rss+xml" title="Writing by Soren Ford" href="https://sorenford.com/writing/feed.xml">')
         page = page.replace('<a class="nav-back" href="/work/">', '<a class="nav-back" href="/writing/">').replace('<span>Work</span>', '<span>Writing</span>', 1)
         page = page.replace('<a href="/work/">All work</a>', '<a href="/writing/">All writing</a> &middot; <a href="/work/">Work</a>')
