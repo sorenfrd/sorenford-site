@@ -173,14 +173,14 @@ if bg and tok and pal:
                f'<div class="work-copy"><div><h2><a href="/work/{c["slug"]}/">{c["title"]}</a></h2><p>{c["deck"]} {c["more"]}</p></div>'
                f'<div><dl class="rec">{rec}</dl><a class="work-go" href="/work/{c["slug"]}/">Read the case study<span class="sr">: {c["title"]}</span>{ARR}</a></div></div></li>')
     main=('<main id="top" tabindex="-1" data-mark="screens">\n    <section class="case-top work-top wrap">\n      <h1>Work</h1>\n'
-          '      <p class="deck">An event platform, a content dashboard, a WordPress plugin, and the redesign of a live business assessment. Every case study says what I decided and why.</p>\n'
+          '      <p class="deck">The redesign of a live business assessment, a WordPress plugin, an event platform and a content dashboard. Every case study says what I decided and why.</p>\n'
           '    </section>\n    <ol class="work-list wrap">'+rows+'\n    </ol>\n'
           '%%LOOKS%%\n    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
           '      <span><a href="/">Home</a> &middot; <a href="/#contact">Say hello</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a> &middot; <a href="/privacy/">Privacy</a></span>\n    </footer>\n  </main>')
     idx=re.sub(r'<main id="top".*?</main>', lambda m: main, tpl, flags=re.S)
     idx=idx.replace('%%LOOKS%%', LOOKS)
     idx=idx.replace('<a class="nav-back" href="/work/">','<a class="nav-back" href="/">').replace('<span>Work</span>','<span>Home</span>',1)
-    for k,v in dict(TITLE='Work',DESC='Case studies by Soren Ford: Eventide, an event platform; the Organizational Checkup redesign; Content Insights, a content dashboard; and Strata Site Audit, a WordPress plugin.',
+    for k,v in dict(TITLE='Work',DESC='Case studies by Soren Ford: the Organizational Checkup redesign; Strata Site Audit, a WordPress plugin; Eventide, an event platform; and Content Insights, a content dashboard.',
                     SLUG='',POSTER=CASES[0]['poster'],
                     JSONLD=jsonld([{"@type":"CollectionPage","@id":"https://sorenford.com/work/","url":"https://sorenford.com/work/","name":"Work | Soren Ford",
                                     "isPartOf":{"@id":"https://sorenford.com/#website"},"author":PERSON,
@@ -240,7 +240,7 @@ if bg and tok and pal:
         url = f'https://sorenford.com/writing/{e["slug"]}/'
         # the close: the next essay when there is one, otherwise the work
         nx = ESSAYS[(i+1) % len(ESSAYS)] if len(ESSAYS) > 1 else None
-        nxt = (f'/writing/{nx["slug"]}/', nx['title'], nx['deck']) if nx else ('/work/', 'Work', 'An event platform, a content dashboard, a WordPress plugin, and the redesign of a live business assessment.')
+        nxt = (f'/writing/{nx["slug"]}/', nx['title'], nx['deck']) if nx else ('/work/', 'Work', 'The redesign of a live business assessment, a WordPress plugin, an event platform and a content dashboard.')
         art = {"@type":"Article","@id":url+'#article',"headline":H.unescape(e['title']),"description":e['description'],"url":url,"mainEntityOfPage":url,
                "datePublished":e['date']+'T09:00:00-06:00',"dateModified":e.get('updated', e['date'])+'T09:00:00-06:00',"author":PERSON,"publisher":PERSON,
                "image":"https://sorenford.com/og.png","wordCount":e['words'],"inLanguage":"en-US","isPartOf":WEB_PERSON}
