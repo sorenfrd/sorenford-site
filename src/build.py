@@ -162,23 +162,25 @@ if bg and tok and pal:
     # the work index: the same frame, with one row per case in place of a case body
     ARR='<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg>'
     rows=''
-    for c in CASES:
+    for i,c in enumerate(CASES):
         lt=' light' if c.get('light') else ''
         rec=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in c['record'])
-        rows+=(f'\n      <li class="work-item"><div class="frame{lt}"><video muted loop playsinline preload="none" poster="/media/work/{c["poster"]}" aria-label="{c["cliplabel"]}">'
+        # the first case is a full-width row; so is the last when the pairs below would leave it on its own
+        wide=' wide' if i==0 or (i==len(CASES)-1 and len(CASES)%2==0) else ''
+        rows+=(f'\n      <li class="work-item{wide}"><div class="frame{lt}"><video muted loop playsinline preload="none" poster="/media/work/{c["poster"]}" aria-label="{c["cliplabel"]}">'
                f'<source src="/media/work/{c["clip"]}" type="video/mp4"></video><a class="frame-link" href="/work/{c["slug"]}/" aria-hidden="true" tabindex="-1"></a>'
                f'<button class="play" type="button" hidden>Pause</button></div>'
                f'<div class="work-copy"><div><h2><a href="/work/{c["slug"]}/">{c["title"]}</a></h2><p>{c["deck"]} {c["more"]}</p></div>'
                f'<div><dl class="rec">{rec}</dl><a class="work-go" href="/work/{c["slug"]}/">Read the case study<span class="sr">: {c["title"]}</span>{ARR}</a></div></div></li>')
     main=('<main id="top" tabindex="-1" data-mark="screens">\n    <section class="case-top work-top wrap">\n      <h1>Work</h1>\n'
-          '      <p class="deck">An event platform, a content dashboard and a WordPress plugin, each built start to finish. Every case study says what I decided and why.</p>\n'
+          '      <p class="deck">An event platform, a content dashboard, a WordPress plugin, and the redesign of a live business assessment. Every case study says what I decided and why.</p>\n'
           '    </section>\n    <ol class="work-list wrap">'+rows+'\n    </ol>\n'
           '%%LOOKS%%\n    <footer class="foot wrap">\n      <span>&copy; 2026 Soren Ford. Salt Lake City, Utah.</span>\n'
           '      <span><a href="/">Home</a> &middot; <a href="/#contact">Say hello</a> &middot; <a href="mailto:sorenfrd@gmail.com">sorenfrd@gmail.com</a> &middot; <a href="/privacy/">Privacy</a></span>\n    </footer>\n  </main>')
     idx=re.sub(r'<main id="top".*?</main>', lambda m: main, tpl, flags=re.S)
     idx=idx.replace('%%LOOKS%%', LOOKS)
     idx=idx.replace('<a class="nav-back" href="/work/">','<a class="nav-back" href="/">').replace('<span>Work</span>','<span>Home</span>',1)
-    for k,v in dict(TITLE='Work',DESC='Case studies by Soren Ford: Eventide, an event platform; Content Insights, a content dashboard; and Strata Site Audit, a WordPress plugin.',
+    for k,v in dict(TITLE='Work',DESC='Case studies by Soren Ford: Eventide, an event platform; the Organizational Checkup redesign; Content Insights, a content dashboard; and Strata Site Audit, a WordPress plugin.',
                     SLUG='',POSTER=CASES[0]['poster'],
                     JSONLD=jsonld([{"@type":"CollectionPage","@id":"https://sorenford.com/work/","url":"https://sorenford.com/work/","name":"Work | Soren Ford",
                                     "isPartOf":{"@id":"https://sorenford.com/#website"},"author":PERSON,
@@ -238,7 +240,7 @@ if bg and tok and pal:
         url = f'https://sorenford.com/writing/{e["slug"]}/'
         # the close: the next essay when there is one, otherwise the work
         nx = ESSAYS[(i+1) % len(ESSAYS)] if len(ESSAYS) > 1 else None
-        nxt = (f'/writing/{nx["slug"]}/', nx['title'], nx['deck']) if nx else ('/work/', 'Work', 'An event platform, a content dashboard and a WordPress plugin, each built start to finish.')
+        nxt = (f'/writing/{nx["slug"]}/', nx['title'], nx['deck']) if nx else ('/work/', 'Work', 'An event platform, a content dashboard, a WordPress plugin, and the redesign of a live business assessment.')
         art = {"@type":"Article","@id":url+'#article',"headline":H.unescape(e['title']),"description":e['description'],"url":url,"mainEntityOfPage":url,
                "datePublished":e['date']+'T09:00:00-06:00',"dateModified":e.get('updated', e['date'])+'T09:00:00-06:00',"author":PERSON,"publisher":PERSON,
                "image":"https://sorenford.com/og.png","wordCount":e['words'],"inLanguage":"en-US","isPartOf":WEB_PERSON}

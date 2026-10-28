@@ -161,19 +161,19 @@ html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
 .work-top{min-height:0;padding-top:clamp(240px,34vh,360px)}
 .work-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3.4vw,56px)}
 .work-item{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(22px,2.4vw,32px);align-items:start}
-.work-item:first-child{grid-column:1 / -1}
+.work-item.wide{grid-column:1 / -1}
 /* The featured clip is 1280x800. It never grows past that, and never taller than a laptop screen can show with the title under it. */
-.work-item:first-child .frame{width:100%;max-width:min(1200px,calc((100vh - 170px) * 1.6));margin-inline:auto}
+.work-item.wide .frame{width:100%;max-width:min(1200px,calc((100vh - 170px) * 1.6));margin-inline:auto}
 .work-item .frame video{aspect-ratio:16/10;object-fit:cover}
 .frame-link{position:absolute;inset:0;z-index:1}
 .frame .play{z-index:2}
 .work-copy{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(16px*var(--space))}
 .work-copy > div{display:flex;flex-direction:column;align-items:flex-start;gap:calc(14px*var(--space))}
-.work-item:first-child .work-copy{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,3.4vw,56px)}
-.work-item:first-child .rec{margin-top:0}
+.work-item.wide .work-copy{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,3.4vw,56px)}
+.work-item.wide .rec{margin-top:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .work-copy h2{font-size:calc(clamp(1.7rem,2.4vw,2.4rem)*var(--h-scale))}
-.work-item:first-child .work-copy h2{font-size:calc(clamp(2rem,3.2vw,3.2rem)*var(--h-scale))}
+.work-item.wide .work-copy h2{font-size:calc(clamp(2rem,3.2vw,3.2rem)*var(--h-scale))}
 .work-copy h2 a{text-decoration:none;transition:color .2s}
 .work-copy h2 a:hover{color:var(--glow)}
 .work-copy p{color:var(--soft);font-size:clamp(1rem,1.15vw,1.12rem);max-width:var(--measure)}
@@ -241,7 +241,7 @@ html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
   .work-list{gap:64px;padding-block:24px 72px}
   .work-list{grid-template-columns:minmax(0,1fr)}
   .work-item{row-gap:22px}
-  .work-item:first-child .work-copy{grid-template-columns:minmax(0,1fr)}
+  .work-item.wide .work-copy{grid-template-columns:minmax(0,1fr)}
   .work-copy h2{font-size:calc(clamp(1.5rem,6.4vw,2.1rem)*var(--h-scale))}
   .work-copy p{font-size:1rem}
 }
@@ -382,6 +382,13 @@ html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
         g.beginPath(); if (g.roundRect) g.roundRect(x, y, 164, 60, 12); else g.rect(x, y, 164, 60);
         if (r === 2 && c === 1){ g.strokeStyle = "#fff"; g.lineWidth = 8; g.stroke(); }
         else { g.fillStyle = r === 0 ? "#fff" : "#8a8a8a"; g.fill(); } } },
+    /* the Organizational Checkup logo: a ring broken into four arcs, with a check that breaks out of it */
+    check: function(g){
+      g.lineWidth = 30; g.lineCap = "round";
+      [[.62,1.38],[1.62,2.38],[2.62,3.38],[3.62,4.38]].forEach(function(a){ g.beginPath(); g.arc(300, 214, 150, a[0]*Math.PI/2, a[1]*Math.PI/2); g.stroke(); });
+      function tick(){ g.beginPath(); g.moveTo(214, 196); g.lineTo(286, 268); g.lineTo(478, 52); g.stroke(); }
+      g.globalCompositeOperation = "destination-out"; g.lineWidth = 70; g.lineJoin = "round"; tick();
+      g.globalCompositeOperation = "source-over"; g.lineWidth = 34; tick(); },
     /* a page of writing: a heading bar over two paragraphs of ragged lines */
     lines: function(g){
       g.fillStyle = "#fff"; g.beginPath(); if (g.roundRect) g.roundRect(50, 20, 400, 48, 14); else g.rect(50, 20, 400, 48); g.fill();
