@@ -553,6 +553,9 @@ html.nogl .skill[data-side="center"] .skill-body{padding-top:0}
 @media (max-width:820px) and (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 /* the smallest phones: the two contact buttons stack, so "Find me on LinkedIn" is never clipped */
 @media (max-width:359px){.contact-row{grid-template-columns:1fr}}
+/* the Engineered look sets the nav in mono, which is wider: at 320px the menu button ran past the edge.
+   Both nav buttons shrink together so they stay one size. */
+@media (max-width:340px){html[data-theme="engineered"] .nav .btn-sm,html[data-theme="engineered"] .menu-btn{padding:0 12px}}
 
 /* desktop arrivals. Classes are only added by JS, on desktop, without reduced motion, so nothing is ever hidden otherwise. */
 .hw{display:inline-block}

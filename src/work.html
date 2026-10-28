@@ -248,6 +248,8 @@ html[data-theme="editorial"] .facts b{font-weight:400;font-size:1.15em}
   .work-copy p{font-size:1rem}
 }
 @media (max-width:380px){.nav .btn-sm{padding:0 12px}}
+/* the Engineered look sets the nav in mono, which is wider: at 320px "Say hello" ran 6px past the edge */
+@media (max-width:340px){html[data-theme="engineered"] .nav .btn-sm{padding:0 8px}html[data-theme="engineered"] .nav-back{padding:0 2px}}
 </style>
 </head>
 <body>
