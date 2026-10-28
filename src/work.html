@@ -79,6 +79,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;poi
 .rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,3vw,48px);max-width:1040px;margin-top:clamp(10px,1.4vw,20px);border-top:1px solid var(--panel-line);padding-top:18px}
 .rec dt{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--soft);margin-bottom:6px}
 .rec dd{font-size:1rem;color:var(--text);line-height:1.45}
+.rec dd a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-skip-ink:none}
+.rec dd a:hover{color:var(--glow)}
 .case-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 
 /* frames: every screen sits in the same near-black frame, so a light screenshot never lights up the page */
