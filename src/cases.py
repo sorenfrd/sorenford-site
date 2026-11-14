@@ -34,16 +34,16 @@ CASES = [
       '<p class="lead">The Organizational Checkup is a free assessment from EOS Worldwide. You rate your company on 20 statements, and it scores you across the six parts of a business EOS works on, then gives you a roadmap. Business owners take it alone, leadership teams run it with everyone in the company, and EOS Implementers send it to clients before their first session.</p>',
       '<p>It had been running since around 2018, and it looked it. There was no phone layout: a phone showed the desktop page shrunk to fit. Two copies were live on two domains, and the scheduled jobs that send reminders had no protection on their web addresses. I redesigned every screen, made one copy the real one, and kept everything that already worked.</p>',
       '<h2>Where it started</h2>',
-      '<div class="pair">' + fig('oc-q-before.webp', 1280, 800, 'The original Organizational Checkup question screen: a grey header, an orange bar and a small 1 to 5 slider.', 'Before: a question in the original design.', light=True)
+      '<div class="pair">' + fig('oc-q-before.webp', 1280, 800, 'The original Organizational Checkup question screen: a gray header, an orange bar and a small 1 to 5 slider.', 'Before: a question in the original design.', light=True)
         + fig('oc-q-after.webp', 1280, 800, 'The redesigned question screen: a white card with a progress bar, the statement in large type and five large buttons.', 'After: the same question, with progress and five large buttons.', light=True) + '</div>',
       '<div class="pair phones">' + fig('oc-phone-before.webp', 780, 1687, 'The original question screen on a phone: the desktop page shrunk to fit, with tiny text.', 'Phone, before: the desktop page, shrunk.', light=True)
         + fig('oc-phone-after.webp', 780, 1687, 'The redesigned question screen on a phone, with large buttons and Back and Next at the bottom.', 'Phone, after.', light=True) + '</div>',
       facts(('Thumb-sized answers.', 'The 1 to 5 slider became five large buttons, and Next sits within reach of a thumb. On a keyboard, 1 to 5 answers and Enter moves on.'),
             ('Progress you can see.', '“Question 3 of 20” and a bar, so nobody wonders how long it takes.'),
-            ('The brand it already had.', 'Navy, orange and Montserrat from the EOS brand guide, in place of the grey and brown of the original.')),
+            ('The brand it already had.', 'Navy, orange and Montserrat from the EOS brand guide, in place of the gray and brown of the original.')),
       '<h2>Results people can read</h2>',
       '<p>The old results page put a 3D pie chart next to a long table of answers. The new one leads with the score and what to do next: the total out of 100, a bar for each component, and the lowest component named, since that’s where to start. The wheel is drawn as a plain SVG, so it’s sharp on any screen and prints cleanly.</p>',
-      '<div class="pair">' + fig('oc-results-before.webp', 1280, 800, 'The original results page: a small score, coloured bars and a grey 3D pie chart next to a table of answers.', 'Before: the results page.', light=True)
+      '<div class="pair">' + fig('oc-results-before.webp', 1280, 800, 'The original results page: a small score, colored bars and a gray 3D pie chart next to a table of answers.', 'Before: the results page.', light=True)
         + fig('oc-results-after.webp', 1280, 800, 'The redesigned results page: the score out of 100, a bar per component and a flat wheel.', 'After: score, bars and wheel first.', light=True) + '</div>',
       '<p>The 20 answers are still there, folded away behind one button, because most people come back for the roadmap, not the table. The roadmap is a tab for each component with its percentage on the tab, and on a phone it becomes an accordion. There’s also a printable report laid out for paper.</p>',
       '<h2>The company dashboard</h2>',
@@ -75,7 +75,7 @@ CASES = [
     record=[('Role', 'Product, design and the product website'),
             ('Stack', 'PHP 7.4+, WordPress, Action Scheduler, PHP-Parser, WP-CLI and Freemius; static HTML for the site'),
             ('Runs on', 'WordPress 6.5 and up, on PHP 7.4 and up'),
-            ('Ships as', 'A free edition and a Pro edition, version 1.1.0'),
+            ('Ships as', 'A free edition and a Pro edition, version 1.3.0'),
             ('Status', 'Live at <a href="https://stratasiteaudit.com" target="_blank" rel="noopener">stratasiteaudit.com</a>')],
     cta=('Visit stratasiteaudit.com', 'https://stratasiteaudit.com'),
     clip='strata-work.mp4', light=True, poster='strata-work.webp',
@@ -104,11 +104,11 @@ CASES = [
       '<h2>Fixes you can take back</h2>',
       '<p>Every fix saves a snapshot of what it will replace before it changes anything, then logs itself on the Activity screen. Undo restores from that snapshot, but only in places nobody has edited since, so taking a fix back never overwrites someone’s later work. Strata never edits theme files; for those it shows the exact lines to delete. Media goes to the trash, never straight to deletion.</p>',
       '<h2>Tested like a product</h2>',
-      '<p>It’s more than 63,000 lines of PHP, checked by PHPStan and the WordPress coding standards, and it runs on PHP 7.4 and up. The suite has 599 unit tests and 2,637 integration tests, 163 browser tests across the free and Pro versions, and scale tests that hold every REST route to a time budget on a large site. New work starts with a failing test.</p>',
+      '<p>It’s more than 69,000 lines of PHP, checked by PHPStan and the WordPress coding standards, and it runs on PHP 7.4 and up. The suite has 648 unit tests and 2,796 integration tests, 203 browser tests across the free and Pro versions, and scale tests that hold every REST route to a time budget on a large site. New work starts with a failing test.</p>',
       '<p>Every week a check on GitHub Actions installs the newest WordPress release and any beta, runs the suites against MySQL, then does a full scan with the current Elementor. A WordPress or Elementor release can’t break the plugin quietly.</p>',
-      '<p>Free and Pro ship from one codebase. Pro lives in its own folders, the free download is built without them, and a check fails the build if any Pro code leaks into it. The free edition is submitted to the WordPress.org directory and Pro is sold through Freemius. Everything in the admin also runs from WP-CLI: scan, status, resume, cancel, findings, fix, undo and report.</p>',
+      '<p>Free and Pro ship from one codebase. Pro lives in its own folders, the free download is built without them, and a check fails the build if any Pro code leaks into it. The free edition is in the WordPress.org directory and Pro is sold through Freemius. Everything in the admin also runs from WP-CLI: scan, status, resume, cancel, findings, fix, undo and report.</p>',
       '<h2>The product site</h2>',
-      '<p>I also built its product site: static pages with no build step, and a check script that fails on an em dash, a colour outside the tokens, a broken link or a missing alt text.</p>',
+      '<p>I also built its product site: static pages with no build step, and a check script that fails on an em dash, a color outside the tokens, a broken link or a missing alt text.</p>',
     ]),
   dict(
     slug='eventide', more='Every room is a row across the day, so clashes and gaps show at a glance.', title='Eventide', mark='layers',
@@ -126,9 +126,9 @@ CASES = [
       '<p>It manages sessions, speakers, attendees, tickets and announcements, then publishes an agenda that any event site can embed. Organizers, editors, speakers and attendees each get their own view, and each client account runs its own events and team.</p>',
       '<h2>Where it started</h2>',
       '<p>Eventide started as a working prototype in a dark, neon look: stat cards with bright borders, spaced capital labels, sample data written into the page and every demo password printed on the sign-in screen. The redesign kept every feature, every screen and every piece of data, and changed how they read.</p>',
-      '<div class="pair">' + fig('ev-before.webp', 1600, 1000, 'The original Eventide dashboard: neon stat cards and coloured badges.', 'Before: the original dashboard, showing the same live event.')
-        + fig('ev-after.webp', 1600, 1000, 'The redesigned Eventide dashboard in dark mode, led by the room timeline.', 'After, also in dark mode: the room timeline leads, and colour only marks tracks and states.') + '</div>',
-      facts(('Colour carries meaning.', 'The interface is neutral, so colour only marks tracks, session types and states such as “near capacity”.'),
+      '<div class="pair">' + fig('ev-before.webp', 1600, 1000, 'The original Eventide dashboard: neon stat cards and colored badges.', 'Before: the original dashboard, showing the same live event.')
+        + fig('ev-after.webp', 1600, 1000, 'The redesigned Eventide dashboard in dark mode, led by the room timeline.', 'After, also in dark mode: the room timeline leads, and color only marks tracks and states.') + '</div>',
+      facts(('Color carries meaning.', 'The interface is neutral, so color only marks tracks, session types and states such as “near capacity”.'),
             ('Calmer type.', 'One typeface in sentence case with tabular figures, instead of a display font and spaced capitals.'),
             ('No passwords on the sign-in screen.', 'An “Explore the demo” panel signs a visitor in as any of the four roles.')),
       '<h2>The room timeline</h2>',
@@ -144,7 +144,7 @@ CASES = [
             ('Checked on every push.', 'Lint and a production build run on every change.')),
       '<h2>Try it</h2>',
       '<p>The demo runs a two-day sample event, TechForward Summit 2026. Pick a role on the sign-in screen and change whatever you like; it all resets overnight. <a href="https://eventide-amber.vercel.app" target="_blank" rel="noopener">Open the live demo</a>.</p>',
-      clip('eventide-demo.mp4', 'eventide-demo.webp', 960, 600, 'Eventide walkthrough: the dashboard room timeline switching days, a session opened for editing, the Agenda Builder switching colour presets, card style, corners and density, its feature toggles and live embed code, then signing in as an attendee, registering for a session and seeing it on the personal schedule.',
+      clip('eventide-demo.mp4', 'eventide-demo.webp', 960, 600, 'Eventide walkthrough: the dashboard room timeline switching days, a session opened for editing, the Agenda Builder switching color presets, card style, corners and density, its feature toggles and live embed code, then signing in as an attendee, registering for a session and seeing it on the personal schedule.',
            'The walkthrough: the room timeline, the session editor, the Agenda Builder’s presets, layout and embed code, then an attendee registering for a session. Recorded from the app with the demo data.', light=True),
     ]),
   dict(

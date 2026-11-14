@@ -2,7 +2,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
-/* Three colour worlds. The type system picks one and the whole page follows it. */
+/* Three color worlds. The type system picks one and the whole page follows it. */
 @property --night{syntax:"<color>";inherits:true;initial-value:#060A18}
 @property --night-2{syntax:"<color>";inherits:true;initial-value:#0B1332}
 @property --text{syntax:"<color>";inherits:true;initial-value:#EEF2FF}
@@ -53,7 +53,7 @@ html{transition:--night .7s ease,--night-2 .7s ease,--text .7s ease,--soft .7s e
   --faint .7s ease,--glow .7s ease,--on-glow .7s ease,--scrim .7s ease}
 @media (prefers-reduced-motion:reduce){html{transition:none}}
 *,*::before,*::after{box-sizing:border-box}
-/* no grey flash on tap (every control has its own :active state) and no double-tap-zoom wait on controls */
+/* no gray flash on tap (every control has its own :active state) and no double-tap-zoom wait on controls */
 a,button,input,label{touch-action:manipulation}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;color-scheme:dark;overflow-x:clip;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -288,7 +288,7 @@ html.nogl .skill[data-side="center"] .skill-body{padding-top:0}
 .skill-body{display:flex;flex-direction:column;gap:calc(clamp(16px,1.6vw,24px)*var(--space));max-width:600px}
 
 .skill[data-side="right"] .skill-body{grid-column:2}
-/* centred sections: the lights take the top third, the copy starts right under them, so landing from the nav shows both */
+/* centered sections: the lights take the top third, the copy starts right under them, so landing from the nav shows both */
 .skill[data-side="center"]{grid-template-columns:1fr;align-items:start}
 .skill[data-side="center"] .skill-body{margin-inline:auto;text-align:center;align-items:center;max-width:720px;padding-top:30vh}
 .skill h2{font-size:calc(clamp(2rem,3.6vw,3.8rem)*var(--h-scale))}
@@ -1243,7 +1243,7 @@ html.nogl .skill[data-side="center"] .skill-body{padding-top:0}
     " w=mix(c,w,it);",
     " w+=normalize(aR.xyz-0.5)*uBreak*(0.6+aR.w*2.2);",
     /* look switch: every particle is thrown outward from the pressed control with a slight swirl and some depth,
-       then eases home. The palette crossfades while they are in the air, so they land in the new colours. */
+       then eases home. The palette crossfades while they are in the air, so they land in the new colors. */
     /* send-off: the paper plane is thrown. A short pull back, then it launches on an arc up and to the right, banking and
        rolling as it goes and shrinking into the distance. The tail leaves a moment after the nose, and a few particles
        fall behind as a contrail and fade. Afterwards a new plane gathers at home from loose particles. */
@@ -1406,13 +1406,13 @@ html.nogl .skill[data-side="center"] .skill-body{padding-top:0}
   function place(sec){
     var side = sec.getAttribute("data-side"), pos = sec.getAttribute("data-pos");
     if (small) return { x:0, y:.56, s:.32 };
-    /* centred copy has no free side, so the shape sits well above it */
+    /* centered copy has no free side, so the shape sits well above it */
     if (sec.id === "projects") return { x:0, y:.62, s:.30 };
     if (pos === "top") return side === "center" ? { x:0, y:.55, s:.32 }
       /* hero: lights live in the upper right so they never run into the headline bottom left */
       : { x:aspect*.30, y:.46, s:.46 };
     if (pos === "right") return { x:aspect*.52, y:.2, s:.5 };
-    /* Right-hand copy starts just past the centre line, so right-hand sections sit their lights further out and a
+    /* Right-hand copy starts just past the center line, so right-hand sections sit their lights further out and a
        little smaller. At the old symmetric placement the Design shapes and the Product cube ran under the copy. */
     if (side === "right") return { x:-aspect*.53, y:0, s:sec.id === "design" ? .44 : .47 };
     return { x:aspect*.47, y:0, s:.55 };
@@ -1427,7 +1427,7 @@ html.nogl .skill[data-side="center"] .skill-body{padding-top:0}
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.bindFramebuffer(gl.FRAMEBUFFER, lo.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, lo.tex, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); lo.w = w; lo.h = h; }
-  /* how far each shape reaches from its own centre, so a stage can fit it exactly */
+  /* how far each shape reaches from its own center, so a stage can fit it exactly */
   function extent(i){ var a = shapes[i], mx = 0, my = 0, mr = 0;
     for (var k = 0; k < a.length; k += 3){ var x = Math.abs(a[k]), y = Math.abs(a[k+1]); if (x > mx) mx = x; if (y > my) my = y;
       var r = Math.sqrt(a[k]*a[k] + a[k+1]*a[k+1] + a[k+2]*a[k+2]); if (r > mr) mr = r; }
@@ -1794,7 +1794,7 @@ html.nogl .skill[data-side="center"] .skill-body{padding-top:0}
       setPair(shapeOf[idx], shapeOf[idx+1]);
       var pa = places[idx], pb = places[idx+1];
       off.x = lerp(off.x, lerp(pa.x, pb.x, mix), k); off.y = lerp(off.y, lerp(pa.y, pb.y, mix), k); off.s = lerp(off.s, lerp(pa.s, pb.s, mix), k);
-      /* Centred sections have no free side, so their lights sit above the copy and travel with the page instead of
+      /* Centered sections have no free side, so their lights sit above the copy and travel with the page instead of
          holding still in the window. Held still, the copy scrolled up into them. This part is not eased: it is tied
          to the scroll position directly, so the gap between shape and headline never changes while you scroll. */
       function ride(i){ return secs[i].getAttribute("data-side") === "center" ? (center - mids[i])*2/H : 0; }
