@@ -86,8 +86,8 @@ CASES = [
       '<p>Strata reads every layer (builder content, theme files, custom CSS, snippet plugins, four redirect plugins and the whole media library) and ranks what to fix first. You get one health score, a plain sentence about it, and the five things to do next.</p>',
       '<h2>Every finding says what to do</h2>',
       '<p>Down to which copy of a duplicated function to keep and which lines to delete. A finding names what’s wrong, why it matters, the fix, and every place it shows up.</p>',
-      '<div class="pair">' + fig('st-issues.webp', 1280, 889, 'The Strata issues list, most important first.', 'The issues list, most important first, each with its fix.', light=True)
-        + fig('st-drawer.webp', 599, 664, 'A Strata finding opened: a redirect that hops twice before it arrives.', 'One finding, opened: what’s wrong, what to do, and where.', light=True) + '</div>',
+      '<div class="pair">' + fig('st-issues.webp', 1280, 927, 'The Strata issues list, most important first.', 'The issues list, most important first, each with its fix.', light=True)
+        + fig('st-drawer.webp', 639, 713, 'A Strata finding opened: a redirect that hops twice before it arrives.', 'One finding, opened: what’s wrong, what to do, and where.', light=True) + '</div>',
       '<h2>Reading code without running it</h2>',
       '<p>Strata never executes the code it audits. PHP from the theme, snippet plugins and page builders is parsed into a syntax tree with PHP-Parser, and the facts are read off the tree: which functions, classes, constants and shortcodes each source defines, which hooks it adds or removes, and which ones sit behind a <code>function_exists</code> guard.</p>',
       '<p>That’s what lets it say more than “duplicate found”. It knows the order WordPress loads things in (snippets first, then the child theme, then the parent), so it can tell a copy that will crash the site from one a guard makes harmless, and which copy to keep. The same pass finds filters that replace each other, a library loaded twice, two tags for the same tracking account, and CSS rules fighting over one element.</p>',
