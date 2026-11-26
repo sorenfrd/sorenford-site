@@ -193,6 +193,17 @@ g.lineWidth = 30; g.lineCap = "round";
 function tick(){ g.beginPath(); g.moveTo(214, 196); g.lineTo(286, 268); g.lineTo(478, 52); g.stroke(); }
 g.globalCompositeOperation = "destination-out"; g.lineWidth = 70; g.lineJoin = "round"; tick();
 g.globalCompositeOperation = "source-over"; g.lineWidth = 34; tick(); },
+cards: function(g){
+function card(cx, cy, rot, fill){ g.save(); g.translate(cx, cy); g.rotate(rot); g.beginPath();
+if (g.roundRect) g.roundRect(-110, -150, 220, 290, 18); else g.rect(-110, -150, 220, 290);
+if (fill){ g.fillStyle = fill; g.fill(); } g.restore(); }
+card(190, 228, -0.2, "#7a7a7a"); card(410, 228, 0.2, "#7a7a7a"); card(300, 210, 0, "#fff");
+g.save(); g.translate(300, 210); g.globalCompositeOperation = "destination-out";
+[[-78,-104,156],[-78,-62,120],[-78,30,96],[-78,58,132]].forEach(function(l){ g.beginPath(); if (g.roundRect) g.roundRect(l[0], l[1], l[2], 22, 11); else g.rect(l[0], l[1], l[2], 22); g.fill(); });
+g.beginPath(); g.arc(-58, 104, 20, 0, Math.PI*2); g.fill();
+g.globalCompositeOperation = "source-over"; g.fillStyle = "#b8b8b8";
+g.beginPath(); if (g.roundRect) g.roundRect(-90, -20, 180, 34, 17); else g.rect(-90, -20, 180, 34); g.fill();
+g.restore(); },
 lines: function(g){
 g.fillStyle = "#fff"; g.beginPath(); if (g.roundRect) g.roundRect(50, 20, 400, 48, 14); else g.rect(50, 20, 400, 48); g.fill();
 g.fillStyle = "#a8a8a8";
