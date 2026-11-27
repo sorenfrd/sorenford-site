@@ -578,7 +578,7 @@ inn.forEach(function(en, i){ en.target.style.setProperty("--ri", Math.min(i, 5))
 [].forEach.call(document.querySelectorAll(".skill-body > *:not(.rig), .spec-row, .spec .rig-note, .contact > *"), function(el){ el.classList.add("rv"); io.observe(el); });
 }
 var canvas = document.getElementById("sky"), gl = null;
-try { gl = canvas.getContext("webgl2", { alpha:false, antialias:false, powerPreference:"high-performance", desynchronized:true }); } catch(e){}
+try { gl = canvas.getContext("webgl2", { alpha:false, antialias:false, powerPreference:"high-performance" }); } catch(e){}
 if (!gl) { canvas.style.display = "none"; hint.hidden = true; root.classList.add("nogl"); return; }
 function stillSky(){ running = false; canvas.style.display = "none"; hint.hidden = true; root.classList.add("nogl"); }
 try { var dbg = gl.getExtension("WEBGL_debug_renderer_info"), rend = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
@@ -1037,9 +1037,11 @@ mids = secs.map(function(s){ var r = s.getBoundingClientRect(); return r.top + s
 places = secs.map(place);
 if (small) measureStages();
 }
-addEventListener("resize", resize); resize();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
-if ("ResizeObserver" in window) new ResizeObserver(function(){ resize(); }).observe(document.querySelector(".page"));
+var needResize = false;
+function queueResize(){ needResize = true; }
+addEventListener("resize", queueResize); resize();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueResize);
+if ("ResizeObserver" in window) new ResizeObserver(queueResize).observe(document.querySelector(".page"));
 var mouse = { x:9, y:9, tx:9, ty:9 }, pulse = { t:1, x:0, y:0 }, mN = { x:0, y:0 };
 var touchMode = !fine, touchK = 0, touchHold = 0, tap = null;
 function toClip(e){ return { x:(2*e.clientX/W - 1)*aspect, y:1 - 2*e.clientY/H }; }
@@ -1068,6 +1070,7 @@ var t0 = performance.now(), last = t0, brk2 = 0, off = { x:0, y:.33, s:.5 }, fir
 var burst = 0, lastBurst = 0, offRide = 0, sSm = scrollY, lastSm = scrollY, vel = 0, spin = 0, spin3 = 0, loose = 0, cur = -1, ema = .016, slow = 0, cost = 16, running = true;
 function frame(now){
 var raw = now - last, dt = Math.min(.05, raw/1000); last = now;
+if (needResize){ needResize = false; resize(); }
 var time = reduce ? 12 : (now - t0)/1000;
 var syRaw = scrollY, mix, k = firstFrame ? 1 : 1 - Math.exp(-dt*5.5);
 if (!small || firstFrame || reduce || Math.abs(syRaw - sSm) > H*2.5) sSm = syRaw;
@@ -1153,7 +1156,7 @@ gl.uniform3f(pu.uC1, col[6], col[7], col[8]); gl.uniform3f(pu.uC2, col[9], col[1
 gl.uniform3f(pu.uC3, col[12], col[13], col[14]);
 gl.drawArrays(gl.POINTS, 0, N);
 if (small && intro >= 1 && dprCap > 1.1){ ema += (dt - ema)*.06; slow = ema > .0205 ? slow + 1 : Math.max(0, slow - 2);
-if (slow > 40){ slow = 0; ema = .016; dprCap = Math.max(1, dprCap - .35); resize(); } }
+if (slow > 40){ slow = 0; ema = .016; dprCap = Math.max(1, dprCap - .35); queueResize(); } }
 if (raw < 1000 && now - t0 < 12000){ cost += (raw - cost)*.1; if (now - t0 > 2500 && cost > 50){ stillSky(); return; } }
 if (running) requestAnimationFrame(frame);
 }
