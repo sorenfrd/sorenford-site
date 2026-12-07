@@ -1,15 +1,15 @@
-// Local-only capture for the sorenford.com case study (not committed). Demo person, AI off, as production launched.
+// Local-only capture (not committed). Demo person, as in the case study.
 import fs from "node:fs";
 import path from "node:path";
 import { test, type Page, type BrowserContext } from "@playwright/test";
 import { seedDetails } from "../helpers/e2e";
 
-const ROOT = "/private/tmp/claude-501/-Users-eos0327-sford--claude-spares-spare-zYAd45/75d3b54d-fd8b-4f32-8b17-cd229b8711f9/scratchpad/capture";
+const ROOT = "/private/tmp/claude-501/s/979069854342/scratchpad/capture";
 const STILLS = `${ROOT}/stills`;
 fs.mkdirSync(STILLS, { recursive: true });
-const drawn = (page: Page) => page.waitForFunction(() => document.querySelector(".editor__frame")?.getAttribute("data-drawn") === "true");
+const drawn = (page: Page) => page.waitForFunction(() => document.querySelector(".editor__frame")?.getAttribute("data-drawn") === "true", undefined, { timeout: 60_000 });
 const CLEAN = "nextjs-portal{display:none!important}";
-
+test.use({ permissions: ["clipboard-read", "clipboard-write"] });
 /** A drawn cursor (an arrow with a click ring) that follows real pointer events, so the recording shows where it clicks. */
 const CURSOR = () => {
   const make = () => {
@@ -24,45 +24,11 @@ const CURSOR = () => {
     const st = document.createElement("style");
     st.textContent = "nextjs-portal{display:none!important} *{cursor:none!important}";
     document.documentElement.appendChild(st);
-    addEventListener("pointermove", (e) => { c.style.transform = `translate(${e.clientX - 3}px,${e.clientY - 2}px)`; }, true);
+    addEventListener("pointermove", (e: PointerEvent) => { c.style.transform = `translate(${e.clientX - 3}px,${e.clientY - 2}px)`; }, true);
     addEventListener("pointerdown", () => { ring.style.transition = "none"; ring.style.opacity = "1"; ring.style.transform = "scale(.4)"; requestAnimationFrame(() => { ring.style.transition = "opacity .45s, transform .45s"; ring.style.opacity = "0"; ring.style.transform = "scale(1.3)"; }); }, true);
   };
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", make); else make();
 };
-
-async function prep(page: Page) {
-  await seedDetails(page, { name: "Alex Morgan" });
-  await page.addInitScript(() => { try { localStorage.setItem("eos-hint-edit-on-post", "1"); } catch {} });
-}
-
-async function shot(page: Page, name: string) {
-  await page.addStyleTag({ content: CLEAN });
-  await page.waitForTimeout(700);
-  await page.screenshot({ path: `${STILLS}/${name}.png` });
-}
-
-test("stills", async ({ page, context }) => {
-  await prep(page);
-  await page.goto("/"); await page.waitForTimeout(3000); await shot(page, "gallery");
-  await page.goto("/t/vision-same-page"); await drawn(page); await shot(page, "edit");
-  await page.goto("/t/book-data"); await drawn(page); await shot(page, "styles");
-  await page.goto("/t/vision-same-page?tab=share"); await drawn(page);
-  await page.waitForTimeout(1200); await shot(page, "share");
-  await page.goto("/t/ids-carousel"); await drawn(page); await shot(page, "carousel");
-  const admin = await context.newPage();
-  await prep(admin);
-  await admin.goto("http://localhost:3001/admin"); await admin.waitForTimeout(3500); await shot(admin, "admin-list");
-  await admin.goto("http://localhost:3001/admin/t/ids-carousel"); await admin.waitForTimeout(6000); await shot(admin, "admin-editor");
-});
-
-test("phone", async ({ browser }) => {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-  const page = await ctx.newPage();
-  await prep(page);
-  await page.goto("http://localhost:3000/"); await page.waitForTimeout(3000); await shot(page, "phone-gallery");
-  await page.goto("http://localhost:3000/t/vision-same-page"); await drawn(page); await shot(page, "phone-edit");
-  await ctx.close();
-});
 
 /** Records the page with CDP screencast frames (2560x1600 JPEG) plus their timestamps, for encode.swift. */
 async function record(context: BrowserContext, page: Page, name: string, run: () => Promise<void>) {
@@ -87,7 +53,7 @@ async function record(context: BrowserContext, page: Page, name: string, run: ()
 
 /** Moves the drawn cursor smoothly to an element's centre (or an offset in it) and clicks. */
 async function glide(page: Page, sel: ReturnType<Page["locator"]>, opts: { click?: boolean; dx?: number; dy?: number; steps?: number } = {}) {
-  await sel.scrollIntoViewIfNeeded();
+  await sel.scrollIntoViewIfNeeded({ timeout: 15_000 });
   const b = (await sel.boundingBox())!;
   const x = b.x + (opts.dx ?? b.width / 2), y = b.y + (opts.dy ?? b.height / 2);
   await page.mouse.move(x, y, { steps: opts.steps ?? 28 });
@@ -95,55 +61,254 @@ async function glide(page: Page, sel: ReturnType<Page["locator"]>, opts: { click
   if (opts.click !== false) { await page.mouse.down(); await page.waitForTimeout(70); await page.mouse.up(); }
 }
 
-test("walkthrough", async ({ page, context }) => {
+
+async function prep(page: Page) {
+  await seedDetails(page, { name: "Alex Morgan" });
+  await page.addInitScript(() => { try { localStorage.setItem("eos-hint-edit-on-post", "1"); } catch {} });
+}
+
+async function shot(page: Page, name: string) {
+  await page.addStyleTag({ content: CLEAN });
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${STILLS}/${name}.png` });
+}
+
+/** Scene markers (wall-clock seconds) so the narration can be timed to the recording. */
+function marker(name: string) {
+  const marks: [string, number][] = [];
+  return { mark: (label: string) => marks.push([label, Date.now() / 1000]), save: () => fs.writeFileSync(`${ROOT}/marks-${name}.txt`, marks.map(([l, t]) => `${t} ${l}`).join("\n") + "\n") };
+}
+
+async function slowType(page: Page, text: string, delay = 45) { await page.keyboard.type(text, { delay }); }
+
+/* ---------- Portfolio (sorenford.com) ---------- */
+
+test("stills", async ({ page, context }) => {
+  await prep(page);
+  await page.goto("/"); await page.waitForTimeout(3500); await shot(page, "gallery");
+  await page.goto("/t/vision-same-page"); await drawn(page); await shot(page, "edit");
+  await page.goto("/t/book-data"); await drawn(page);
+  await page.getByRole("tab", { name: "Design" }).click(); await shot(page, "styles");
+  await page.goto("/t/vision-same-page"); await drawn(page);
+  await page.getByRole("tab", { name: "Caption" }).click(); await page.waitForTimeout(1200); await shot(page, "share");
+  await page.goto("/t/ids-carousel"); await drawn(page);
+  await page.getByRole("tab", { name: "Design" }).click(); await shot(page, "carousel");
+  const admin = await context.newPage();
+  await prep(admin);
+  await admin.goto("http://localhost:3001/admin"); await admin.waitForTimeout(5000); await shot(admin, "admin-list");
+  await admin.goto("http://localhost:3001/admin/t/ids-carousel"); await admin.waitForTimeout(9000);
+  await admin.getByRole("treeitem", { name: "Slide 1 headline" }).click(); await admin.mouse.move(0, 0); await shot(admin, "admin-editor");
+});
+
+test("phone", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: "light" });
+  const page = await ctx.newPage();
+  await prep(page);
+  await page.goto("http://localhost:3200/"); await page.waitForTimeout(3500); await shot(page, "phone-gallery");
+  await page.goto("http://localhost:3200/t/vision-same-page"); await drawn(page); await shot(page, "phone-edit");
+  await ctx.close();
+});
+
+/** Joins frame folders into one, each following the last with a short gap, for encode.swift. */
+function join(name: string, parts: string[]) {
+  const dir = `${ROOT}/frames-${name}`;
+  fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  const out: string[] = []; let offset = 0; let n = 0; let lastT = 0;
+  for (const part of parts) {
+    const src = `${ROOT}/frames-${part}`;
+    const lines = fs.readFileSync(`${src}/frames.txt`, "utf8").trim().split("\n").map((l) => l.split(" "));
+    const first = Number(lines[0][1]);
+    if (out.length) offset = lastT + 0.35 - first;
+    for (const [f, t] of lines) {
+      const file = `f${String(n++).padStart(5, "0")}.jpg`;
+      fs.copyFileSync(`${src}/${f}`, `${dir}/${file}`);
+      lastT = Number(t) + offset; out.push(`${file} ${lastT}`);
+    }
+  }
+  fs.writeFileSync(`${dir}/frames.txt`, out.join("\n") + "\n");
+}
+
+const ADMIN = "http://localhost:3001";
+const exactTab = (page: Page, name: string) => page.getByRole("tab", { name, exact: true });
+
+/** ss-work: the pro builder (layers, element library, template, checklist, feed crop), then the Implementer side (find, style, size, download). */
+test("work", async ({ page, context }) => {
+  test.setTimeout(300_000);
   await prep(page);
   await page.addInitScript(CURSOR);
-  await page.goto("/"); await page.waitForTimeout(3500);
-  await page.mouse.move(900, 300);
-  await record(context, page, "work", async () => {
-    await page.waitForTimeout(900);
-    // Find: the Vision theme, then the Same page template.
-    await glide(page, page.getByRole("radio", { name: "Vision", exact: true }).first());
-    await page.waitForTimeout(1300);
-    const card = page.getByRole("link", { name: /^Same page,/ }).first();
-    await glide(page, card);
-    await drawn(page);
-    await page.waitForTimeout(1400);
-    // Edit: new words in the Quote field.
-    const quote = page.getByRole("tabpanel").getByRole("textbox", { name: "Quote" });
-    await glide(page, quote);
-    await page.keyboard.press("Meta+A");
-    await page.keyboard.type("Every leadership team thinks it agrees on the vision. Ask them to write it down.", { delay: 38 });
+  await page.goto(`${ADMIN}/admin/t/ids-carousel`); await page.waitForTimeout(9000);
+  await page.mouse.move(700, 300);
+  await record(context, page, "workA", async () => {
     await page.waitForTimeout(700);
-    // Highlight the last words: select them, then Highlight.
-    await page.keyboard.press("End");
-    for (let i = 0; i < 16; i++) await page.keyboard.press("Shift+ArrowLeft");
-    await page.waitForTimeout(300);
-    await glide(page, page.getByRole("tabpanel").getByRole("button", { name: /^Highlight/ }).first());
-    await page.waitForTimeout(1200);
-    // A colour scheme.
-    await glide(page, page.getByRole("radio", { name: "White" }).first());
-    await page.waitForTimeout(1500);
-    await glide(page, page.getByRole("radio", { name: "Navy" }).first());
-    await page.waitForTimeout(1200);
-    // Post it: the LinkedIn preview.
-    await glide(page, page.getByRole("tab", { name: "Post it" }));
-    await page.waitForTimeout(1200);
-    await glide(page, page.getByRole("button", { name: /Download and post/ }).first(), { click: false });
-    await page.waitForTimeout(2600);
+    await glide(page, page.getByRole("img", { name: /IDS in 3 steps, page 1/ }), { click: false, dy: 120 }); await page.waitForTimeout(1100);
+    await glide(page, page.getByRole("treeitem", { name: "Logo" })); await page.waitForTimeout(1600);
+    await glide(page, exactTab(page, "Add")); await page.waitForTimeout(1700);
+    await glide(page, exactTab(page, "Template")); await page.waitForTimeout(1700);
+    await glide(page, page.getByRole("tab", { name: /^Checklist/ })); await page.waitForTimeout(1900);
+    await glide(page, page.getByRole("button", { name: "View", exact: true })); await page.waitForTimeout(1000);
+    await glide(page, page.getByRole("menuitemcheckbox", { name: "Feed crop" })); await page.waitForTimeout(2000);
+  });
+  const imp = await context.newPage();
+  await prep(imp);
+  await imp.addInitScript(CURSOR);
+  await imp.goto("/"); await imp.waitForTimeout(3500);
+  await imp.mouse.move(700, 300);
+  await record(context, imp, "workB", async () => {
+    await imp.waitForTimeout(600);
+    await glide(imp, imp.getByRole("searchbox", { name: "Search templates" }));
+    await slowType(imp, "data", 110); await imp.waitForTimeout(1000);
+    await glide(imp, imp.getByRole("link", { name: /^Data book promo/ }).first());
+    await drawn(imp); await imp.waitForTimeout(900);
+    await glide(imp, imp.getByRole("tab", { name: "Design" })); await imp.waitForTimeout(900);
+    for (const s of ["Green", "Bars"]) { await glide(imp, imp.getByRole("radio", { name: s, exact: true }).first()); await imp.waitForTimeout(1200); }
+    await glide(imp, imp.getByRole("combobox", { name: "Size" })); await imp.waitForTimeout(600);
+    await glide(imp, imp.getByRole("option", { name: "Square" })); await imp.waitForTimeout(1500);
+    await glide(imp, imp.getByRole("button", { name: "Download PNG" })); await imp.waitForTimeout(2600);
+  });
+  join("work", ["workA", "workB"]);
+});
+
+/** ss-demo: the pro builder: rulers, the element library, a rectangle added and dragged, point edit, the layer menu, shortcuts. */
+test("sizes", async ({ page, context }) => {
+  test.setTimeout(300_000);
+  await prep(page);
+  await page.addInitScript(CURSOR);
+  await page.goto(`${ADMIN}/admin/t/rocks-3-to-7`); await page.waitForTimeout(9000);
+  await page.mouse.move(700, 300);
+  await record(context, page, "demo", async () => {
+    await page.waitForTimeout(700);
+    await glide(page, page.getByRole("button", { name: "View", exact: true })); await page.waitForTimeout(900);
+    await glide(page, page.getByRole("menuitemcheckbox", { name: /^Rulers/ })); await page.waitForTimeout(1200);
+    await glide(page, exactTab(page, "Add")); await page.waitForTimeout(1000);
+    await glide(page, page.getByRole("searchbox", { name: "Search elements and icons" }));
+    await slowType(page, "Rectangle", 70); await page.waitForTimeout(900);
+    await glide(page, page.getByRole("button", { name: /^Rectangle/ }).first()); await page.waitForTimeout(1300);
+    const c = (await page.getByRole("img", { name: /3 to 7 Rocks, page 1/ }).boundingBox())!;
+    const cx = c.x + c.width / 2, cy = c.y + c.height / 2;
+    await page.mouse.move(cx, cy, { steps: 20 }); await page.waitForTimeout(250);
+    await page.mouse.down(); await page.mouse.move(cx - 60, cy + 40, { steps: 30 }); await page.mouse.up();
+    await page.waitForTimeout(1100);
+    await page.mouse.move(cx - 60, cy + 40, { steps: 6 });
+    await page.mouse.click(cx - 60, cy + 40, { button: "right" }); await page.waitForTimeout(1800);
+    const pts = page.getByRole("menuitem", { name: /Edit points/ });
+    if (await pts.count()) { await glide(page, pts); await page.waitForTimeout(1600); await page.keyboard.press("Escape"); }
+    else await page.keyboard.press("Escape");
+    await page.waitForTimeout(700);
+    await page.keyboard.press("?"); await page.waitForTimeout(2600);
   });
 });
 
-test("sizes", async ({ page, context }) => {
+/* ---------- Implementer test-group walkthrough ---------- */
+
+test("implementer", async ({ page, context }) => {
+  test.setTimeout(600_000);
   await prep(page);
   await page.addInitScript(CURSOR);
-  await page.goto("/t/book-data"); await drawn(page); await page.waitForTimeout(1500);
-  await page.mouse.move(900, 400);
-  await record(context, page, "demo", async () => {
-    await page.waitForTimeout(800);
-    for (const s of ["Green", "Bars", "Authors"]) { await glide(page, page.getByRole("radio", { name: s, exact: true }).first()); await page.waitForTimeout(1300); }
-    for (const s of [/^Square/, /^Facebook cover/, /^Portrait/]) { await glide(page, page.getByRole("radio", { name: s }).first()); await page.waitForTimeout(1500); }
-    await glide(page, page.getByRole("radio", { name: "Light", exact: true }).first());
-    await page.waitForTimeout(1600);
+  const m = marker("implementer");
+  await page.goto("/"); await page.waitForTimeout(4000);
+  await page.mouse.move(640, 300);
+  await record(context, page, "implementer", async () => {
+    const hold = (ms: number) => page.waitForTimeout(ms);
+    // 1. Home
+    m.mark("01 Home: Templates gallery"); await hold(5000);
+    await glide(page, page.getByRole("img", { name: "EOS Social Studio" }).first(), { click: false }); await hold(800);
+    await page.mouse.move(640, 120, { steps: 30 }); await hold(4000);
+    m.mark("02 Filters and search");
+    await glide(page, page.getByRole("button", { name: /^Featured/ })); await hold(2500);
+    await glide(page, page.getByRole("button", { name: /^Traction Library/ })); await hold(2500);
+    await page.keyboard.press("Escape"); await hold(400);
+    await glide(page, page.getByRole("button", { name: "All 38 templates" })); await hold(1500);
+    await glide(page, page.getByRole("searchbox", { name: "Search templates" }));
+    await slowType(page, "vision", 110); await hold(3000);
+    // 2. Editor
+    m.mark("03 Open a template");
+    await glide(page, page.getByRole("link", { name: /^Same page/ }).first());
+    await drawn(page); await hold(5000);
+    m.mark("04 Text tab: change the words");
+    const quote = page.getByRole("tabpanel").getByRole("textbox", { name: "Quote" });
+    await glide(page, quote);
+    await page.keyboard.press("Meta+A");
+    await slowType(page, "Every leadership team thinks it agrees on the vision. Ask them to write it down.", 45);
+    await hold(1500);
+    m.mark("05 Highlight words");
+    await page.keyboard.press("End");
+    for (let i = 0; i < 16; i++) await page.keyboard.press("Shift+ArrowLeft");
+    await hold(1200);
+    await glide(page, page.getByRole("toolbar", { name: "Quote text tools" }).getByRole("button", { name: "Highlight" }));
+    await hold(2500);
+    m.mark("06 Your details");
+    await glide(page, page.getByRole("tabpanel").getByRole("textbox", { name: "Title" }), { click: false }); await hold(5000);
+    m.mark("07 Click the words on the graphic");
+    await glide(page, page.getByRole("button", { name: "Edit Name" }), { click: false }); await hold(4000);
+    // Caption
+    m.mark("08 Caption tab");
+    await glide(page, page.getByRole("tab", { name: "Caption" })); await hold(4000);
+    await glide(page, page.getByRole("radio", { name: "Version 2" })); await hold(3000);
+    await glide(page, page.getByRole("radio", { name: "Version 1" })); await hold(1500);
+    m.mark("09 Caption checks and see-more line");
+    await glide(page, page.getByRole("tabpanel").getByRole("textbox", { name: "LinkedIn caption" }), { click: false }); await hold(5500);
+    // Design
+    m.mark("10 Design tab: colors and photos");
+    await glide(page, page.getByRole("tab", { name: "Design" })); await hold(2500);
+    await glide(page, page.getByRole("radio", { name: "White" }).first()); await hold(2500);
+    await glide(page, page.getByRole("radio", { name: "Navy" }).first()); await hold(2000);
+    await glide(page, page.getByRole("region", { name: "Photos and logos" }), { click: false }); await hold(4500);
+    m.mark("11 Size");
+    await glide(page, page.getByRole("combobox", { name: "Size" })); await hold(1200);
+    await glide(page, page.getByRole("option", { name: "Square" })); await hold(2500);
+    await glide(page, page.getByRole("combobox", { name: "Size" })); await hold(900);
+    await glide(page, page.getByRole("option", { name: "Portrait (feed)" })); await hold(1800);
+    // Download
+    m.mark("12 Download PNG");
+    await glide(page, page.getByRole("button", { name: "Download PNG" })); await hold(5000);
+    await glide(page, page.getByRole("region", { name: /Notifications/ }).getByRole("button", { name: "Open LinkedIn" }), { click: false }); await hold(2500);
+    await glide(page, page.getByRole("region", { name: /Notifications/ }).getByRole("button", { name: "Dismiss" })); await hold(1000);
+    // Carousel
+    m.mark("13 Carousels");
+    await glide(page, page.getByRole("link", { name: "Templates" }).first()); await hold(2500);
+    await page.getByRole("searchbox", { name: "Search templates" }).fill("");
+    await hold(800);
+    await glide(page, page.getByRole("link", { name: /^IDS in 3 steps/ }).first());
+    await drawn(page); await hold(2500);
+    const next = page.getByRole("button", { name: "Next page", exact: true });
+    await glide(page, next); await hold(2500);
+    await glide(page, next); await hold(2500);
+    await page.mouse.move(700, 400, { steps: 25 }); await hold(800);
+    // Text post
+    m.mark("14 Text post");
+    await glide(page, page.getByRole("link", { name: "Templates" }).first()); await hold(2200);
+    await glide(page, page.getByRole("navigation", { name: "Studio" }).getByRole("link", { name: "Text post" })); await hold(3500);
+    await glide(page, page.getByRole("button", { name: "Session room takeaway" })); await hold(4000);
+    m.mark("15 First comment and see-more preview");
+    await glide(page, page.getByRole("button", { name: "Insert my 90 Minute Meeting link" })); await hold(3500);
+    await page.mouse.wheel(0, 500); await hold(4500);
+    await page.mouse.wheel(0, -500); await hold(1000);
+    await glide(page, page.getByRole("button", { name: /^Saved/ }), { click: false }); await hold(2500);
+    // Write from a story
+    m.mark("16 Write from a story");
+    await glide(page, page.getByRole("navigation", { name: "Studio" }).getByRole("link", { name: "Write from a story" })); await hold(3000);
+    await glide(page, page.getByRole("textbox", { name: "Your story" }));
+    await slowType(page, "In our Quarterly today the leadership team finally said the real issue out loud. Ten minutes of IDS and they had a plan.", 30);
+    await hold(3000);
+    await glide(page, page.getByRole("complementary", { name: "What gets sent" }), { click: false }); await hold(5000);
+    // My posts
+    m.mark("17 My posts");
+    await glide(page, page.getByRole("navigation", { name: "Studio" }).getByRole("link", { name: "My posts" })); await hold(6000);
+    // More menu
+    m.mark("18 More menu: Calendar, Covers, Inspo, Guide");
+    await glide(page, page.getByRole("button", { name: "More" })); await hold(3500);
+    await glide(page, page.getByRole("menuitem", { name: "Content Calendar", exact: true })); await hold(6000);
+    m.mark("19 Covers");
+    await glide(page, page.getByRole("button", { name: "More" })); await hold(1200);
+    await glide(page, page.getByRole("menuitem", { name: "Covers", exact: true })); await hold(5500);
+    m.mark("20 Inspo");
+    await glide(page, page.getByRole("button", { name: "More" })); await hold(1200);
+    await glide(page, page.getByRole("menuitem", { name: "Inspo", exact: true })); await hold(5500);
+    // Account menu and help
+    m.mark("21 Account menu: details, theme, Help");
+    await glide(page, page.getByRole("button", { name: "Account, AM" })); await hold(6000);
+    await page.keyboard.press("Escape"); await hold(600);
+    m.mark("22 Wrap up"); await page.mouse.move(640, 400, { steps: 30 }); await hold(6000);
   });
+  m.save();
 });
