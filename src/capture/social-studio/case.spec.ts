@@ -128,44 +128,77 @@ function join(name: string, parts: string[]) {
   fs.writeFileSync(`${dir}/frames.txt`, out.join("\n") + "\n");
 }
 
-const ADMIN = "http://localhost:3001";
+const ADMIN = "http://localhost:3300";
 const exactTab = (page: Page, name: string) => page.getByRole("tab", { name, exact: true });
 
-/** ss-work: the pro builder (layers, element library, template, checklist, feed crop), then the Implementer side (find, style, size, download). */
+/** ss-work: an admin edits the Traction promo once for all nine versions, adds the EOS logo, checks every style and size,
+ * publishes, and the Implementer opens the changed template from the gallery and makes it theirs. One server, one database. */
 test("work", async ({ page, context }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(400_000);
   await prep(page);
   await page.addInitScript(CURSOR);
-  await page.goto(`${ADMIN}/admin/t/ids-carousel`); await page.waitForTimeout(9000);
-  await page.mouse.move(700, 300);
-  await record(context, page, "workA", async () => {
+  await page.goto("/admin/t/book-traction"); await page.waitForTimeout(10000);
+  await page.mouse.move(1100, 420);
+  const canvas = () => page.getByRole("img", { name: /Traction book promo, page 1/ });
+  const styleSize = () => page.getByRole("button", { name: /^Style and size/ });
+  const pick = async (item: RegExp, wait = 1700) => {
+    await glide(page, styleSize()); await page.waitForTimeout(550);
+    await glide(page, page.getByRole("menuitemradio", { name: item })); await page.mouse.move(1150, 520, { steps: 12 }); await page.waitForTimeout(wait);
+  };
+  await record(context, page, "work", async () => {
+    await page.waitForTimeout(1300);
+    // 1. One edit for every version.
+    await glide(page, page.getByRole("button", { name: /^Apply edits to/ })); await page.waitForTimeout(800);
+    await glide(page, page.getByRole("menuitemradio", { name: /^Every version/ })); await page.waitForTimeout(700);
+    // 2. Rewrite the headline on the canvas.
+    const c = (await canvas().boundingBox())!;
+    const at = (x: number, y: number) => ({ x: c.x + (x / 1080) * c.width, y: c.y + (y / 1350) * c.height });
+    const h = at(430, 330);
+    await page.mouse.move(h.x, h.y, { steps: 28 }); await page.waitForTimeout(250);
+    await page.mouse.dblclick(h.x, h.y); await page.waitForTimeout(600);
+    await page.keyboard.press("Meta+A");
+    await slowType(page, "Run on EOS. Get a grip on your business.", 55);
     await page.waitForTimeout(700);
-    await glide(page, page.getByRole("img", { name: /IDS in 3 steps, page 1/ }), { click: false, dy: 120 }); await page.waitForTimeout(1100);
-    await glide(page, page.getByRole("treeitem", { name: "Logo" })); await page.waitForTimeout(1600);
-    await glide(page, exactTab(page, "Add")); await page.waitForTimeout(1700);
-    await glide(page, exactTab(page, "Template")); await page.waitForTimeout(1700);
-    await glide(page, page.getByRole("tab", { name: /^Checklist/ })); await page.waitForTimeout(1900);
-    await glide(page, page.getByRole("button", { name: "View", exact: true })); await page.waitForTimeout(1000);
-    await glide(page, page.getByRole("menuitemcheckbox", { name: "Feed crop" })); await page.waitForTimeout(2000);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(250); await page.keyboard.press("Escape");
+    await page.waitForTimeout(900);
+    // 3. Add the EOS logo from the element library and drag it into place.
+    await glide(page, page.getByRole("tab", { name: "Add", exact: true })); await page.waitForTimeout(500);
+    await glide(page, page.getByRole("searchbox", { name: "Search elements and icons" }));
+    await slowType(page, "logo", 90); await page.waitForTimeout(700);
+    await glide(page, page.getByRole("button", { name: "Logo", exact: true }).first()); await page.waitForTimeout(1000);
+    const from = at(540, 690), to = at(855, 150);
+    await page.mouse.move(from.x, from.y, { steps: 22 }); await page.waitForTimeout(250);
+    await page.mouse.down(); await page.mouse.move(to.x, to.y, { steps: 40 }); await page.mouse.up();
+    await page.waitForTimeout(900);
+    await page.keyboard.press("Escape"); await page.mouse.move(1150, 520, { steps: 15 }); await page.waitForTimeout(1300);
+    // 4. Every style and size carries the change; the logo follows each scheme.
+    await pick(/^Navy/);
+    await pick(/^Light/, 2000);
+    await pick(/^Square/);
+    await pick(/^Facebook cover/, 2000);
+    await pick(/^Orange/, 600);
+    await pick(/^Portrait/, 1200);
+    // 5. Publish.
+    await glide(page, page.getByRole("button", { name: /^Publish/ }).first()); await page.waitForTimeout(1500);
+    await glide(page, page.getByRole("dialog").getByRole("button", { name: "Publish", exact: true })); await page.waitForTimeout(1500);
+    // 6. The Implementer side: the gallery already has it.
+    const og = page.getByRole("region", { name: /Notifications/ }).getByRole("button", { name: "Open gallery" }).or(page.getByRole("region", { name: /Notifications/ }).getByRole("link", { name: "Open gallery" })).first();
+    await glide(page, og, { click: false }); await page.waitForTimeout(500);
+    await page.mouse.down(); await page.waitForTimeout(70); await page.mouse.up();
+    await page.goto("/"); await page.mouse.move(700, 300); await page.waitForTimeout(2600);
+    await glide(page, page.getByRole("searchbox", { name: "Search templates" }));
+    await slowType(page, "traction book", 70); await page.waitForTimeout(1500);
+    await glide(page, page.getByRole("link", { name: /^Traction book promo/ }).first());
+    await drawn(page); await page.waitForTimeout(1300);
+    const sup = page.getByRole("tabpanel").getByRole("textbox", { name: /Supporting line/ });
+    await glide(page, sup); await page.keyboard.press("Meta+A");
+    await slowType(page, "The book I hand every leadership team first.", 45); await page.waitForTimeout(900);
+    await glide(page, page.getByRole("tab", { name: "Design" })); await page.waitForTimeout(700);
+    await glide(page, page.getByRole("radio", { name: "Navy", exact: true }).first()); await page.waitForTimeout(1500);
+    await glide(page, page.getByRole("combobox", { name: "Size" })); await page.waitForTimeout(500);
+    await glide(page, page.getByRole("option", { name: "Square" })); await page.waitForTimeout(1500);
+    await glide(page, page.getByRole("button", { name: "Download PNG" })); await page.waitForTimeout(2800);
   });
-  const imp = await context.newPage();
-  await prep(imp);
-  await imp.addInitScript(CURSOR);
-  await imp.goto("/"); await imp.waitForTimeout(3500);
-  await imp.mouse.move(700, 300);
-  await record(context, imp, "workB", async () => {
-    await imp.waitForTimeout(600);
-    await glide(imp, imp.getByRole("searchbox", { name: "Search templates" }));
-    await slowType(imp, "data", 110); await imp.waitForTimeout(1000);
-    await glide(imp, imp.getByRole("link", { name: /^Data book promo/ }).first());
-    await drawn(imp); await imp.waitForTimeout(900);
-    await glide(imp, imp.getByRole("tab", { name: "Design" })); await imp.waitForTimeout(900);
-    for (const s of ["Green", "Bars"]) { await glide(imp, imp.getByRole("radio", { name: s, exact: true }).first()); await imp.waitForTimeout(1200); }
-    await glide(imp, imp.getByRole("combobox", { name: "Size" })); await imp.waitForTimeout(600);
-    await glide(imp, imp.getByRole("option", { name: "Square" })); await imp.waitForTimeout(1500);
-    await glide(imp, imp.getByRole("button", { name: "Download PNG" })); await imp.waitForTimeout(2600);
-  });
-  join("work", ["workA", "workB"]);
 });
 
 /** ss-demo: the pro builder: rulers, the element library, a rectangle added and dragged, point edit, the layer menu, shortcuts. */
