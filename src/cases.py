@@ -105,8 +105,8 @@ CASES = [
       '<h2>What you see is what downloads</h2>',
       '<p>The same canvas code draws the editor, the download and the images the server makes, so the file is the picture on screen. That is also what the tests lean on: about 6,900 unit tests, over 2,500 browser tests, 583 screenshots of the interface compared on every batch of changes, and a set of template renders that must match to the pixel and have never been allowed to move. Safari runs in a Linux container, one run at a time, after a few parallel runs on a Mac took the whole window server down with them.</p>',
       '<h2>Inside the pro builder</h2>',
-      clip('ss-demo.mp4', 'ss-demo.webp', 1280, 800, 'The Social Studio pro template builder: turning on rulers, searching the element library for a rectangle and adding it, dragging it across the canvas, opening its menu with Edit points, and viewing keyboard shortcuts.',
-           'Inside the pro template builder: rulers, adding and dragging a vector shape, point-edit mode, context menus and keyboard shortcuts. Recorded from the app.', light=True),
+      clip('ss-demo.mp4', 'ss-demo.webp', 1280, 800, 'The Social Studio pro template builder on the IDS carousel: a percent ring is found in the element library, added to the Identify slide and dragged beside the big 1, its value set from 70 to 33 so the ring redraws, its label rewritten to 1 of 3, then the stress test renders the slide in each color scheme with the longest allowed text, and the All pages view shows the whole carousel.',
+           'Inside the pro template builder: a live data element added to a carousel slide, set and labeled, then stress-tested with the longest text. Recorded from the app.', light=True),
     ]),
   dict(
     slug='strata', schema='SoftwareApplication', more='One health score, and the next five things to fix.', title='Strata Site Audit', mark='strata',

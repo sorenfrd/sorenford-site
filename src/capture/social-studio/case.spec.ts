@@ -232,34 +232,49 @@ test("work", async ({ page, context }) => {
   mark.save();
 });
 
-/** ss-demo: the pro builder: rulers, the element library, a rectangle added and dragged, point edit, the layer menu, shortcuts. */
+/** ss-demo: a data element built into a carousel slide in the builder: a percent ring added, placed, its value and label
+ * set, then the stress test across every size and scheme, and the whole carousel in the All pages view. */
 test("sizes", async ({ page, context }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(400_000);
   await prep(page);
   await page.addInitScript(CURSOR);
-  await page.goto(`${ADMIN}/admin/t/rocks-3-to-7`); await page.waitForTimeout(9000);
-  await page.mouse.move(700, 300);
+  await page.goto("/admin/t/ids-carousel"); await page.waitForTimeout(10000);
+  ptr.x = 1100; ptr.y = 420; await page.mouse.move(ptr.x, ptr.y);
+  const tool = (name: string) => page.getByRole("button", { name, exact: true });
+  const mark = marker("demo");
   await record(context, page, "demo", async () => {
-    await page.waitForTimeout(700);
-    await glide(page, page.getByRole("button", { name: "View", exact: true })); await page.waitForTimeout(900);
-    await glide(page, page.getByRole("menuitemcheckbox", { name: /^Rulers/ })); await page.waitForTimeout(1200);
-    await glide(page, exactTab(page, "Add")); await page.waitForTimeout(1000);
-    await glide(page, page.getByRole("searchbox", { name: "Search elements and icons" }));
-    await slowType(page, "Rectangle", 70); await page.waitForTimeout(900);
-    await glide(page, page.getByRole("button", { name: /^Rectangle/ }).first()); await page.waitForTimeout(1300);
-    const c = (await page.getByRole("img", { name: /3 to 7 Rocks, page 1/ }).boundingBox())!;
-    const cx = c.x + c.width / 2, cy = c.y + c.height / 2;
-    await page.mouse.move(cx, cy, { steps: 20 }); await page.waitForTimeout(250);
-    await page.mouse.down(); await page.mouse.move(cx - 60, cy + 40, { steps: 30 }); await page.mouse.up();
-    await page.waitForTimeout(1100);
-    await page.mouse.move(cx - 60, cy + 40, { steps: 6 });
-    await page.mouse.click(cx - 60, cy + 40, { button: "right" }); await page.waitForTimeout(1800);
-    const pts = page.getByRole("menuitem", { name: /Edit points/ });
-    if (await pts.count()) { await glide(page, pts); await page.waitForTimeout(1600); await page.keyboard.press("Escape"); }
-    else await page.keyboard.press("Escape");
-    await page.waitForTimeout(700);
-    await page.keyboard.press("?"); await page.waitForTimeout(2600);
+    await page.waitForTimeout(1400);
+    mark.mark("page2");
+    await go(page, page.getByRole("button", { name: /^Page 2/ }), { after: 1300 });
+    const c = (await page.getByRole("img", { name: /IDS in 3 steps, page 2/ }).boundingBox())!;
+    const at = (x: number, y: number) => ({ x: c.x + (x / 1080) * c.width, y: c.y + (y / 1350) * c.height });
+    mark.mark("ring");
+    await go(page, page.getByRole("tab", { name: "Add", exact: true }), { after: 500 });
+    await go(page, page.getByRole("searchbox", { name: "Search elements and icons" }), { after: 250 });
+    await slowType(page, "ring", 110); await page.waitForTimeout(800);
+    await go(page, page.getByRole("button", { name: /^Percent ring/ }).first(), { after: 900 });
+    const f = at(540, 600), t = at(790, 300);
+    await ease(page, f.x, f.y); await page.waitForTimeout(250); await page.mouse.down(); await page.waitForTimeout(120);
+    await ease(page, t.x, t.y, 900); await page.waitForTimeout(150); await page.mouse.up(); await page.waitForTimeout(900);
+    mark.mark("value");
+    await go(page, page.getByRole("tab", { name: "Layers", exact: true }), { after: 400 });
+    await go(page, page.getByRole("treeitem", { name: /^Meter/ }), { after: 600 });
+    const val = page.getByRole("complementary", { name: "Properties" }).getByRole("textbox", { name: "Value" });
+    await go(page, val, { after: 250 });
+    await page.keyboard.press("Meta+A"); await slowType(page, "33", 220); await page.waitForTimeout(250); await page.keyboard.press("Enter");
+    await page.waitForTimeout(1300);
+    { const p = at(790, 345); await ease(page, p.x, p.y); await page.waitForTimeout(220); await page.mouse.dblclick(p.x, p.y); await page.waitForTimeout(450); await page.mouse.dblclick(p.x, p.y); await page.waitForTimeout(450); }
+    await page.keyboard.press("Meta+A"); await slowType(page, "1 of 3", 110); await page.waitForTimeout(500);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(200); await page.keyboard.press("Escape"); await page.waitForTimeout(200); await page.keyboard.press("Escape");
+    await ease(page, at(1080, 700).x + 90, at(1080, 700).y); await page.waitForTimeout(1500);
+    mark.mark("stress");
+    await go(page, tool("Stress test"), { after: 3600 });
+    await go(page, page.getByRole("button", { name: /All sizes/ }), { after: 3400 });
+    await go(page, tool("Stress test"), { after: 900 });
+    mark.mark("allpages");
+    await go(page, page.getByRole("button", { name: /All pag/ }), { after: 3800 });
   });
+  mark.save();
 });
 
 /* ---------- Implementer test-group walkthrough ---------- */
